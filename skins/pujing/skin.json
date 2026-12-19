@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.linxin666.org/dsh-skin/v2.json",
+  "skinManifestVersion": 2,
+  "id": "pujing",
+  "name": "普鲸",
+  "nameEn": "Pujing",
+  "version": "1.0.0",
+  "author": "LiangTian-cs",
+  "tagline": "好久不见，博士。雾蓝与深靛之间，留一扇半透明的窗。",
+  "description": "灵感来自《明日方舟》主线第十五章「离解复合」。初见时，雾蓝侧栏旁是海上星轨和鲸影。开始对话后，15-16「好久不见」的印记隐去，背景随之淡化。跟随 DSH 切换日间与深夜配色。",
+  "tags": [
+    "arknights",
+    "whale",
+    "anime",
+    "translucent",
+    "light",
+    "dark"
+  ],
+  "accent": "#4059a4",
+  "order": 1053,
+  "attribution": "LiangTian-cs 制作皮肤与章节印记。背景使用 OpenAI 图像工具参考鲸鱼娘改绘生成。构图取自《明日方舟》15-16 普瑞赛斯「好久不见」（上海鹰角网络科技有限公司）。鲸鱼娘原始角色设计为上善，女仆再设计为 ZipZipPipe。参考改绘作者及再分发许可尚未核实。非官方同人，仅限个人非商业使用。第三方权利归各权利人，详见 NOTICE。",
+  "preview": {
+    "light": "preview/light.jpg",
+    "dark": "preview/dark.jpg"
+  },
+  "contributes": {
+    "stylesheet": "skin.css",
+    "patches": "patches.css",
+    "backgroundMedia": {
+      "light": {
+        "type": "image",
+        "src": "assets/pujing.webp",
+        "scrim": "var(--pj-veil)"
+      },
+      "dark": {
+        "type": "image",
+        "src": "assets/pujing.webp",
+        "scrim": "var(--pj-veil)"
+      }
+    }
+  },
+  "sourceUrl": "https://xn--pssy23gqgbz2d718b.com/works/deepseek202609300011.html"
+}
