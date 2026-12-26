@@ -1,0 +1,649 @@
+/* Cloud Fleece · component styles · MIT
+   The skin center scopes every selector to the selected skin.
+   :where keeps inline code below the inverted user bubble in dark mode. */
+[class*='_markdown'] { font-family:'HarmonyOS Sans SC','Noto Sans SC','Source Han Sans SC','Microsoft YaHei',sans-serif; }
+[class*='_markdown'] p,
+[class*='_markdown'] li,
+[class*='_markdown'] h1,
+[class*='_markdown'] h2,
+[class*='_markdown'] h3,
+[class*='_markdown'] h4,
+[class*='_markdown'] h5,
+[class*='_markdown'] h6,
+[class*='_markdown'] td,
+[class*='_markdown'] th,
+[class*='_markdown'] blockquote { font-family:'HarmonyOS Sans SC','Noto Sans SC','Source Han Sans SC','Microsoft YaHei',sans-serif!important; }
+
+[class*='_markdown'] { --dsw-alias-markdown-inline-code:var(--cf-inline-bg); }
+:where([class*='_markdown']) :not(pre)>code { color:var(--cf-inline-fg)!important; }
+[class*='_markdown'] blockquote { border-inline-start-color: var(--cf-quote); }
+[class*='_markdown'] pre.shiki {
+  --shiki-background: var(--dsw-alias-markdown-code-block);
+  --shiki-foreground: var(--cf-syntax-ink);
+  --shiki-token-keyword: var(--cf-syntax-keyword);
+  --shiki-token-constant: var(--cf-syntax-constant);
+  --shiki-token-string: var(--cf-syntax-string);
+  --shiki-token-string-expression: var(--cf-syntax-string);
+  --shiki-token-function: var(--cf-syntax-function);
+  --shiki-token-comment: var(--cf-syntax-comment);
+  --shiki-token-parameter: var(--cf-syntax-parameter);
+  --shiki-token-punctuation: var(--cf-syntax-ink);
+  --shiki-token-link: var(--dsw-alias-link);
+}
+
+a { color: var(--dsw-alias-link); }
+a:visited { color: var(--dsw-alias-brand-text); }
+
+a[class*="_linkButton"][class*="_primary"],
+a[class*="_linkButton"][class*="_primary"]:visited {
+  color: var(--dsw-alias-label-primary-foreground);
+}
+
+.dim-githubLink,
+.dim-githubLink:visited {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dim-githubLink:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+/* The selected session shares hover styling with unselected rows in DSH. */
+[class*="_sessionRow"][class*="_selected"],
+[class*="_searchResultRow"][class*="_selected"] {
+  background-color: var(--dsw-specific-sidebar-nav-item-active);
+}
+
+/* The send arrow sits on a light blue fill in dark mode. */
+body[data-ds-dark-theme] [data-composer-card] {
+  --dsw-alias-label-on-color: var(--dsw-alias-label-primary-foreground);
+}
+
+/* Sky blue user bubble. Override colors where Markdown consumes them. */
+[data-chat-flow-kind="user"] [class*="_bubble"] {
+  background: var(--cf-bubble-bg);
+  color: var(--cf-bubble-fg);
+
+  --dsw-alias-label-primary: var(--cf-bubble-fg);
+  --dsw-alias-label-secondary: color-mix(in srgb, var(--cf-bubble-fg) 85%, var(--cf-bubble-bg));
+  --dsw-alias-label-caption: color-mix(in srgb, var(--cf-bubble-fg) 77%, var(--cf-bubble-bg));
+  --dsw-alias-label-tertiary: color-mix(in srgb, var(--cf-bubble-fg) 77%, var(--cf-bubble-bg));
+  --dsw-alias-border-l1: color-mix(in srgb, var(--cf-bubble-fg) 20%, var(--cf-bubble-bg));
+  --dsw-alias-border-l2: color-mix(in srgb, var(--cf-bubble-fg) 30%, var(--cf-bubble-bg));
+  --dsw-alias-border-l3: color-mix(in srgb, var(--cf-bubble-fg) 30%, var(--cf-bubble-bg));
+  --dsw-alias-link: var(--cf-bubble-link);
+}
+
+[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"],
+[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] p,
+[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] li,
+[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] h1,
+[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] h2,
+[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] h3,
+[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] h4,
+[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] blockquote,
+[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] strong {
+  color: var(--cf-bubble-fg);
+}
+
+[data-chat-flow-kind="user"] [class*="_bubble"] a,
+[data-chat-flow-kind="user"] [class*="_bubble"] a:visited {
+  color: var(--cf-bubble-link);
+}
+
+[data-chat-flow-kind="user"] [class*="_bubble"] :not(pre) > code {
+  background: var(--cf-bubble-code-bg);
+  border-color: transparent;
+  color: var(--cf-bubble-code-fg) !important;
+}
+
+/* Prompt Reader, native Markdown and legacy dsh-user-markdown. */
+[data-chat-flow-kind="user"] [data-message-bubble] .md-code-block {
+  --dsw-alias-markdown-code-block: var(--cf-bubble-block-bg);
+  --dsw-alias-markdown-code-block-banner: var(--dsw-alias-markdown-code-block);
+  --dsw-alias-bg-base: var(--dsw-alias-markdown-code-block);
+  --dsw-alias-label-primary: #f1eaf9;
+  --dsw-alias-label-secondary: #cac5dc;
+  --dsw-alias-label-tertiary: var(--dsw-alias-label-secondary);
+}
+
+[data-chat-flow-kind="user"] [data-message-bubble] .md-code-block:has(.dpr-label, .dsh-um-original) {
+  --dsw-alias-markdown-code-block: var(--cf-bubble-original-bg);
+  --dsw-alias-label-primary: var(--cf-bubble-original-fg);
+  --dsw-alias-label-secondary: var(--cf-bubble-original-muted);
+}
+
+[data-chat-flow-kind="user"] [data-message-bubble] .md-code-block pre.shiki {
+  --shiki-background: var(--dsw-alias-markdown-code-block);
+  --shiki-foreground: #f1eaf9;
+  --shiki-token-keyword: #ffabc1;
+  --shiki-token-constant: #9cceff;
+  --shiki-token-string: #a2dfc0;
+  --shiki-token-string-expression: #a2dfc0;
+  --shiki-token-function: #d7baff;
+  --shiki-token-comment: #bfb8cf;
+  --shiki-token-parameter: #ffca99;
+  --shiki-token-punctuation: #f1eaf9;
+  --shiki-token-link: #9cceff;
+}
+
+[data-chat-flow-kind="user"] [data-message-bubble] blockquote {
+  border-color: var(--cf-bubble-link);
+}
+
+[data-chat-flow-kind="user"] [data-message-bubble] .dsh-um-md .task-list-item > input[type="checkbox"] {
+  appearance: none;
+  border: 1.5px solid var(--cf-bubble-link);
+  border-radius: 4px;
+  width: 15px;
+  height: 15px;
+  vertical-align: -1px;
+  opacity: 1;
+}
+
+[data-chat-flow-kind="user"] [data-message-bubble] .dsh-um-md .task-list-item > input:checked {
+  background: var(--cf-bubble-link);
+}
+
+[data-chat-flow-kind="user"] [data-message-bubble] .dsh-um-md .task-list-item > input:checked::after {
+  content: "";
+  display: block;
+  margin: 1px 0 0 4px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--cf-bubble-original-bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: none) {
+  [data-composer-input]:focus-visible { outline: none; }
+}
+@media (forced-colors: active) {
+  [data-composer-card]:focus-within { outline: 2px solid Highlight; }
+}
+
+/* Use body so that theme changes also reach portals. */
+body {
+  --dsw-alias-hovercard-bg: var(--dsw-hovercard-bg);
+  --dsw-alias-hovercard-label-primary: var(--dsw-alias-label-primary);
+  --dsw-alias-hovercard-label-secondary: var(--dsw-alias-label-secondary);
+  --dsw-alias-hovercard-label-tertiary: var(--dsw-alias-label-tertiary);
+  --dsw-alias-hovercard-state-error: var(--dsw-alias-state-error-primary);
+  --dsw-alias-hovercard-state-done: var(--dsw-alias-state-success-primary);
+}
+
+[role="tooltip"][data-side] {
+  background-color: var(--dsw-alias-tooltip-bg);
+  color: var(--dsw-alias-tooltip-label);
+}
+[role="tooltip"][data-side] a {
+  color: #305581;
+}
+
+/* DSH web 0.2.2-rc.5. Recheck generated layout classes after upgrades. */
+.wSkVaW_body {
+  --cf-inset: calc(var(--dsh-composer-side-clearance, 16px) + 16px);
+}
+
+.wSkVaW_scrollBody {
+  justify-content: flex-start !important;
+}
+
+.wSkVaW_root[data-phase="hero"] .wSkVaW_scrollBody,
+.wSkVaW_embeddedBody[data-content-phase="hero"] .wSkVaW_scrollBody {
+  justify-content: center !important;
+}
+/* 消息列本体:对称 margin 居中 → 清零贴左 */
+.EvIC1a_column {
+  margin-inline: 0 !important;
+}
+/* 输入卡座:align-center → 左起,左缘基准线 */
+.uV2eYG_root,
+.uV2eYG_hero {
+  align-items: flex-start !important;
+  padding-left: var(--cf-inset);
+}
+/* 堆叠容器(建议条等) */
+.pXSMma_root {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  padding-left: var(--cf-inset);
+}
+/* 审批卡容器 */
+.mna1RW_root {
+  align-items: flex-start !important;
+  padding-left: var(--cf-inset);
+}
+/* Shared by Web and Desktop. */
+.cm-qstrip {
+  margin: 0 !important;
+}
+
+[data-queue-dock] {
+  margin-left: var(--cf-inset) !important;
+  margin-right: 0 !important;
+}
+[data-queue-dock] [class*='_panel'] {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+[class*='lXshSW_root'],
+[class*='rK8Ova_root'] {
+  margin-left: var(--cf-inset) !important;
+  margin-right: 0 !important;
+}
+
+[data-question-key] {
+  justify-content: flex-start !important;
+}
+/* 回底箭头:官方对称公式(假装居中)→ 内容列右缘锚(与拖拽手柄同位 24px) */
+.EvIC1a_toBottomSlot {
+  padding-right: calc(100% - 2 * var(--cf-inset) - var(--dsh-chat-content-width) - 24px) !important;
+}
+
+/* 新会话 hero 欢迎区 */
+.wSkVaW_composerHero {
+  margin-inline: 0 var(--cf-inset) !important;
+}
+
+/* —— 手柄 —— */
+/* 右柄贴内容列右缘,常态半透明可见;左柄隐藏(左缘固定) */
+.wSkVaW_widthHandle[data-side=right] {
+  left: calc(2 * var(--cf-inset) + var(--dsh-chat-content-width) + 24px) !important;
+}
+.wSkVaW_widthHandle[data-side=left] {
+  display: none !important;
+}
+.wSkVaW_widthHandle[data-side=right]:after {
+  opacity: 0.35;
+}
+.wSkVaW_widthHandle[data-side=right]:hover:after,
+.wSkVaW_widthHandle[data-side=right][data-dragging]:after {
+  opacity: 1;
+}
+
+/* Desktop build. Keep the welcome card centered vertically. */
+.kiGsTW_body {
+  --cf-inset: calc(var(--dsh-composer-side-clearance, 16px) + 16px);
+}
+
+.kiGsTW_scrollBody {
+  justify-content: flex-start !important;
+}
+/* hero 态(新会话空状态)恢复垂直居中,同 wSkVaW 段(2026-10-24) */
+.kiGsTW_root[data-phase="hero"] .kiGsTW_scrollBody,
+.kiGsTW_embeddedBody[data-content-phase="hero"] .kiGsTW_scrollBody {
+  justify-content: center !important;
+}
+/* 消息列本体:对称 margin 居中 → 清零贴左 */
+.tnXGgG_column {
+  margin-inline: 0 !important;
+}
+/* 输入卡座:align-center → 左起,左缘基准线 */
+.JZLxKW_root,
+.JZLxKW_hero {
+  align-items: flex-start !important;
+  padding-left: var(--cf-inset);
+}
+/* 堆叠容器(建议条等) */
+.bocITq_root {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  padding-left: var(--cf-inset);
+}
+/* 审批卡容器 */
+.ImxglW_root {
+  align-items: flex-start !important;
+  padding-left: var(--cf-inset);
+}
+
+/* 回底箭头:官方对称公式(假装居中)→ 内容列右缘锚(与拖拽手柄同位 24px) */
+.tnXGgG_toBottomSlot {
+  padding-right: calc(100% - 2 * var(--cf-inset) - var(--dsh-chat-content-width) - 24px) !important;
+}
+
+/* 新会话 hero 欢迎区 */
+.kiGsTW_composerHero {
+  margin-inline: 0 var(--cf-inset) !important;
+
+  align-self: flex-start !important;
+}
+
+/* —— 手柄 —— */
+/* 右柄贴内容列右缘,常态半透明可见;左柄隐藏(左缘固定) */
+.kiGsTW_widthHandle[data-side=right] {
+  left: calc(2 * var(--cf-inset) + var(--dsh-chat-content-width) + 24px) !important;
+}
+.kiGsTW_widthHandle[data-side=left] {
+  display: none !important;
+}
+.kiGsTW_widthHandle[data-side=right]:after {
+  opacity: 0.35;
+}
+.kiGsTW_widthHandle[data-side=right]:hover:after,
+.kiGsTW_widthHandle[data-side=right][data-dragging]:after {
+  opacity: 1;
+}
+
+/* The goal bar shares the left edge of the conversation on Web. */
+.nLMEza_bar { margin-inline: 0; }
+
+/* Cloud Fleece · accents. All decorations pass pointer events through. */
+body {
+  --cf-sky: linear-gradient(168deg, #e2efff 2%, #f4effc 37%, #fee9e7 68%, #fbe1dc 99%);
+  --cf-sky-bottom: #fbe1dc;
+  --cf-pink: #ffacba;
+  --cf-gold: #edac55;
+  --cf-ear: #c9e5ff;
+  --cf-piping: #95bceb;
+  --cf-bubble-glow: #edf8ff;
+  --cf-bubble-drop: #d7e0f6;
+  --cf-pill: #fffcfa;
+  --cf-seam: #d4cced;
+  --cf-haze: #ebdfed;
+  --cf-tint: #ffedf2;
+  --cf-grad-start: #fff6f5;
+  --cf-grad-end: #f1f6ff;
+  --cf-sheet: #fffefd;
+  --cf-day: #ffca87;
+  --cf-glow: #ffdca775;
+}
+body[data-ds-dark-theme] {
+  --cf-sky: linear-gradient(170deg, #272646 2%, #30305a 44%, #493d69 76%, #524063 100%);
+  --cf-sky-bottom: #524063;
+  --cf-pink: #f995b2;
+  --cf-gold: #ffdf95;
+  --cf-ear: #c8d4ff;
+  --cf-piping: #979fe0;
+  --cf-bubble-glow: #e5e9ff;
+  --cf-bubble-drop: #423f69;
+  --cf-pill: #403d66;
+  --cf-seam: #665c8e;
+  --cf-haze: #18152c;
+  --cf-tint: #503552;
+  --cf-grad-start: #302641;
+  --cf-grad-end: #232744;
+  --cf-sheet: #312d4a;
+  --cf-day: #ffdf9c;
+  --cf-glow: #f7bc8744;
+  --cf-moon-cut: #4a3e68;
+}
+
+/* Keep the center of the reading surface clear. */
+[data-slot="main.conversation"] > [data-phase] {
+  background-image: linear-gradient(153deg, var(--cf-grad-start), transparent 28%, transparent 74%, var(--cf-grad-end));
+}
+[data-dsh-surface="sidebar"] > [class*="_root"]:not([class*="_collapsed"]) {
+  background: var(--cf-sky);
+}
+[data-dsh-surface="sidebar"] [class*="_scrollFade"] {
+  background: linear-gradient(transparent, var(--cf-sky-bottom));
+}
+[data-dsh-surface="sidebar"] > :not([class*="_collapsed"]) button[class*="_newSession"] {
+  background-color: var(--cf-pill);
+  border-color: var(--cf-seam);
+  border-radius: 22px;
+  box-shadow: 0 3px 0 var(--cf-seam), 0 5px 14px #553e8110;
+}
+[data-dsh-surface="sidebar"] > :not([class*="_collapsed"]) button[class*="_newSession"]:hover {
+  background-color: var(--cf-tint);
+}
+[data-dsh-surface="sidebar"] > :not([class*="_collapsed"]) button[class*="_newSession"]:active {
+  box-shadow: inset 0 1px 3px var(--cf-seam);
+}
+[data-sidebar-list-area] [class*="_sessionRow"][class*="_selected"] {
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cf-piping) 52%, transparent);
+}
+
+/* Hide glints when DSH shows the keyboard shortcut. */
+@container (min-width: 180px) {
+  [data-dsh-surface="sidebar"] button[class*="_newSession"]:not(:hover,:focus-visible)::before,
+  [data-dsh-surface="sidebar"] button[class*="_newSession"]:not(:hover,:focus-visible)::after {
+    position: absolute;
+    content: "";
+    width: 12px;
+    height: 14px;
+    pointer-events: none;
+    left: 15%;
+    background-color: var(--cf-gold);
+    clip-path: polygon(50% 0, 64% 34%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 34%);
+  }
+  [data-dsh-surface="sidebar"] button[class*="_newSession"]:not(:hover,:focus-visible)::after {
+    left: auto;
+    right: 15%;
+    background-color: var(--cf-pink);
+  }
+}
+
+/* The final grid track only takes unoccupied space. The illustration shrinks to
+   nothing when sessions fill the sidebar. It never sits over a session. */
+@media screen and (min-width: 720px) and (forced-colors: none) {
+  [data-dsh-surface="sidebar"] [class*="_root"]:not([class*="_collapsed"]) > [class*="_scrollRegion"] > [data-sidebar-scrollport] {
+    grid-auto-rows: minmax(0,1fr);
+  }
+  [data-dsh-surface="sidebar"] [class*="_root"]:not([class*="_collapsed"]) > [class*="_scrollRegion"] > [data-sidebar-scrollport]::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 5;
+    place-self: end center;
+    pointer-events: none;
+    min-height: 0;
+    min-width: 0;
+    width: auto;
+    height: min(100%, 190px, 75cqw);
+    aspect-ratio: 4 / 3;
+    opacity: .98;
+    background: none;
+  }
+}
+
+/* Paired ears rise from the bubble edge. No padding or hit-box changes. */
+[data-chat-flow-kind="user"] [data-message-bubble][class*="_bubble"] {
+  position: relative;
+  background-color: var(--cf-bubble-bg);
+  background-image: linear-gradient(115deg, #ffffff26, transparent 60%, #bdb4ff30);
+  border-radius: 22px 22px 8px 22px;
+  box-shadow: inset 0 0 0 1px var(--cf-piping), inset 0 3px 0 var(--cf-bubble-glow), 0 3px 0 var(--cf-bubble-drop);
+}
+[data-chat-flow-kind="user"] [data-message-bubble][class*="_bubble"]::before,
+[data-chat-flow-kind="user"] [data-message-bubble][class*="_bubble"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  top: -13px;
+  right: 32px;
+  width: 15px;
+  height: 15px;
+  transform: rotate(-15deg);
+  border: 1px solid var(--cf-piping);
+  border-bottom-color: transparent;
+  border-radius: 38% 84% 8% 18% / 76% 100% 12% 20%;
+  background: radial-gradient(ellipse 40% 67% at 48% 90%, var(--cf-pink) 45%, transparent 78%), var(--cf-ear);
+  box-shadow: inset 1px 1px 0 var(--cf-bubble-glow);
+}
+[data-chat-flow-kind="user"] [data-message-bubble][class*="_bubble"]::after {
+  right: 10px;
+  transform: scaleX(-1) rotate(-15deg);
+}
+
+[data-composer-card] {
+  background-color: var(--cf-sheet);
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px var(--cf-seam), 0 4px 0 var(--cf-haze), 0 8px 26px #4c386810;
+}
+[data-composer-card]:focus-within {
+  box-shadow: 0 0 0 2px var(--dsw-focus-ring-color), 0 4px 0 var(--cf-haze);
+}
+[data-composer-card] button[class*="_primary"] {
+  box-shadow: inset 0 2px 0 #ffffff40, inset 0 -3px 0 #3f386823;
+}
+[data-chat-flow-kind="assistant"] .md-code-block,
+[class*="_markdown"] .md-code-block {
+  border-radius: 16px;
+}
+[class*="_markdown"] :not(pre) > code {
+  border-radius: 8px;
+}
+@media (max-width: 719px) {
+  [data-chat-flow-kind="user"] [data-message-bubble][class*="_bubble"]::before,
+  [data-chat-flow-kind="user"] [data-message-bubble][class*="_bubble"]::after {
+    width: 11px;
+    height: 11px;
+    top: -9px;
+    right: 23px;
+  }
+  [data-chat-flow-kind="user"] [data-message-bubble][class*="_bubble"]::after { right: 8px; }
+}
+@media (forced-colors: active), print {
+  [data-chat-flow-kind="user"] [data-message-bubble][class*="_bubble"]::before,
+  [data-chat-flow-kind="user"] [data-message-bubble][class*="_bubble"]::after,
+  [data-dsh-surface="sidebar"] [data-sidebar-scrollport]::after { display: none; }
+}
+
+/* Show one companion only in an active conversation with enough room. */
+@media screen and (min-width: 720px) and (forced-colors: none) {
+  body:not([data-ds-dark-theme]):has([data-content-phase="active"]):not(:has([data-content-phase="hero"], [data-content-phase="settling"])) [data-dsh-surface="sidebar"] [class*="_root"]:not([class*="_collapsed"]) > [class*="_scrollRegion"] > [data-sidebar-scrollport]::after {
+    /* At 88px or less, release the grid cell instead of drawing a tiny figure. */
+    height: clamp(0px, (100% - 88px) * 100, min(100%, 190px, 75cqw));
+    background:
+      url("assets/welcome-morning.png") center 54% / auto 82% no-repeat,
+      radial-gradient(ellipse 28% 3.5% at 50% 90%, #b480ab48, transparent 90%),
+      radial-gradient(ellipse 1% 4% at 16% 48%, #f6af56 44%, transparent),
+      radial-gradient(ellipse 2.9% 1.25% at 16% 48%, #f6af56 57%, transparent),
+      radial-gradient(ellipse .75% 3.1% at 83% 53%, #fff 45%, transparent),
+      radial-gradient(ellipse 2.1% 1% at 83% 53%, #fff 55%, transparent),
+      radial-gradient(ellipse 1% 1.33% at 23% 30%, #92a9dd 66%, transparent),
+      radial-gradient(ellipse .9% 1.2% at 89% 36%, #9fb7ea 68%, transparent),
+      radial-gradient(ellipse .9% 1.2% at 10% 67%, #fff 70%, transparent),
+      radial-gradient(ellipse 5.2% 6.93% at 80% 20%, #ffcc91 94%, transparent),
+      radial-gradient(ellipse 11% 14.66% at 80% 20%, #ffebbc, transparent);
+  }
+}
+
+/* The transparent clay figure and the ambient light sit behind the title. */
+@media screen and (min-height: 540px) {
+  body:not([data-ds-dark-theme]) [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"] {
+    position: relative;
+    isolation: isolate;
+    --cf-doze-width: min(309px, 75dvh - 291px, 73%);
+    --cf-doze-bottom: calc(100% + 21px);
+  }
+  body:not([data-ds-dark-theme]) [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::before,
+  body:not([data-ds-dark-theme]) [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: var(--cf-doze-bottom);
+    width: var(--cf-doze-width);
+    transform: translateX(-50%);
+    aspect-ratio: 3 / 2;
+    pointer-events: none;
+    z-index: -1;
+    background: url("assets/doze.png") center top / 100% auto no-repeat;
+  }
+  body:not([data-ds-dark-theme]) [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::after {
+    z-index: -2;
+    width: calc(var(--cf-doze-width) * 1.43);
+    aspect-ratio: 4.29 / 2;
+    background:
+      radial-gradient(ellipse 1.94% 1.2% at 14% 46%, #e9ae60 48%, transparent),
+      radial-gradient(ellipse .65% 4.1% at 14% 46%, #e9ae60 48%, transparent),
+      radial-gradient(ellipse .67% 1.33% at 20% 29%, #92afe2 57%, transparent),
+      radial-gradient(ellipse .54% 1.12% at 9% 65%, #ffb2bd 58%, transparent),
+      radial-gradient(ellipse 2.08% 1.14% at 83% 26%, #fa9bad 49%, transparent),
+      radial-gradient(ellipse .65% 4.18% at 83% 26%, #fa9bad 48%, transparent),
+      radial-gradient(ellipse .67% 1.37% at 88% 57%, #98afe0 60%, transparent),
+      radial-gradient(ellipse 36% 5.5% at 50% 97%, #bc92af59 16%, transparent 91%),
+      radial-gradient(ellipse 50% 54% at 50% 51%, #d7e9ffbd 36%, transparent 96%);
+  }
+}
+@media screen and (max-width: 719px) and (min-height: 540px) {
+  body:not([data-ds-dark-theme]) [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"] {
+    --cf-doze-width: min(70%, 238px, 75dvh - 278px);
+    --cf-doze-bottom: calc(100% + 19px);
+  }
+}
+@media (forced-colors: active) {
+  body:not([data-ds-dark-theme]) [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::before, body:not([data-ds-dark-theme]) [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::after { display: none; }
+}
+
+/* Nighttime welcome. */
+@media screen and (min-height: 540px) {
+  body[data-ds-dark-theme] [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"] {
+    position: relative;
+    isolation: isolate;
+    --cf-star-width: min(345px, 75dvh - 283px, 74%);
+    --cf-star-gap: 22px;
+  }
+  body[data-ds-dark-theme] [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::before,
+  body[data-ds-dark-theme] [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(100% + var(--cf-star-gap));
+    width: var(--cf-star-width);
+    aspect-ratio: 3 / 2;
+    background: url("assets/hold-star.png") center / contain no-repeat;
+  }
+  body[data-ds-dark-theme] [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::after {
+    z-index: -2;
+    width: calc(var(--cf-star-width) * 1.3);
+    aspect-ratio: 3.9 / 2;
+    background:
+      radial-gradient(ellipse 1.88% 1.05% at 21% 39%, #ffdf95 44%, transparent),
+      radial-gradient(ellipse .56% 3.55% at 21% 39%, #ffdf95 44%, transparent),
+      radial-gradient(ellipse 5.8% 11% at 21% 39%, #ffc97120, transparent),
+      radial-gradient(ellipse 1.41% .82% at 80% 52%, #bfcaff 48%, transparent),
+      radial-gradient(ellipse .46% 2.7% at 80% 52%, #bfcaff 43%, transparent),
+      radial-gradient(ellipse .42% .82% at 74% 24%, #ffe2a3 54%, transparent),
+      radial-gradient(ellipse .39% .76% at 27% 18%, #c6d7ff 53%, transparent),
+      radial-gradient(ellipse .35% .68% at 16% 65%, #b3c3ff 50%, transparent),
+      radial-gradient(ellipse .4% .78% at 84% 72%, #f2afba 51%, transparent),
+      radial-gradient(ellipse 30% 6% at 50% 96%, #110e27ad 14%, transparent 94%),
+      radial-gradient(ellipse 29% 41% at 37% 59%, #ffb16e21, transparent 97%),
+      radial-gradient(ellipse 44% 54% at 51% 50%, #948af538 33%, transparent 97%);
+  }
+}
+@media screen and (max-width: 719px) and (min-height: 540px) {
+  body[data-ds-dark-theme] [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"] {
+    --cf-star-width: min(76%, 273px, 75dvh - 278px);
+    --cf-star-gap: 19px;
+  }
+}
+@media (forced-colors: active) {
+  body[data-ds-dark-theme] [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::before,
+  body[data-ds-dark-theme] [data-content-phase="hero"] [class*="_composerHero"] [class*="_headline"]::after { display: none; }
+}
+
+/* The moon sits just past the raised ear, toward the conversation. */
+@media screen and (min-width: 720px) and (forced-colors: none) {
+  body[data-ds-dark-theme]:has([data-content-phase="active"]):not(:has([data-content-phase="hero"], [data-content-phase="settling"])) [data-dsh-surface="sidebar"] [class*="_root"]:not([class*="_collapsed"]) > [class*="_scrollRegion"] > [data-sidebar-scrollport]::after {
+    height: clamp(0px, (100% - 88px) * 100, min(100%, 190px, 75cqw));
+    background:
+      url("assets/listen.png") center 56% / auto 79% no-repeat,
+      radial-gradient(ellipse 5.45% 7.27% at 86.8% 14.7%, var(--cf-moon-cut) 95%, transparent),
+      radial-gradient(ellipse 6% 8% at 84% 17.5%, var(--cf-day) 95%, transparent),
+      radial-gradient(ellipse 12% 16% at 84% 17.5%, var(--cf-glow), transparent),
+      radial-gradient(ellipse .94% 3.85% at 16% 27%, #ffdf9c 44%, transparent),
+      radial-gradient(ellipse 2.8% 1.25% at 16% 27%, #ffdf9c 57%, transparent),
+      radial-gradient(ellipse .8% 3.1% at 89% 49%, #cedcff 45%, transparent),
+      radial-gradient(ellipse 2.2% 1% at 89% 49%, #cedcff 55%, transparent),
+      radial-gradient(ellipse .86% 1.14% at 10% 46%, #afc3fc 65%, transparent),
+      radial-gradient(ellipse .73% .96% at 34% 11%, #f6bbcc 65%, transparent),
+      radial-gradient(ellipse .72% .96% at 93% 66%, #f6bbcc 65%, transparent),
+      radial-gradient(ellipse 35% 4.7% at 50% 88%, #201b40a8, transparent 96%),
+      radial-gradient(ellipse 48% 50% at 50% 56%, #988ae935, transparent);
+  }
+}

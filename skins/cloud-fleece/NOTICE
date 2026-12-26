@@ -1,0 +1,56 @@
+云绒 · Cloud Fleece 1.0.1
+Theme and DSH adaptation by zeusxx
+https://github.com/zeusxx/dsh-cloud-fleece/releases/tag/v1.0.1
+
+角色与插画 · Character and illustrations
+
+云绒是非官方、非商业同人主题。公仔参考 ZipZipPipe 的《AI娘化》中的 Llama 娘，角色设计归 ZipZipPipe。该角色是 Meta Llama 的社区拟人创作。原作者要求标注作者、不可商用，并公开说明可再创作。请在非商业分享中保留角色署名与出处。样式和文档的 MIT 许可不覆盖第三方角色、标识或插画。
+
+ZipZipPipe designed Llama 娘 (Llama-chan), a fan personification of Meta Llama in 《AI娘化》, and retains the rights to the design.
+Original work and terms — https://www.pixiv.net/artworks/148186519
+Creator's statement on derivative works — https://www.bilibili.com/video/BV1bARXBYEZz/
+Credit ZipZipPipe and keep use non-commercial. The creator's terms apply to the character design. No standard Creative Commons license is asserted for Llama-chan. The MIT license for the styles and documentation does not cover the character, artwork or third-party marks.
+
+四幅插画由 zeusxx 使用 OpenAI 图像生成工具参考角色立绘和黏土造型生成。未打包原始立绘。预览图和收录截图使用独立测试工作区与虚构对话。
+
+All four local illustrations are AI-generated clay adaptations by zeusxx using OpenAI image generation, based on the credited character and clay references. The source portrait is not included. Previews and evidence show the theme in a clean DSH Web workspace with a sample conversation.
+
+assets/doze.png             Light welcome, resting on her sleeves
+assets/welcome-morning.png  Light conversation, rubbing her eyes
+assets/hold-star.png        Dark welcome, holding a star
+assets/listen.png           Dark conversation, listening on a cloud
+
+Meta and Llama names and marks belong to their respective holders. This project is independent of Meta, DeepSeek and the original artist. No affiliation or endorsement is implied.
+
+样式与上游许可 · Styles and upstream licenses
+
+Cloud Fleece adapts the typography, layout and component styles of Ink & Celadon 1.0.1 by zeusxx (MIT).
+https://github.com/zeusxx/dsh-ink-celadon
+The foundation palette adapts OnePage by 一页清 (ivaneye), which credits Cupertino.
+https://github.com/ivaneye/OnePage
+https://github.com/svnaxis/obsidian-cupertino
+No font files, plugins or runtime scripts are bundled.
+
+Original OnePage license
+
+MIT License
+
+Copyright (c) 2025 一页清 (ivaneye)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

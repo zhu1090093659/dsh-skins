@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.linxin666.org/dsh-skin/v2.json",
+  "skinManifestVersion": 2,
+  "id": "cloud-fleece",
+  "name": "云绒",
+  "nameEn": "Cloud Fleece",
+  "version": "1.0.1",
+  "author": "zeusxx",
+  "tagline": "奶白晴空与蓝紫星夜，四幕黏土小剧场",
+  "description": "浅色时，她趴在袖口打盹，开始对话后在侧栏揉揉眼睛。深色时，她抱着星星等你，再把星星放在云垫上，托着脸听你说。会话列表占满侧栏时，公仔自动收起。",
+  "tags": [
+    "cream",
+    "sky-blue",
+    "iris",
+    "typography",
+    "light",
+    "dark"
+  ],
+  "accent": "#49649f",
+  "license": "MIT (styles and documentation) · non-commercial fan art with attribution (see NOTICE)",
+  "attribution": "Llama 娘 / Llama-chan from AI娘化 by ZipZipPipe · https://www.pixiv.net/artworks/148186519 · AI-generated clay adaptations for non-commercial use. Styles from Ink & Celadon by zeusxx and OnePage by 一页清 (ivaneye), MIT.",
+  "preview": {
+    "light": "preview/light.jpg",
+    "dark": "preview/dark.jpg"
+  },
+  "contributes": {
+    "stylesheet": "skin.css",
+    "patches": "patches.css"
+  },
+  "sourceUrl": "https://github.com/zeusxx/dsh-cloud-fleece",
+  "licenseUrl": "https://github.com/zeusxx/dsh-cloud-fleece/blob/main/LICENSE",
+  "noticeUrl": "https://github.com/zhu1090093659/dsh-skins/blob/main/skins/cloud-fleece/NOTICE"
+}
