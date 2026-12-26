@@ -2483,7 +2483,7 @@ body [data-composer-card] > * {
    coordinate system (its mask class is the only fixed surface in the slot). */
 body
   [data-composer-card]
-  > [data-slot='conversation.input.attachments']
+  [data-slot='conversation.input.attachments']
   > :not([class*='mask']) {
   position: relative;
   z-index: 2;
@@ -2870,8 +2870,9 @@ body
      wide tables stopped short of the transcript edges and their hover
      scrollbar hugged the card. Follow the shared width hook instead: when
      the host defines --dsh-chat-content-width the card matches the official
-     column; older hosts fall back to the previous 680px look. */
-  max-width: min(100%, calc(var(--dsh-chat-content-width, 680px) - 32px));
+     column; hosts that stop inheriting it inside the column fall back to the
+     full column width. */
+  max-width: min(100%, calc(var(--dsh-chat-content-width, 100%) - 32px));
   padding: 14px 18px;
   border: 1px solid rgba(197, 164, 104, 0.42);
   border-radius: 18px 18px 18px 7px;
