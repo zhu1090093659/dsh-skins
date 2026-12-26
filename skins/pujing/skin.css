@@ -1,0 +1,150 @@
+:root {
+  --pj-veil: linear-gradient(104deg, #dde7fa22 0%, transparent 33%, #f2f6ff21 45%, #f2f7ff75 70%, #e6f0ff46), linear-gradient(0deg, #f0f4ff75, transparent 33%);
+  --pj-paper: 244 248 255;
+  --pj-ink: #182950;
+  --pj-secondary: #304673;
+  --pj-muted: #465b84;
+  --pj-accent: #4059a4;
+  --pj-gold: #ba8232;
+  --pj-edge: #ffffffbc;
+  --pj-shadow: #293f8026;
+  --dsw-alias-bg-base: rgb(var(--pj-paper) / var(--dsw-skin-scrim, 0));
+  --dsw-alias-bg-layer-1: #f5f8fff2;
+  --dsw-alias-bg-layer-2: #eaf0fded;
+  --dsw-alias-bg-layer-3: #dae5f9f2;
+  --dsw-alias-bg-overlay: #f7f9fffa;
+  --dsw-alias-bg-mask-1: #10245157;
+  --dsw-alias-border-l1: #4560a52b;
+  --dsw-alias-border-l2: #4560a540;
+  --dsw-alias-border-l2-darkmode-thin: #4560a540;
+  --dsw-alias-border-l3: #4560a55c;
+  --dsw-alias-border-l4: #4560a587;
+  --dsw-alias-label-primary: var(--pj-ink);
+  --dsw-alias-label-primary-bluish: #2e4689;
+  --dsw-alias-label-primary-dimmed: var(--pj-secondary);
+  --dsw-alias-label-secondary: var(--pj-secondary);
+  --dsw-alias-label-tertiary: var(--pj-muted);
+  --dsw-alias-label-caption: var(--pj-muted);
+  --dsw-alias-label-dimmed: #627599;
+  --dsw-alias-brand-primary: #4059a4;
+  --dsw-alias-brand-primary-invert: #ffffff;
+  --dsw-alias-brand-text: var(--pj-ink);
+  --dsw-alias-state-business-primary: var(--pj-accent);
+  --dsw-alias-state-business-tertiary: #d8e5ff;
+  --dsw-alias-button-tool-bar-fill: #f7faffda;
+  --dsw-alias-button-info-fill: #4059a4;
+  --dsw-alias-button-info-hover: #2c448c;
+  --dsw-alias-button-primary-fill: #4059a4;
+  --dsw-alias-button-primary-hover: #2c448c;
+  --dsw-alias-button-primary-dimmed: #ccd8f4;
+  --dsw-alias-label-primary-foreground: #ffffff;
+  --dsw-alias-button-elevated-fill: #ffffffb3;
+  --dsw-alias-button-floating-fill: #f9fbff;
+  --dsw-alias-button-floating-hover: #dfebff;
+  --dsw-alias-button-ghost-active-fill: #e1ebffde;
+  --dsw-alias-button-ghost-active-border: #5476c569;
+  --dsw-alias-button-ghost-active-hover: #cedfff;
+  --dsw-alias-interactive-bg-hover: #425eb321;
+  --dsw-alias-interactive-bg-active: #425eb334;
+  --dsw-alias-interactive-bg-hover-accent: #425eb32e;
+  --dsw-alias-interactive-bg-hover-solid: #e3ebfe;
+  --dsw-alias-markdown-inline-code: #dce8fe;
+  --dsw-alias-markdown-code-block: #f1f5ff;
+  --dsw-alias-markdown-code-block-banner: #e5edff;
+  --dsw-alias-scrollbar-bg-l2: #7c90b88c;
+  --dsw-alias-scrollbar-hover-l2: #556e9c;
+  --dsw-specific-bubble: rgb(214 228 255 / calc(.5 + .5 * var(--dsh-skin-bubble-alpha, .5)));
+  --dsw-specific-input-major: #f9fbffd6;
+  --dsw-specific-menu: #f7fafffa;
+  --dsw-specific-selector: #ebf1ff;
+  --dsw-specific-sidebar-fill: #e5efff6b;
+  --dsw-specific-sidebar-nav-item-active: #bdcff74f;
+  --dsw-specific-sidebar-nav-item-active-accent: #c3d4f7;
+  --dsw-specific-sidebar-nav-item-hover: #dae6fcad;
+}
+
+body[data-ds-dark-theme] {
+  --pj-veil: radial-gradient(ellipse 34% 57% at 37% 30%, #0c174326 0%, #13225655 38%, #0c193dc9 100%), linear-gradient(0deg, #0715378c, transparent 62%);
+  --pj-paper: 12 21 45;
+  --pj-ink: #f1f5ff;
+  --pj-secondary: #d5e2ff;
+  --pj-muted: #b2c6ed;
+  --pj-accent: #aac8ff;
+  --pj-gold: #f0ca86;
+  --pj-edge: #daeaff3d;
+  --pj-shadow: #02071752;
+  --dsw-alias-bg-base: rgb(var(--pj-paper) / var(--dsw-skin-scrim, 0));
+  --dsw-alias-bg-layer-1: #17233df5;
+  --dsw-alias-bg-layer-2: #1c2c4bef;
+  --dsw-alias-bg-layer-3: #26385af0;
+  --dsw-alias-bg-overlay: #17243efa;
+  --dsw-alias-bg-mask-1: #020617a3;
+  --dsw-alias-border-l1: #b4cbff29;
+  --dsw-alias-border-l2: #b4cbff42;
+  --dsw-alias-border-l2-darkmode-thin: #b4cbff42;
+  --dsw-alias-border-l3: #b4cbff61;
+  --dsw-alias-border-l4: #b4cbff87;
+  --dsw-alias-label-primary: var(--pj-ink);
+  --dsw-alias-label-primary-bluish: #deebff;
+  --dsw-alias-label-primary-dimmed: var(--pj-secondary);
+  --dsw-alias-label-secondary: var(--pj-secondary);
+  --dsw-alias-label-tertiary: var(--pj-muted);
+  --dsw-alias-label-caption: var(--pj-muted);
+  --dsw-alias-label-dimmed: #8ea1c7;
+  --dsw-alias-brand-primary: #aac8ff;
+  --dsw-alias-brand-primary-invert: #101e40;
+  --dsw-alias-brand-text: var(--pj-ink);
+  --dsw-alias-state-business-primary: var(--pj-accent);
+  --dsw-alias-state-business-tertiary: #293f67;
+  --dsw-alias-button-tool-bar-fill: #142646da;
+  --dsw-alias-button-info-fill: #4164aa;
+  --dsw-alias-button-info-hover: #335495;
+  --dsw-alias-button-primary-fill: #aac8ff;
+  --dsw-alias-button-primary-hover: #c8dcff;
+  --dsw-alias-button-primary-dimmed: #31476e;
+  --dsw-alias-label-primary-foreground: #101e40;
+  --dsw-alias-button-elevated-fill: #23385bba;
+  --dsw-alias-button-floating-fill: #1d2e50;
+  --dsw-alias-button-floating-hover: #324972;
+  --dsw-alias-button-ghost-active-fill: #1e3053ec;
+  --dsw-alias-button-ghost-active-border: #98b9fc5e;
+  --dsw-alias-button-ghost-active-hover: #354f7b;
+  --dsw-alias-interactive-bg-hover: #a8c8ff26;
+  --dsw-alias-interactive-bg-active: #a8c8ff38;
+  --dsw-alias-interactive-bg-hover-accent: #a8c8ff30;
+  --dsw-alias-interactive-bg-hover-solid: #2c4064;
+  --dsw-alias-markdown-inline-code: #2a4065;
+  --dsw-alias-markdown-code-block: #0c1730;
+  --dsw-alias-markdown-code-block-banner: #1b2c4b;
+  --dsw-alias-scrollbar-bg-l2: #7791c28c;
+  --dsw-alias-scrollbar-hover-l2: #9db5e5;
+  --dsw-specific-bubble: rgb(39 62 104 / calc(.5 + .5 * var(--dsh-skin-bubble-alpha, .5)));
+  --dsw-specific-input-major: #101f3dda;
+  --dsw-specific-menu: #162644fa;
+  --dsw-specific-selector: #24395f;
+  --dsw-specific-sidebar-fill: #0b183a80;
+  --dsw-specific-sidebar-nav-item-active: #88aff52b;
+  --dsw-specific-sidebar-nav-item-active-accent: #3b5783;
+  --dsw-specific-sidebar-nav-item-hover: #2c4064c2;
+}
+
+body {
+  color: var(--pj-ink);
+  background-color: rgb(var(--pj-paper));
+}
+
+[data-dsh-part="new-session"] {
+  border-radius: 7px;
+  box-shadow: inset 3px 0 var(--pj-accent), inset 0 1px var(--pj-edge);
+}
+
+[data-dsh-surface="settings"],
+[data-dsh-part="dialog"] {
+  background-color: var(--dsw-alias-bg-overlay);
+  color: var(--pj-ink);
+}
+
+body::selection {
+  color: var(--dsw-alias-label-primary-foreground);
+  background: var(--pj-accent);
+}
