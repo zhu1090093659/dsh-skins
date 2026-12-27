@@ -14,6 +14,7 @@ import { DelegatedSkinCard } from './DelegatedSkinCard.tsx'
 import { createDelegatedSkinHandle, type DelegatedSkinHandle } from './delegated-skin-handle.ts'
 import { CLIENT_API_BASE } from '../core/api-prefix.ts'
 import { CustomThemeCard } from './CustomThemePanel.tsx'
+import { HelpHint } from './HelpHint.tsx'
 import { SegmentGroup } from './SegmentGroup.tsx'
 import { StepperControl } from './StepperControl.tsx'
 import css from './skin-center.module.css'
@@ -504,7 +505,10 @@ export function SkinCenter({ t, runtime, theme, background, externalWallpaper, d
               </div>
             )}
             <div className={css.enableRow}>
-              <span className={css.enableLabel} title={t('enabled')}>{t('enabled')}</span>
+              <span className={css.enableLabelGroup}>
+                <span className={css.enableLabel} title={t('enabled')}>{t('enabled')}</span>
+                <HelpHint content={t('enabledHint')} label={`? ${t('enabled')}`} />
+              </span>
               <button
                 type="button"
                 role="switch"
@@ -515,7 +519,6 @@ export function SkinCenter({ t, runtime, theme, background, externalWallpaper, d
               >
                 <span className={css.switchThumb} />
               </button>
-              <p className={css.enableHint}>{t('enabledHint')}</p>
             </div>
             {enabled
               ? (
@@ -587,7 +590,10 @@ export function SkinCenter({ t, runtime, theme, background, externalWallpaper, d
 
                   <div className={css.backgroundRow}>
                     <div className={css.backgroundHead}>
-                      <span className={css.backgroundLabel}>{t('backgroundOpacity')}</span>
+                      <span className={css.labelWithHelp}>
+                        <span className={css.backgroundLabel}>{t('backgroundOpacity')}</span>
+                        <HelpHint content={backdropActive ? t('backgroundHint') : t('backgroundHintInert')} label={`? ${t('backgroundOpacity')}`} />
+                      </span>
                       <StepperControl
                         id="skin-center-background-opacity"
                         min={0}
@@ -599,13 +605,13 @@ export function SkinCenter({ t, runtime, theme, background, externalWallpaper, d
                         onChange={(value) => { background.set(value) }}
                       />
                     </div>
-                    <p className={backdropActive ? css.backgroundHint : css.backgroundHintMuted}>
-                      {backdropActive ? t('backgroundHint') : t('backgroundHintInert')}
-                    </p>
                   </div>
                   <div className={css.backgroundRow}>
                     <div className={css.backgroundHead}>
-                      <span className={css.backgroundLabel}>{t('backgroundBlurEmpty')}</span>
+                      <span className={css.labelWithHelp}>
+                        <span className={css.backgroundLabel}>{t('backgroundBlurEmpty')}</span>
+                        <HelpHint content={backdropActive ? t('backgroundBlurHint') : t('backgroundBlurInert')} label={`? ${t('backgroundBlurEmpty')}`} />
+                      </span>
                       <StepperControl
                         id="skin-center-background-blur-empty"
                         min={0}
@@ -630,14 +636,14 @@ export function SkinCenter({ t, runtime, theme, background, externalWallpaper, d
                         onChange={(value) => { background.setBlurContent(value) }}
                       />
                     </div>
-                    <p className={backdropActive ? css.backgroundHint : css.backgroundHintMuted}>
-                      {backdropActive ? t('backgroundBlurHint') : t('backgroundBlurInert')}
-                    </p>
                   </div>
 
                   <div className={css.backgroundRow}>
                     <div className={css.backgroundHead}>
-                      <span className={css.backgroundLabel}>{t('inputCardBlur')}</span>
+                      <span className={css.labelWithHelp}>
+                        <span className={css.backgroundLabel}>{t('inputCardBlur')}</span>
+                        <HelpHint content={t('inputCardBlurHint')} label={`? ${t('inputCardBlur')}`} />
+                      </span>
                       <StepperControl
                         id="skin-center-input-card-blur"
                         min={0}
@@ -649,12 +655,14 @@ export function SkinCenter({ t, runtime, theme, background, externalWallpaper, d
                         onChange={(value) => { background.setInputCardBlur(value) }}
                       />
                     </div>
-                    <p className={css.backgroundHint}>{t('inputCardBlurHint')}</p>
                   </div>
 
                   <div className={css.backgroundRow}>
                     <div className={css.backgroundHead}>
-                      <span className={css.backgroundLabel}>{t('bubbleOpacity')}</span>
+                      <span className={css.labelWithHelp}>
+                        <span className={css.backgroundLabel}>{t('bubbleOpacity')}</span>
+                        <HelpHint content={t('bubbleOpacityHint')} label={`? ${t('bubbleOpacity')}`} />
+                      </span>
                       <StepperControl
                         id="skin-center-bubble-opacity"
                         min={0}
@@ -666,12 +674,14 @@ export function SkinCenter({ t, runtime, theme, background, externalWallpaper, d
                         onChange={(value) => { background.setBubbleOpacity(value) }}
                       />
                     </div>
-                    <p className={css.backgroundHint}>{t('bubbleOpacityHint')}</p>
                   </div>
 
                   <div className={css.backgroundRow}>
                     <div className={css.backgroundHead}>
-                      <span className={css.backgroundLabel}>{t('bubbleBlur')}</span>
+                      <span className={css.labelWithHelp}>
+                        <span className={css.backgroundLabel}>{t('bubbleBlur')}</span>
+                        <HelpHint content={t('bubbleBlurHint')} label={`? ${t('bubbleBlur')}`} />
+                      </span>
                       <StepperControl
                         id="skin-center-bubble-blur"
                         min={0}
@@ -683,7 +693,6 @@ export function SkinCenter({ t, runtime, theme, background, externalWallpaper, d
                         onChange={(value) => { background.setBubbleBlur(value) }}
                       />
                     </div>
-                    <p className={css.backgroundHint}>{t('bubbleBlurHint')}</p>
                   </div>
 
 
@@ -787,7 +796,7 @@ export function SkinCenter({ t, runtime, theme, background, externalWallpaper, d
                             {entry.manifest.tagline ?? ''}
                           </div>
                           {report && report.status !== 'valid' && (
-                            <div className={css.integrityNote}>
+                            <div className={css.integrityNote} role="status">
                               {[
                                 report.mismatches.length > 0 ? `${t('integrityTampered')}: ${report.mismatches.join(', ')}` : null,
                                 report.missing.length > 0 ? `${t('integrityMissing')}: ${report.missing.join(', ')}` : null,

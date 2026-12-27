@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react
 import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
 
 import type { CustomThemeController, CustomThemeScheme } from './custom-theme-controller.ts'
+import { HelpHint } from './HelpHint.tsx'
 import { SegmentGroup } from './SegmentGroup.tsx'
 import { StepperControl } from './StepperControl.tsx'
 import css from './skin-center.module.css'
@@ -171,10 +172,12 @@ export function CustomThemeCard(props: CustomThemeCardProps): ReactNode {
           </div>
 
           <div className={css.customThemeFooter}>
-            <span className={css.backgroundHintMuted}>{t('customThemeResetHint')}</span>
-            <button type="button" className={css.button} disabled={disabled} onClick={() => { customTheme.reset(scheme) }}>
-              {t('customThemeReset')}
-            </button>
+            <span className={css.labelWithHelp}>
+              <button type="button" className={css.button} disabled={disabled} onClick={() => { customTheme.reset(scheme) }}>
+                {t('customThemeReset')}
+              </button>
+              <HelpHint content={t('customThemeResetHint')} label={`? ${t('customThemeReset')}`} />
+            </span>
           </div>
         </div>
       )}

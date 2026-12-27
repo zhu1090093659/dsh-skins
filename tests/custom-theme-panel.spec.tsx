@@ -92,6 +92,16 @@ describe('CustomThemeCard', () => {
     expect(host.querySelector('#skin-center-custom-theme-contrast')?.getAttribute('aria-label')).toBe('对比度')
     expect(host.querySelector('button[aria-label="对比度 +1"]')).not.toBeNull()
     expect(host.textContent).toContain('恢复当前模式默认')
+    expect(host.textContent).not.toContain(zh.customThemeResetHint)
+    const help = host.querySelector('button[aria-label="? ' + zh.customThemeReset + '"]') as HTMLButtonElement
+    expect(help).not.toBeNull()
+    expect(help.parentElement?.closest('button')).toBeNull()
+    expect(help.closest('label')).toBeNull()
+    expect(help.parentElement?.closest('label')).toBeNull()
+    act(() => { help.click() })
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toBe(zh.customThemeResetHint)
+    act(() => { help.click() })
+    expect(document.querySelector('[role="tooltip"]')).toBeNull()
   })
 
   it('keeps the color picker valid while a partial hex value is being typed', () => {

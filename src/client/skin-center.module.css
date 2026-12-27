@@ -26,6 +26,12 @@ body[data-dsh-skin-center] .headText {
   min-width: 0;
 }
 
+body[data-dsh-skin-center] .cardDescription {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
 body[data-dsh-skin-center] .pluginName {
   display: flex;
   align-items: baseline;
@@ -34,12 +40,6 @@ body[data-dsh-skin-center] .pluginName {
   font-weight: 600;
   line-height: 1.4;
   color: var(--dsw-alias-label-primary);
-}
-
-body[data-dsh-skin-center] .cardDescription {
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--dsw-alias-label-secondary);
 }
 
 body[data-dsh-skin-center] .cardBody {
@@ -428,6 +428,13 @@ body[data-dsh-skin-center] .cardName {
   white-space: nowrap;
 }
 
+body[data-dsh-skin-center] .labelWithHelp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
 body[data-dsh-skin-center] .cardTagline {
   margin: 0;
   font-size: 13px;
@@ -613,22 +620,20 @@ body[data-dsh-skin-center] .enableRow .switch {
 }
 
 body[data-dsh-skin-center] .enableLabel {
-  grid-column: 1;
-  grid-row: 1;
   font-size: 14px;
   font-weight: 400;
   line-height: 22px;
   color: var(--dsw-alias-label-primary);
 }
 
-body[data-dsh-skin-center] .enableHint {
+body[data-dsh-skin-center] .enableLabelGroup {
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-width: 0;
-  margin: 0;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--dsw-alias-label-secondary, #6b7280);
+  justify-self: start;
 }
 
 body[data-dsh-skin-center] .switch {
@@ -953,20 +958,6 @@ body[data-dsh-skin-center] .backgroundRange:focus-visible {
   outline-offset: 2px;
 }
 
-body[data-dsh-skin-center] .backgroundHint {
-  margin: 0;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--dsw-alias-label-secondary, #6b7280);
-}
-
-body[data-dsh-skin-center] .backgroundHintMuted {
-  margin: 0;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--dsw-alias-label-tertiary, #9aa4b5);
-}
-
 @media (prefers-reduced-motion: reduce) {
   body[data-dsh-skin-center] .pluginCard,
   body[data-dsh-skin-center] .card,
@@ -1162,7 +1153,7 @@ body[data-dsh-skin-center] .customThemeColor:focus-visible {
 body[data-dsh-skin-center] .customThemeFooter {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   padding-top: 2px;
 }
@@ -1520,4 +1511,3 @@ body[data-dsh-skin-center] .dirBrowserActions {
   justify-content: flex-end;
   gap: 8px;
 }
-
