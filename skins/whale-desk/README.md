@@ -34,7 +34,7 @@ Restores styling for notifications, permission dialogs, file icons and right sid
 ![Light desktop preview](preview/light.jpg)
 ![Dark desktop preview](preview/dark.jpg)
 
-The two desktop previews use sample data. Browser regression tests cover the native tooltip label, the collapsed sidebar at 650 px, message action rows and settings illustrations. The responsive tests use dsh-web-all 0.4.28 styles and simulated pages.
+Both previews are direct Windows desktop captures of Whale Desk 1.1.4 on DSH 0.4.0-rc.2 with Skin Center 0.4.32, using an isolated profile without overlays or added version labels. Browser regression tests cover the native tooltip label, the collapsed sidebar at 650 px, message action rows and settings illustrations. The responsive tests use dsh-web-all 0.4.28 styles and simulated pages.
 
 The package includes two full WOFF2 fonts. The 13 inherited illustrations use WebP inside SVG frames at their original dimensions.
 
