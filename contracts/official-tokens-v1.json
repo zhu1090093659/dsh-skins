@@ -3,7 +3,7 @@
   "contractVersion": 1,
   "source": "official surfaces: @deepseek-ai/dsh-client-ui-theme@0.2.2-rc.1 lib + @deepseek-ai/dsh-web-frontend@0.2.2-rc.1 dist/assets",
   "excludedPrefix": "--dsw-static-",
-  "count": 335,
+  "count": 336,
   "tokens": [
     "--dsw-alias-bg-base",
     "--dsw-alias-bg-document-preview",
@@ -121,6 +121,7 @@
     "--dsw-alias-tooltip-key-bg",
     "--dsw-alias-turn-trigger-bg",
     "--dsw-alias-turn-trigger-bg-hover",
+    "--dsw-corner-radius-scale",
     "--dsw-corner-shape",
     "--dsw-elevation-panel",
     "--dsw-elevation-prominent",

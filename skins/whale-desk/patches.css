@@ -5972,7 +5972,7 @@ body [data-sidebar-right-panel] :is([class^="_tab_"],[class*=" _tab_"]):is([clas
 /* SJ-SURFACE-DESIGN-V226 — light paper design; excludes generic dialogs.
    Scope uses installed component classes. No labels, workflow or application data changed. */
 body :is([class$="_menu"]:where(:has([class$="_rowTask"])),:is([class$="_panel"][class*="_clock"],[class$="_clock"][class*="_panel"]),[class$="_menu"]:where(:has([class$="_rowLineLive"],[class$="_stopArmed"])),[class$="_entry"]:where([data-sidebar-right-guide] *),[class$="_card"]:where([data-approval-key] *),[class$="_card"]:where([data-plan-review-key] *),[class$="_card"]:where([data-tool="ask_question"],[data-tool="ask_question"] *),:is([class$="_section"],[class*="_section "]):where(:is([data-plugin-panel],[data-dsh-plugin="dsh-web-ui-market"]) *),:is([class$="_panel"],[class*="_panel "]):where([data-dsh-plugin="dsh-web-ui-market"] *),:is([class$="_panel"],[class*="_panel "]):where([data-dsh-plugin="skill-explorer"] *),:is([class$="_panel"],[class*="_panel "]):where([data-dsh-plugin="task-board"] *)) {
- --dsw-radius-sm:5px;--dsw-radius-md:6px;--dsw-radius-lg:9px;--dsw-radius-xl:11px;
+ --dsw-radius-sm:calc(5px * var(--dsw-corner-radius-scale, 1));--dsw-radius-md:calc(6px * var(--dsw-corner-radius-scale, 1));--dsw-radius-lg:calc(9px * var(--dsw-corner-radius-scale, 1));--dsw-radius-xl:calc(11px * var(--dsw-corner-radius-scale, 1));
  --dsw-alias-bg-layer-3:#fffaf0;--dsw-alias-label-primary-foreground:#fffdf6;
  --dsw-alias-button-primary-fill:#7d4477;--dsw-alias-button-primary-hover:#683863;
  --dsw-alias-button-info-fill:#7d4477;--dsw-alias-button-info-hover:#683863;

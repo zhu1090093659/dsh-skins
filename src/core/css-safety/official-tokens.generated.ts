@@ -119,6 +119,7 @@ export const OFFICIAL_TOKENS: readonly string[] = [
   "--dsw-alias-tooltip-key-bg",
   "--dsw-alias-turn-trigger-bg",
   "--dsw-alias-turn-trigger-bg-hover",
+  "--dsw-corner-radius-scale",
   "--dsw-corner-shape",
   "--dsw-elevation-panel",
   "--dsw-elevation-prominent",

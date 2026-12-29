@@ -6478,7 +6478,7 @@ body .OUqwTW_panel ._tab_6nhg2_134._tabActive_6nhg2_346 {background:#dfedf2;colo
 /* SJ-SURFACE-DESIGN-V226 — light paper design; excludes generic dialogs.
    Scope uses installed component classes. No labels, workflow or application data changed. */
 body :is(.q7hbua_menu,.CVUQCW_panel,.foD-wG_menu,.zpy3TW_entry,.j_8BDW_card,.P2izSq_card,.LqhxcW_card,.d99neW_section,.mL8Uca_panel,.ptK59a_panel,.Qzh-QG_panel) {
- --dsw-radius-sm:5px;--dsw-radius-md:6px;--dsw-radius-lg:9px;--dsw-radius-xl:11px;
+ --dsw-radius-sm:calc(5px * var(--dsw-corner-radius-scale, 1));--dsw-radius-md:calc(6px * var(--dsw-corner-radius-scale, 1));--dsw-radius-lg:calc(9px * var(--dsw-corner-radius-scale, 1));--dsw-radius-xl:calc(11px * var(--dsw-corner-radius-scale, 1));
  --dsw-alias-bg-layer-3:#fffaf0;--dsw-alias-label-primary-foreground:#fffdf6;
  --dsw-alias-button-primary-fill:#287499;--dsw-alias-button-primary-hover:#205e80;
  --dsw-alias-button-info-fill:#287499;--dsw-alias-button-info-hover:#205e80;

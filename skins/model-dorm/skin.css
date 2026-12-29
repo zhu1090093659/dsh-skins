@@ -225,12 +225,12 @@
      圆角尺寸补齐 —— 这里**不能**学零圆角那套，玻璃面板的圆角是它的语言。 */
   --dsw-focus-ring-color: #b4551a;
   --dsw-focus-ring-width: 2px;
-  --dsw-radius-xs: 4px;
-  --dsw-radius-sm: 8px;
-  --dsw-radius-md: 10px;
-  --dsw-radius-lg: 14px;
-  --dsw-radius-xl: 18px;
-  --dsw-radius-panel: 16px;
+  --dsw-radius-xs: calc(4px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-sm: calc(8px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-md: calc(10px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-lg: calc(14px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-xl: calc(18px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-panel: calc(16px * var(--dsw-corner-radius-scale, 1));
   --dsw-menu-surface-fill: rgba(253, 244, 234, 0.92);
   --dsw-alias-menu-icon: #6b4f47;
   --dsw-alias-menu-group-header-fill: rgba(250, 240, 230, 0.64);
@@ -399,12 +399,12 @@ body[data-ds-dark-theme] {
   /* ── 第四批：契约未收录的运行期 token（清单见亮色块）──────────────── */
   --dsw-focus-ring-color: #e39a55;
   --dsw-focus-ring-width: 2px;
-  --dsw-radius-xs: 4px;
-  --dsw-radius-sm: 8px;
-  --dsw-radius-md: 10px;
-  --dsw-radius-lg: 14px;
-  --dsw-radius-xl: 18px;
-  --dsw-radius-panel: 16px;
+  --dsw-radius-xs: calc(4px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-sm: calc(8px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-md: calc(10px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-lg: calc(14px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-xl: calc(18px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-panel: calc(16px * var(--dsw-corner-radius-scale, 1));
   --dsw-menu-surface-fill: rgba(62, 45, 50, 0.92);
   --dsw-alias-menu-icon: #e6d5ca;
   --dsw-alias-menu-group-header-fill: rgba(114, 85, 93, 0.60);

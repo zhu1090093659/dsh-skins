@@ -170,12 +170,12 @@ body[data-ds-dark-theme] {
   --dsw-alias-file-diff-deleted-marker: #b3261e;
 
   /* MD3 形状尺度：4 / 8 / 12 / 16 / 28 */
-  --dsw-radius-xs: 4px;
-  --dsw-radius-sm: 8px;
-  --dsw-radius-md: 12px;
-  --dsw-radius-lg: 16px;
-  --dsw-radius-xl: 28px;
-  --dsw-radius-panel: 28px;
+  --dsw-radius-xs: calc(4px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-sm: calc(8px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-md: calc(12px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-lg: calc(16px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-xl: calc(28px * var(--dsw-corner-radius-scale, 1));
+  --dsw-radius-panel: calc(28px * var(--dsw-corner-radius-scale, 1));
   --dsw-focus-ring-color: #6750a4;
   --dsw-focus-ring-width: 3px;
 }
