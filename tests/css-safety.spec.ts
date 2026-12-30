@@ -392,8 +392,34 @@ describe('official token contract', () => {
       '--dsw-alias-label-document-preview',
       '--dsw-alias-bg-layer-4',
       '--dsw-alias-label-error',
+      '--dsw-alias-markdown-quote-bar',
     ]) {
       expect(OFFICIAL_TOKENS).toContain(token)
+    }
+  })
+
+  it('user gets no synthetic fallback tints for transparent stops, washes, inverted hovercards, tooltips, or on-color labels', () => {
+    // Given a skin defining base, layer-1 and label anchors
+    const css = [
+      ':root {',
+      '  --dsw-alias-bg-base: #141a2e;',
+      '  --dsw-alias-bg-layer-1: #181f36;',
+      '  --dsw-alias-label-primary: #fff5ec;',
+      '}',
+    ].join('\n')
+    // When fallback derivation runs against the synced 0.4.1-alpha.1 token contract
+    const { code } = transformSkinCss(css, { skinId: ID, filename: 'skin.css', deriveFallbacks: true })
+    // Then transparent, wash, inverted hovercard, tooltip, and on-color tokens remain untinted
+    for (const excluded of [
+      '--dsw-specific-sidebar-wash-top-clear:',
+      '--dsw-alias-hovercard-bg:',
+      '--dsw-alias-tooltip-label:',
+      '--dsw-alias-label-on-color:',
+      '--dsw-alias-bg-presentation-stage:',
+      '--dsw-specific-sidebar-glass-collapsed-fill:',
+      '--dsw-specific-sidebar-right-flash:',
+    ]) {
+      expect(code).not.toContain(excluded)
     }
   })
 })

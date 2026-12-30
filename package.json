@@ -36,7 +36,8 @@
                            }
             },
     "engines":  {
-                    "node":  "\u003e=24.9.0"
+                    "node":  "\u003e=24.9.0",
+                    "dsh":  "\u003e=0.4.0-rc.2"
                 },
     "packageManager":  "pnpm@11.24.0",
     "scripts":  {

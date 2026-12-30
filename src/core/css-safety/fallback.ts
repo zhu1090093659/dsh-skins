@@ -8,7 +8,7 @@ interface FallbackGroup {
 }
 
 const EXCLUDED =
-  /(^|-)(mask|shadow|button|state|error|warning|success|danger|info|caution|brand|scrollbar|foreground|inverted|dimmed)(-|$)|-font-|linear-|ease|duration|transition/
+  /(^|-)(mask|shadow|button|state|error|warning|success|danger|info|caution|brand|scrollbar|foreground|inverted|dimmed|hovercard|tooltip|on-color|presentation-stage|wash|clear|glass|flash)(-|$)|-font-|linear-|ease|duration|transition/
 
 const GROUPS: FallbackGroup[] = [
   { skip: /-bg-/, anchors: ['--dsw-alias-bg-layer-1', '--dsw-alias-bg-base'], alpha: 65 },
