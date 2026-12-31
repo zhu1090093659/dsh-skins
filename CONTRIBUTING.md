@@ -70,14 +70,39 @@ asset READMEs are bilingual (`README.md` + `README.zh.md`).
 
 ## Release
 
-The version is per-repository: it advances here and no longer with the dsh-web
-monorepo. To cut a release, bump `version` in `package.json`, add the matching
-`docs/release-notes/vX.Y.Z.md`, commit both, then push the tag:
+The family release aligns this package to the same `X.Y.Z` as
+`@linxin666/dsh-web-all`, because the dsh-web aggregate pins this package by
+exact version and its release tests require equality. Publish this satellite
+before the dsh-web release tag: bump `version` in `package.json`, add the
+matching `docs/release-notes/vX.Y.Z.md` (required by `release.yml`, which
+fails when it is missing), run the release gates, commit both files, then
+push `main` and the tag.
+
+`main` is protected by ruleset `main-branch-policy` (PR with 0 required
+approvals plus the check `skin catalog, typecheck, test and build`, no
+non-fast-forward, no deletion). Only the named `bypass_actors` users can push
+`main` directly (currently `zhu1090093659` and `Aa728848`, read live with
+`gh api repos/zhu1090093659/dsh-skins/rulesets`); everyone else merges a PR
+with the required check green before tagging a commit on `origin/main`.
+
+Local gates matching `release.yml` before tagging:
 
 ```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+pnpm skin-hooks:check
+pnpm skin-center:check
+node --test scripts/*.test.mjs
+pnpm typecheck
+pnpm test
+git push origin main
 git tag vX.Y.Z
 git push origin vX.Y.Z
 ```
+
+If publish succeeded but registry propagation or Release creation failed,
+rerun the existing tag via `release.yml` `workflow_dispatch` (`tag` input)
+instead of moving the tag; the workflow skips an already-published version.
 
 The tag is the release switch. `.github/workflows/release.yml` reruns the CI
 gates, refuses to publish when `package.json` disagrees with the tag, publishes
