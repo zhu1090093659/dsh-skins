@@ -1,0 +1,40 @@
+# Agent Note: 2027-01-01 皮肤收录维护轮
+
+Status: implemented
+
+## Problem
+
+本轮处理 `zhu1090093659/dsh-skins` 全部 4 个起始开放 PR（起始远端 `main` 基线 `f81fd2ed77ea3b8a057029501c79184a94e103d2`），同属 `/pr-maintenance` 默认范围（四个卫星仓全部开放 PR）的一部分；`dsh-pet` 与 `dsh-presets` 起始无开放 PR。本仓 4 个 PR 的评审与合并决策在本轮内全部完成，收尾说明同时记录了 `dsh-community-plugins` 队列并行推进期间的状态。
+
+宿主与规则环境较 12-29 轮有变化：本机活跃宿主 DSH 已从 `0.4.0-rc.1` 升级到 `0.4.1-alpha.1`（npm `@deepseek-ai/dsh` `latest`/`next` 仍为 `0.4.0-rc.2`），Skin Center 包在 `origin/main` 为 `0.4.45`。线上 ruleset `main-branch-policy` 实测 `pull_request` 规则 `required_approving_review_count: 0`、必需检查仅 `skin catalog, typecheck, test and build`、`strict_required_status_checks_policy: false`、禁非快进与删除，`bypass_actors` 为具名 User `zhu1090093659`（当前认证账号）与 `Aa728848`。
+
+4 个 PR 正式 review 均只有当前账号自己的历史 `CHANGES_REQUESTED`，协作者正式 review 数为 0（非当前账号、非作者、非 bot 的 APPROVED/CHANGES_REQUESTED/COMMENTED 为 0）。4 位作者经 `node scripts/submission-policy.mjs --login` 与 `--text-file` 实测均不在封禁名单（名单仅 `LOrz-3`），标题与正文均未命中 `prohibitedWorks` 关键词正则；GitHub `Submission policy` 等 `pull_request_target` 工作流仍 `startup_failure`，属平台侧问题且非必需检查，继续以本地政策脚本与 `verify-evidence.mjs` 补足核验。
+
+队列构成：2 个反馈更新 PR（`#124` 云绒 Cloud Fleece v1.0.1 新皮肤收录，head 从 `02a00c12` 推进到 `df06cc82d66215ad4e5618eed4f2972b579f86ae`，`maintainerCanModify=false`；`#123` 既有皮肤 Whale Desk 1.1.4 装饰修复，head 从 `ff1a8f05` 推进到 `3f09c70db8b9cbd7e4caea00247d91a5497f4e46`，`maintainerCanModify=true`）与 2 个自 12-14 起停留在 `CHANGES_REQUESTED` 的未变化旧 PR（`#120` 普鲸 `05e27e88`、`#116` 契约文档 `0d39552c`）。主会话带 `GITHUB_REPOSITORY=zhu1090093659/dsh-skins` 与 `GITHUB_TOKEN` 实跑 `node scripts/verify-evidence.mjs --pr`：`#123`（16/16）与 `#124`（4/4）正文嵌图与 `evidence/` 提交文件 sha256 逐字节一致，均 `pass`；两 PR 当前 head 上的必需检查 `skin catalog, typecheck, test and build` 均为 `SUCCESS`。
+
+## Decision
+
+- **合入 `#124`（`zeusxx`，云绒 Cloud Fleece v1.0.1，head `df06cc82`），主会话在当前 head 提交 `APPROVED` review 后 `gh pr merge --squash`（不加 `--admin`），合并提交 `c6c85f63932f7c4eb73b0e7782390f7d57832cf7`（`2027-01-01T03:56:29Z`）。三项内容闸门均通过：**
+  - Gate 1 证据 `pass`：新增 4 张 `1680x1515` PNG 分别对应浅色欢迎 `doze`（趴袖小憩）、浅色对话侧栏 `welcome-morning`（揉眼公仔）、深色欢迎 `hold-star`（抱发光星）、深色对话侧栏 `listen`（托腮趴云垫、星在云垫左侧而非抱星），与正文首段及 `skin.json` 四幕一致。主会话与子代理独立验证并非旧图重贴：旧 evidence 的 sha256 恰等于上游 v1.0.1 包内 `preview/{light,dark}.png`（`1680x1284`），新图工作区为「湖畔手记」、模型 `Sample`、带新焦点环，与旧图/上游另外两张预览缩放后 PSNR 仅 13.59–21.07 dB；`preview/{light,dark}.jpg` 也由新截图导出（与新 evidence PSNR 44.41/42.19 dB）。匿名 `curl` 正文 raw 链接免登录可达且 sha256 一致。市场试穿截图未单独附，按上轮与 `#119`/`#122` 尺度列为非阻塞建议。
+  - Gate 2 版权 `pass`：PR 描述中英双语写明「本人（贡献者 zeusxx）对本提交素材承担版权与合规责任，并保证依据 ZipZipPipe 公开发表的署名与非商业使用条款有权以非商业方式分发这些改编插画」；`NOTICE`、`README.md`、`README.zh.md` 均补齐「仅供个人非商业使用」、非官方、与 `zhu1090093659/dsh-skins` 及 DeepSeek 官方无关、权利归原权利人（角色设计归 ZipZipPipe，插画为 zeusxx 用 OpenAI 工具参考创作的改编）、贡献者担责且仓库仅作分发；`skin.json` `license`/`attribution` 同步 `personal, non-commercial`，全文无「已获授权」表述。上游 `zeusxx/dsh-cloud-fleece` tag `v1.0.1` tarball 中 `skin.css`、`patches.css`、`LICENSE` 与 4 张 `assets/*.png` 的 sha256 与 PR 全部一致。
+  - Gate 3 美学 `pass`：主会话与子代理各自独立用多模态实读全部 10 张目标图（4 evidence + 2 preview + 4 立绘素材），黏土公仔造型统一、五官手部正常、透明底干净（边缘 alpha 1–6）、公仔不遮标题/会话行/页脚；Tooltip 对比度浅 9.30:1、深 10.03:1，正文三级文字 token 浅 11.06/7.27/6.02:1、深 12.88/10.34/7.47:1。
+  - 技术与本地门禁：只读跑 `transformSkinCss` 两份 CSS 均 0 违规（`patches.css` 106 条 `[class*=]` 提示为非阻断 warning；其中 14 个 Web 哈希类名在宿主 `0.4.1-alpha.1` 编译 CSS 中逐字命中，桌面专用哈希类在 Web 下惰性已在 review 说明为非阻塞边界）；侧栏选择器链 `_root:not(_collapsed) > _scrollRegion > [data-sidebar-scrollport]` 与 `grid-row: 5` 核实无 52px 收起残留。因 `maintainerCanModify=false` 未推 fork，主会话在唯一任务 worktree（`satellites/dsh-skins.pr-maint-20261231-skins`）将 `df06cc82` rebase 到当时最新 `origin/main`（`f81fd2e`），本地 rebase 树与 `git merge-tree --write-tree` 合并树逐字节相同（tree `165a49caf93e8de275c2a7be6720b9bddef023ac`），且 diff 仅限 `skins/cloud-fleece/` 与 `evidence/cloud-fleece-*`；在该树上串行跑 `pnpm install --frozen-lockfile --ignore-scripts --prefer-offline`、`pnpm build`、`pnpm skin-hooks:check`、`pnpm skin-center:check`、`node --test scripts/*.test.mjs`、`pnpm typecheck`、`pnpm test`（79 文件 878 测试全过）与 `git diff --check` 全部 exit 0 后合并。
+- **合入 `#123`（`Xtsaixuexi`，Whale Desk 1.1.4，head `3f09c70d`），主会话在当前 head 提交 `APPROVED` review 后 `gh pr merge --squash`（不加 `--admin`），合并提交 `78f3e949657161195688ef3d3c5fa6a873040051`（`2027-01-01T03:59:40Z`）。三项内容闸门均通过：**
+  - Gate 1 证据 `pass`：新 `preview/{light,dark}.jpg` 与 `evidence/whale-desk/desktop-{light,dark}.jpg` sha256 完全一致（`0eccf38b…`、`dc73ee5f…`），尺寸 `1603x1028`（`main` 旧图为 `1602x1028`）；与 `main` 旧图上方 900 行均值差 3.45/2.87、差值 >25 的像素达 38,870/28,651 个（对比上轮被 CR 的旧图重贴仅 116/5 个），差分与实读证实来自新增「任务看板」侧栏入口与新版布局的真实环境差异，非后贴角标。16 张图覆盖上轮点名缺失场景（Toast、MD/CSS/JS 文件卡与右侧标签、侧栏收起无 52px 残留、金/蓝单飞机、reduced 静止态、亮暗新建任务弹窗、亮暗设置、市场卡片与本地皮肤中心「试穿中」）。两张权限弹窗图与 `ff1a8f05` 字节一致，而 `ff1a8f05..3f09c70` 的 27 对改动仅为图标 fill、飞机描边与 caption 变量，不触碰 `:not()` 排除 `_confirmation` 的弹窗规则。
+  - Gate 2 版权 `pass`：PR 描述与 `NOTICE`/`LICENSE`/`LICENSE-ARTWORK`/双语 README 沿用已合入 `#122` 的责任与许可口径；上游 `Alphazerolan/diy-journal-skin` commit `e688204` 的 MIT `LICENSE` 与包内一致，`Small-tailqwq/dsh-deep-whale` `NOTICE` 署名链（上善、ZipZipPipe）核实一致，`ARTWORK.json` 的 13+13+2 个哈希全部匹配，两款 OFL 字体随包。
+  - Gate 3 美学 `pass`：主会话实读全部 18 张 preview+evidence 图，子代理另实读 54 张产物图与 5 张放大/差分核验图（共 59 张）；水彩书桌主体完整无畸变、13 张 Q 版设定统一、弹窗与文件卡文字清晰。Tooltip 对比度 10.15/10.52:1，`--desk-dialog-caption` 达浅 5.26–5.91:1、深 6.03–7.66:1。
+  - 技术与本地门禁：`[class^=` 从 389 降为 0、`data-cg-*` 清零；`transformSkinCss` 对 PR 原样及与 `origin/main`（`f81fd2e`）三方合并结果均 0 报错，合并保留 `main` 的 `--dsw-corner-radius-scale` 且未回退 `skin.css`；`0.4.1-alpha.1` 哈希类、`data-sidebar-collapsed`、`data-state="ongoing"`、`_confirmation` 锚点均核对存在。4 项非阻塞项写入 review（`market.jpg` 远程懒加载缩略图空白而本地 `try-on.jpg` 正常、深色左下角既有亮矩形插画、`running.jpg` 运行说明小字压木纹对比约 3.5:1、README 双语一句措辞差异）。主会话在唯一任务 worktree 将 `3f09c70d` rebase 到当时最新 `origin/main`（`c6c85f63`），本地 rebase 树与 `merge-tree` 树完全一致（tree `564279641233b8a93003309da8d868f151334318`），diff 仅限 `skins/whale-desk/` 与 `evidence/whale-desk/`，同上一套全量本地门禁全部通过后合并。
+- **`#120`（head `05e27e88`）与 `#116`（head `0d39552c`）保持原样开放，不重复评论、不提交新 review、不合并、不关闭。** 两者 head 自 12-14 `CHANGES_REQUESTED` 起未变：`#120` 再分发授权仍未核实（PR 勾选清单中再分发授权项仍未勾选），作者 12-14 留言明确请求保留 PR 以便核实授权与改图；`#116` 的 `dsh-tasks-flow` 与 `@local/dsh-tasks-flow` 在官方 npm（`registry.npmjs.org`）仍为 E404，`origin/main` 的 `community.json` 中 `tasks-flow` 命中数为 0，外部插件仍未进入生态，原契约登记时机与 `card` 行耦合两项阻塞未消除。
+
+## Alternatives considered
+
+- **仅凭 GitHub 必需 CI 绿就合入 `#123`/`#124`。** 否决：上轮 `#123` 的必需 CI 也是绿，但像素比对抓到了旧图重贴版本角标；本轮改为由主会话与子代理分别实读图片、做 PIL 像素/PSNR 对比、核对源码包哈希与宿主 `0.4.1-alpha.1` 选择器后才放行。
+- **由维护者代改 `#124` 的版权落字后合并。** 否决：公共规则禁止维护者代贡献者补齐或背书版权责任（且该 fork `maintainerCanModify=false` 推不上去）；本轮作者已自行在 PR 与仓库文件中落齐全部字样，无需维护者改文件。
+- **因为多日未更新而关闭 `#120`/`#116`，或在 head 未变时重复发 CR 催更。** 否决：延续收录轮惯例，未变化的 `CHANGES_REQUESTED` 保持开放；`#120` 作者还明确请求保留修订。
+- **每个皮肤 PR 各推一次 `dsh-web` gitlink 触发多次市场部署。** 否决：留待本轮收尾将实际内容有变化的卫星仓钉版合并到同一个 gitlink 提交再推 `origin/dev`。
+
+## Consequences
+
+- `dsh-skins` 开放 PR 从 4 个收敛到 2 个（`#120`、`#116` 保持指向当前 head 的 `CHANGES_REQUESTED`）；`main` 新增两个 squash 合并提交 `c6c85f63`（云绒收录）与 `78f3e949`（Whale Desk 1.1.4）以及本篇 Note 提交。两个合并提交上的远端 `push` CI（`ci.yml` run `53085198228`、`53085502002`）均已 `completed`/`success`。
+- `market-inputs.lock.json` 中 `skins` 输入映射本仓 `skins/` 目录，本轮 `cloud-fleece` 新增与 `whale-desk` 更新属于市场内容变更：`dsh-web` 需在本 Note 推送后把 `satellites/dsh-skins` gitlink 移到远端 `origin/main` 可达 tip，并在同一个 gitlink 提交里与社区插件索引钉版一起完成本地 `market:fetch`/`market:build`/`market:check` 与推送 `origin/dev`，核对 `deploy-market.yml` 跑绿后线上商店才会更新（`market/dist` 不入库）。
+- 未验证边界：评审机为 Linux；`#124` 截图环境 `DSH Web 0.4.0-rc.1` / Skin Center `0.4.41`（Windows）与 `#123` 披露环境 `0.4.0-rc.2` / Skin Center `0.4.32`（Windows）未在本机重拍，画面内无数字版本串角标，版本归属依据作者披露、README 与新版界面结构（任务看板入口、新版模型选择器等）及像素差佐证；未在运行中的 `127.0.0.1:8099` 动态装皮实测窄屏 `<720px`、`forced-colors`、Tooltip 悬停、侧栏收起动画中间帧与桌面客户端表现（桌面哈希类在 Web 包中不存在，属未测边界）；未复跑 `#123` 作者声明的 80 项基于 `0.3.0-rc.4` 样式模块的浏览器回归；Pixiv/B站原始页面结论沿用上轮亲开记录并与上游 `THIRD-PARTY-NOTICES.md` 交叉一致。
