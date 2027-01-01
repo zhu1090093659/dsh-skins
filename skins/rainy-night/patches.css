@@ -631,7 +631,7 @@ body [data-composer-card] button[aria-haspopup='listbox'] {
   color: #e8f2f5f2 !important;
 }
 /* 发送键：圆钮。禁用态退成细线圈 —— 「还没画完」是线，可以按了才是那块实心。 */
-body [data-composer-card] button:not([aria-haspopup]):not([data-slot='conversation.input.attachments'] *):not([disabled]) {
+body [data-composer-card] button:not([aria-haspopup]):not([aria-expanded]):not([data-slot='conversation.input.attachments'] *):not([disabled]) {
   border-radius: 999px;
 }
 body [data-composer-card] button[disabled] {
@@ -866,7 +866,7 @@ body [data-clock] {
    position: relative 一覆盖就掉进 64px .imageItem 的流式排版、被挤出盒外，同时失去
    .imageItem:hover .remove{opacity:1} 的悬停浮现 —— 表现就是「删除按钮不见了」。
    用插槽名而不是哈希类名（JVDQca_remove / _54WpYG_remove 每次发版都会变）。 */
-body [data-composer-card] button:not([aria-haspopup]):not([data-slot='conversation.input.attachments'] *) {
+body [data-composer-card] button:not([aria-haspopup]):not([aria-expanded]):not([data-slot='conversation.input.attachments'] *) {
   position: relative;
   border-radius: 9px !important;
   border: 1px solid #38b9e899 !important;
@@ -877,23 +877,23 @@ body [data-composer-card] button:not([aria-haspopup]):not([data-slot='conversati
     0 0 18px #38b9e873 !important;
   transition: box-shadow 0.16s ease, filter 0.16s ease;
 }
-body [data-composer-card] button:not([aria-haspopup]):not([data-slot='conversation.input.attachments'] *):hover:not([disabled]) {
+body [data-composer-card] button:not([aria-haspopup]):not([aria-expanded]):not([data-slot='conversation.input.attachments'] *):hover:not([disabled]) {
   background-image: linear-gradient(180deg, #66c8eb 0%, #f79c588c 100%) !important;
   box-shadow: 0 0 0 1px #f79c58d9, inset 0 1px 0 #f79c58cc,
     0 0 26px #f79c5873 !important;
 }
-body [data-composer-card] button:not([aria-haspopup]):not([data-slot='conversation.input.attachments'] *) svg {
+body [data-composer-card] button:not([aria-haspopup]):not([aria-expanded]):not([data-slot='conversation.input.attachments'] *) svg {
   filter: drop-shadow(0 0 6px #f79c5899);
 }
 /* 禁用态（输入框还空着）：退成一根细线圈 + 暗橙箭头 —— 「还没画完」是线，可以按了才是那块实心。 */
-body [data-composer-card] button:not([aria-haspopup]):not([data-slot='conversation.input.attachments'] *)[disabled] {
+body [data-composer-card] button:not([aria-haspopup]):not([aria-expanded]):not([data-slot='conversation.input.attachments'] *)[disabled] {
   background-image: none !important;
   background-color: transparent !important;
   border: 1px solid #2e538899 !important;
   color: #f79c586b !important;
   box-shadow: none !important;
 }
-body [data-composer-card] button:not([aria-haspopup]):not([data-slot='conversation.input.attachments'] *)[disabled] svg {
+body [data-composer-card] button:not([aria-haspopup]):not([aria-expanded]):not([data-slot='conversation.input.attachments'] *)[disabled] svg {
   filter: none;
 }
 /* 访问模式那颗（官方插槽 conversation.input.permission）是 chip，别吃上面那套。 */
