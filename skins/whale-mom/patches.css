@@ -2,11 +2,11 @@
   background: none;
 }
 
-[data-phase="active"] [class*="composerSeat"] {
+[data-phase="active"] [data-composer-seat] {
   background: none !important;
 }
 
-[data-phase="active"] [class*="composerSeat"]:before {
+[data-phase="active"] [data-composer-seat]:before {
   content: "";
   z-index: -1;
   pointer-events: none;
@@ -52,21 +52,21 @@ body[data-ds-dark-theme] [data-pane="sidebar"] *, body[data-ds-dark-theme] [data
   text-shadow: 0 1px 2px #04070f99;
 }
 
-body[data-ds-dark-theme] [class*="previewBadge"] {
+body[data-ds-dark-theme] [data-slot="conversation.hero.headline"] + span {
   color: #eef2f8 !important;
 }
 
-[class*="markdown"] :is(p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th) {
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) :is(p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th) {
   color: var(--dsh-skin-text-strong);
   font-weight: 500;
 }
 
-[class*="summary"], [class*="timeEnd"], [data-chat-running] [data-shimmer], [class*="usage"], [class*="footerItem"], [class*="footerHint"] {
+[data-variant="think"] [data-shimmer-decoration] + span, [data-variant="others"] [data-shimmer-decoration] + span, [data-context-summary], [data-system-sources], [data-chat-running] [data-shimmer], [data-turn-tail], [data-composer-stat] {
   color: var(--dsh-skin-text-mid);
   font-weight: 500;
 }
 
-[class*="chipLabel"], [class*="bubble"] {
+[data-composer-chip], [data-message-bubble] {
   color: var(--dsh-skin-text-strong);
   font-weight: 500;
 }
@@ -76,40 +76,40 @@ body[data-ds-dark-theme] [class*="previewBadge"] {
    theme --dsh-skin-text-strong is near-black, which made "今日 / 空闲时段"
    unreadable on that background; the compound selector here is more specific
    and restores the pet's own light text color. */
-[data-dsh-pet-root] [class*="bubble"] {
+[data-dsh-pet-root] :is([data-dsh-pet-announcement], [role="status"]) {
   color: #f4f7ff;
 }
 
-[class*="markdown"]:not([class*="Payload"]):not([class*="Preview"]) {
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) {
   background: var(--dsh-skin-bubble-v2);
   border-radius: 18px;
   padding: 12px 16px;
 }
 
-[class*="thinkBody"], [data-context-source="true"] ~ [class*="body"], [class*="root"][data-open] [class*="body"] {
+[data-variant="think"] [data-disclosure-row] + div, [data-context-injection-body], [data-open]:has(> [data-disclosure-header]) > div:not([data-disclosure-header]) {
   background: var(--dsh-skin-bubble-v4);
   border-radius: 16px;
   margin: 6px 0;
   padding: 12px 14px;
 }
 
-[class*="assistantContent"] [class*="summary"], [class*="summary"], [data-context-source="true"] {
+[data-variant="think"] [data-shimmer-decoration] + span, [data-variant="others"] [data-shimmer-decoration] + span, [data-context-summary], [data-system-sources], [data-context-source] {
   background: var(--dsh-skin-bubble-v3);
   border-radius: 14px;
   padding: 4px 10px;
 }
 
-[data-context-source="true"] ~ [class*="summary"] {
+[data-context-summary] {
   background: var(--dsh-skin-bubble-v4);
   border-radius: 14px;
   padding: 4px 10px;
 }
 
-[class$="modal"] {
+[role="dialog"] {
   background: #fffffff7;
 }
 
-body[data-ds-dark-theme] [class$="modal"] {
+body[data-ds-dark-theme] [role="dialog"] {
   background: #1c2646f5;
 }
 

@@ -6,12 +6,12 @@ body {
 }
 
 [id="root"],
-:is([data-dsh-frame], [data-pane="conversation"], [data-slot="conversation"], [data-dsh-surface="conversation"], [data-dsh-part="scrollport"], [data-conversation-scroll], [class*="centerCol"], [class*="frame"], [class*="-l6A3q_root"]) {
+:is([data-dsh-frame], [data-pane="conversation"], [data-slot="conversation"], [data-dsh-surface="conversation"], [data-dsh-part="scrollport"], [data-conversation-scroll]) {
   background: transparent !important;
 }
 
 body[data-ds-dark-theme] [id="root"],
-body[data-ds-dark-theme] :is([data-dsh-frame], [data-pane="conversation"], [data-slot="conversation"], [data-dsh-surface="conversation"], [data-dsh-part="scrollport"], [data-conversation-scroll], [class*="centerCol"], [class*="frame"], [class*="-l6A3q_root"]) {
+body[data-ds-dark-theme] :is([data-dsh-frame], [data-pane="conversation"], [data-slot="conversation"], [data-dsh-surface="conversation"], [data-dsh-part="scrollport"], [data-conversation-scroll]) {
   background: transparent !important;
 }
 
@@ -27,7 +27,7 @@ body[data-ds-dark-theme] [data-composer-card] {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
 }
 
-:is([class*="headlineText"], [class*="titleGroup"]) {
+:is([data-slot="conversation.hero.headline"], [data-slot="conversation.hero.headline"] + span) {
   color: #fff !important;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 1px 2px #000 !important;
 }
@@ -188,42 +188,42 @@ body[data-ds-dark-theme] [data-pane="sidebar"] > div {
   border-bottom: none;
 }
 
-[data-pane="sidebar"] [class*="sessionRow"], [data-pane="sidebar"] > div > :first-child [role="dialog"] {
+[data-pane="sidebar"] [role="treeitem"][data-row-key^="session:"], [data-pane="sidebar"] > div > :first-child [role="dialog"] {
   color: var(--dsw-alias-label-primary);
 }
 
-[data-pane="sidebar"] [class*="logoRow"], [data-pane="sidebar"] [class*="logoRow"] * {
+[data-pane="sidebar"] [data-window-drag], [data-pane="sidebar"] [data-window-drag] * {
   color: #fff;
 }
 
-[data-pane="sidebar"] [class*="logoRow"],
-:is([data-pane="sidebar"], [data-slot="sidebar"], [data-dsh-surface="sidebar"], [class*="sidebarCol"]) [class*="logoRow"] {
+[data-pane="sidebar"] [data-window-drag],
+:is([data-pane="sidebar"], [data-slot="sidebar"], [data-dsh-surface="sidebar"]) [data-window-drag] {
   background: linear-gradient(#0a5bc4 0%, #1a6fd0 45%, #3a8fe0 100%);
   border-bottom: 1px solid #0a3a8f;
   box-shadow: inset 0 1px #ffffff73;
 }
 
-body[data-ds-dark-theme] [data-pane="sidebar"] [class*="logoRow"],
-body[data-ds-dark-theme] :is([data-pane="sidebar"], [data-slot="sidebar"], [data-dsh-surface="sidebar"], [class*="sidebarCol"]) [class*="logoRow"] {
+body[data-ds-dark-theme] [data-pane="sidebar"] [data-window-drag],
+body[data-ds-dark-theme] :is([data-pane="sidebar"], [data-slot="sidebar"], [data-dsh-surface="sidebar"]) [data-window-drag] {
   background: linear-gradient(#083d8a 0%, #0f4c9c 45%, #1b5bb5 100%);
   border-bottom-color: #052454;
   box-shadow: inset 0 1px #ffffff33;
 }
 
-[data-pane="sidebar"] [class*="logoRow"] button {
+[data-pane="sidebar"] [data-window-drag] button {
   color: #fff;
   background: none;
 }
 
-[data-pane="sidebar"] [class*="logoRow"] button:hover {
+[data-pane="sidebar"] [data-window-drag] button:hover {
   background: #fff3;
 }
 
-[data-pane="sidebar"] [class*="logoRow"] svg rect[fill="currentColor"] {
+[data-pane="sidebar"] [data-window-drag] svg rect[fill="currentColor"] {
   fill: #eaf3fe;
 }
 
-[data-pane="sidebar"] [class*="logoRow"] svg [fill="var(--dsw-alias-label-primary-inverted)"] {
+[data-pane="sidebar"] [data-window-drag] svg [fill="var(--dsw-alias-label-primary-inverted)"] {
   fill: #0a246a;
 }
 
@@ -406,7 +406,7 @@ body[data-ds-dark-theme] [data-pane="details"] {
   box-shadow: 0 8px 24px #0006;
 }
 
-[role="dialog"] [class*="navCell"]:not([aria-current="true"]) {
+[role="dialog"][data-shortcut-modal="settings"] nav button:not([aria-current="true"]) {
   color: var(--dsw-alias-label-primary);
 }
 
@@ -623,16 +623,16 @@ body[data-ds-dark-theme] .aionui-toast {
   border-color: #000;
 }
 
-.Ce-zfq_xpTitlebarBtn, .Ce-zfq_xpTitlebarBtnClose, .Ce-zfq_xpStart, .Ce-zfq_xpTaskbar > button, [data-pane="sidebar"] [class*="logoRow"] button, [data-pane="sidebar"] > div > button, [role="dialog"] > nav button, .aionui-btn, .aionui-floating-expand, .aionui-menu-item, .aionui-explorer-handle, .aionui-preview-handle {
+.Ce-zfq_xpTitlebarBtn, .Ce-zfq_xpTitlebarBtnClose, .Ce-zfq_xpStart, .Ce-zfq_xpTaskbar > button, [data-pane="sidebar"] [data-window-drag] button, [data-pane="sidebar"] > div > button, [role="dialog"] > nav button, .aionui-btn, .aionui-floating-expand, .aionui-menu-item, .aionui-explorer-handle, .aionui-preview-handle {
   transition: background .12s, background-color .12s, border-color .12s, box-shadow .12s, color .12s, opacity .12s;
 }
 
-.Ce-zfq_xpTitlebarBtn:focus-visible, .Ce-zfq_xpTitlebarBtnClose:focus-visible, .Ce-zfq_xpStart:focus-visible, .Ce-zfq_xpTaskbar > button:focus-visible, [data-pane="sidebar"] [class*="logoRow"] button:focus-visible, [data-pane="sidebar"] > div > button:focus-visible, .aionui-btn:focus-visible, .aionui-floating-expand:focus-visible {
+.Ce-zfq_xpTitlebarBtn:focus-visible, .Ce-zfq_xpTitlebarBtnClose:focus-visible, .Ce-zfq_xpStart:focus-visible, .Ce-zfq_xpTaskbar > button:focus-visible, [data-pane="sidebar"] [data-window-drag] button:focus-visible, [data-pane="sidebar"] > div > button:focus-visible, .aionui-btn:focus-visible, .aionui-floating-expand:focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 2px #0a246a, inset 0 1px #ffffff59;
 }
 
-body[data-ds-dark-theme] .Ce-zfq_xpTitlebarBtn:focus-visible, body[data-ds-dark-theme] .Ce-zfq_xpTitlebarBtnClose:focus-visible, body[data-ds-dark-theme] .Ce-zfq_xpStart:focus-visible, body[data-ds-dark-theme] .Ce-zfq_xpTaskbar > button:focus-visible, body[data-ds-dark-theme] [data-pane="sidebar"] [class*="logoRow"] button:focus-visible, body[data-ds-dark-theme] [data-pane="sidebar"] > div > button:focus-visible, body[data-ds-dark-theme] .aionui-btn:focus-visible, body[data-ds-dark-theme] .aionui-floating-expand:focus-visible {
+body[data-ds-dark-theme] .Ce-zfq_xpTitlebarBtn:focus-visible, body[data-ds-dark-theme] .Ce-zfq_xpTitlebarBtnClose:focus-visible, body[data-ds-dark-theme] .Ce-zfq_xpStart:focus-visible, body[data-ds-dark-theme] .Ce-zfq_xpTaskbar > button:focus-visible, body[data-ds-dark-theme] [data-pane="sidebar"] [data-window-drag] button:focus-visible, body[data-ds-dark-theme] [data-pane="sidebar"] > div > button:focus-visible, body[data-ds-dark-theme] .aionui-btn:focus-visible, body[data-ds-dark-theme] .aionui-floating-expand:focus-visible {
   box-shadow: inset 0 0 0 2px #6da8e8, inset 0 1px #ffffff29;
 }
 
@@ -688,15 +688,15 @@ body[data-ds-dark-theme] .Ce-zfq_xpTaskbar > button:not(.Ce-zfq_xpStart):hover {
   background: #ffffff24;
 }
 
-[data-pane="sidebar"] [class*="logoRow"] button:active {
+[data-pane="sidebar"] [data-window-drag] button:active {
   background: #ffffff47;
 }
 
-body[data-ds-dark-theme] [data-pane="sidebar"] [class*="logoRow"] button:hover {
+body[data-ds-dark-theme] [data-pane="sidebar"] [data-window-drag] button:hover {
   background: #ffffff29;
 }
 
-body[data-ds-dark-theme] [data-pane="sidebar"] [class*="logoRow"] button:active {
+body[data-ds-dark-theme] [data-pane="sidebar"] [data-window-drag] button:active {
   background: #ffffff3d;
 }
 

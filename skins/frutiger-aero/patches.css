@@ -101,24 +101,24 @@ body[data-ds-dark-theme] [data-dsh-skin-layer="background"]::after,
    想换回实时磨砂：把 skin.css 的 --aero-frost 设为 blur(1px) saturate(1.10)。
    （历史）窗口级巨型层 [data-dsh-part="dialog"] 刻意不加模糊：那里约 +22%。 */
 @media (prefers-reduced-transparency: no-preference) {
-  [class*="sidebarCol"] {
+  [data-pane="sidebar"] {
     /* 左侧工作区不使用 backdrop-filter：
        该区域包含侧栏的收起/展开按钮（绝对定位元素），而 backdrop-filter 会为
        后代创建包含块，把按钮的定位基准从窗口改为侧栏列——展开时按钮下移压住
        侧栏标题，收起时被 overflow:hidden 裁掉。因此这里以"清玻璃"呈现，
        材质差异靠 --dsw-specific-sidebar-fill 的填充浓度表达。 */
   }
-  [class*="centerCol"] {
+  [data-pane="conversation"] {
     /* 主聊天区：面积最大的那块。1.1.0 起不再实时模糊，观感由预烘资源承担。 */
     backdrop-filter: var(--aero-frost, none);
     -webkit-backdrop-filter: var(--aero-frost, none);
   }
-  [class*="rightbarCol"] {
+  [data-rightbar-col] {
     /* 右侧工作区：原为比主区略实一档的磨砂，现已并入预烘资源。 */
     backdrop-filter: var(--aero-frost, none);
     -webkit-backdrop-filter: var(--aero-frost, none);
   }
-  [class*="_frame"]::before {
+  [data-dsh-frame]::before {
     backdrop-filter: var(--aero-frost, none);
     -webkit-backdrop-filter: var(--aero-frost, none);
     /* ★整窗唯一的顶边高光★ 光从上方落在这一整片玻璃的顶边上。
@@ -127,7 +127,7 @@ body[data-ds-dark-theme] [data-dsh-skin-layer="background"]::after,
       inset 0 1px 0 #ffffff59,
       inset 0 4px 7px -4px #ffffff3d;
   }
-  body[data-ds-dark-theme] [class*="_frame"]::before {
+  body[data-ds-dark-theme] [data-dsh-frame]::before {
     box-shadow:
       inset 0 1px 0 #ffffff2b,
       inset 0 4px 7px -4px #ffffff1f;
@@ -144,23 +144,23 @@ body[data-ds-dark-theme] [data-dsh-skin-layer="background"]::after,
    因此只保留【整窗】的两处受光：顶边（_frame::before）与最左边缘（侧栏左缘）；
    面板之间不加边缘光、不加投影，只以极淡柔光暗示分区——
    给每个面板各描一圈边会读成"多块玻璃拼接"。 */
-[class*="sidebarCol"] {
+[data-pane="sidebar"] {
   box-shadow: inset 4px 0 7px -4px #ffffff26;      /* 整窗最左边缘受光 15% */
 }
 
-[class*="centerCol"],
-[class*="rightbarCol"] {
+[data-pane="conversation"],
+[data-rightbar-col] {
   /* 极淡接缝：6% 柔光，只"暗示"分区存在，不形成亮线。
      想要更强的边界感就把透明度往上调；觉得又成亮线了就往下调或改用暗色接缝。 */
   box-shadow: inset 4px 0 7px -4px #ffffff0f;
 }
 
-body[data-ds-dark-theme] [class*="sidebarCol"] {
+body[data-ds-dark-theme] [data-pane="sidebar"] {
   box-shadow: inset 4px 0 7px -4px #ffffff12;
 }
 
-body[data-ds-dark-theme] [class*="centerCol"],
-body[data-ds-dark-theme] [class*="rightbarCol"] {
+body[data-ds-dark-theme] [data-pane="conversation"],
+body[data-ds-dark-theme] [data-rightbar-col] {
   box-shadow: inset 4px 0 7px -4px #ffffff0a;
 }
 
@@ -195,14 +195,14 @@ body[data-ds-dark-theme] [role="button"]:not([aria-disabled="true"]):hover {
 }
 
 /* 主按钮：冰蓝渐变 + 发光环 */
-[class*="primary"][class*="button"],
+[data-composer-card] > div:last-child > div:last-child > button:last-child,
 button[data-variant="primary"] {
   background-image: linear-gradient(180deg, #6FD0F5 0%, #2E9BD8 55%, #1E7FBF 100%);
   border: 1px solid #ffffff8c;
   text-shadow: 0 1px 0 #0B254033;
 }
 
-[class*="primary"][class*="button"]:hover,
+[data-composer-card] > div:last-child > div:last-child > button:last-child:hover,
 button[data-variant="primary"]:hover {
   box-shadow:
     0 0 0 1px #ffffffb3,
@@ -237,11 +237,11 @@ body[data-ds-dark-theme] [role="tooltip"] {
    a 解决"底色是云"（局部背景 std 21.7 → 12.3）；
    b 再把最差的那几行文字抬起来（p10 6.35 → 8.5）。
    两条都只在侧栏上、只影响浅色、不换材质、不用 backdrop-filter、不碰两用 token。 */
-[class*="sidebarCol"] {
+[data-pane="sidebar"] {
   background-image: linear-gradient(180deg, rgba(247,252,255,.68) 0%, rgba(245,251,255,.52) 34%, rgba(242,249,255,0) 58%);
   text-shadow: 0 0 1px rgba(255,255,255,.92), 0 1px 2px rgba(255,255,255,.74);
 }
-body[data-ds-dark-theme] [class*="sidebarCol"] {
+body[data-ds-dark-theme] [data-pane="sidebar"] {
   background-image: none;
   text-shadow: none;
 }

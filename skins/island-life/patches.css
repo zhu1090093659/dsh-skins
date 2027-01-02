@@ -109,14 +109,14 @@ body[data-ds-dark-theme] [role="menu"] {
   transition: background-color .2s, color .2s, padding-left .2s;
 }
 
-[role="menu"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):not(:disabled):not([aria-checked="true"]):not([class*="selected"]):is(:hover, :focus-visible),
+[role="menu"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):not(:disabled):not([aria-checked="true"]):not([aria-current="page"]):is(:hover, :focus-visible),
 [role="listbox"] [role="option"]:not([aria-selected="true"]):hover {
   color: var(--island-hover-fg);
   background: var(--island-hover-bg);
   padding-left: 30px;
 }
 
-[role="menu"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):is([aria-checked="true"], [class*="selected"]),
+[role="menu"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):is([aria-checked="true"], [aria-current="page"]),
 [role="listbox"] [role="option"][aria-selected="true"] {
   color: var(--island-leaf-fg);
   background: var(--island-leaf-bg);
@@ -125,7 +125,7 @@ body[data-ds-dark-theme] [role="menu"] {
 
 /* The hand itself (shared by rows and menu items). */
 :is([data-dsh-surface="sidebar"], [data-pane="sidebar"]) [role="treeitem"]:hover:before,
-[role="menu"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):not(:disabled):not([aria-checked="true"]):not([class*="selected"]):is(:hover, :focus-visible):before,
+[role="menu"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]):not(:disabled):not([aria-checked="true"]):not([aria-current="page"]):is(:hover, :focus-visible):before,
 [role="listbox"] [role="option"]:not([aria-selected="true"]):hover:before {
   content: "";
   position: absolute;
@@ -184,7 +184,7 @@ body[data-ds-dark-theme] [data-composer-card="true"]:focus-within {
 }
 
 /* Composer send / stop button: same 3D game key as the blog's primary buttons. */
-[data-composer-card="true"] button[class*="primary"] {
+[data-composer-card="true"] > div:last-child > div:last-child > button:last-child {
   color: #fff;
   background: #19c8b9;
   border: 2px solid #3dd4c6;
@@ -193,31 +193,31 @@ body[data-ds-dark-theme] [data-composer-card="true"]:focus-within {
   transition: transform .12s, box-shadow .12s, background-color .12s, opacity .12s;
 }
 
-[data-composer-card="true"] button[class*="primary"]:hover:not(:disabled) {
+[data-composer-card="true"] > div:last-child > div:last-child > button:last-child:hover:not(:disabled) {
   background: #3dd4c6;
   box-shadow: 0 6px 0 0 #11a89b;
   transform: translateY(-4px);
 }
 
-[data-composer-card="true"] button[class*="primary"]:active:not(:disabled) {
+[data-composer-card="true"] > div:last-child > div:last-child > button:last-child:active:not(:disabled) {
   box-shadow: 0 1px 0 0 #11a89b;
   transform: translateY(1px);
 }
 
-[data-composer-card="true"] button[class*="primary"]:disabled {
+[data-composer-card="true"] > div:last-child > div:last-child > button:last-child:disabled {
   opacity: .5;
 }
 
-body[data-ds-dark-theme] [data-composer-card="true"] button[class*="primary"] {
+body[data-ds-dark-theme] [data-composer-card="true"] > div:last-child > div:last-child > button:last-child {
   color: #0f1a24;
   box-shadow: 0 5px 0 0 #0b6f67;
 }
 
-body[data-ds-dark-theme] [data-composer-card="true"] button[class*="primary"]:hover:not(:disabled) {
+body[data-ds-dark-theme] [data-composer-card="true"] > div:last-child > div:last-child > button:last-child:hover:not(:disabled) {
   box-shadow: 0 6px 0 0 #0b6f67;
 }
 
-body[data-ds-dark-theme] [data-composer-card="true"] button[class*="primary"]:active:not(:disabled) {
+body[data-ds-dark-theme] [data-composer-card="true"] > div:last-child > div:last-child > button:last-child:active:not(:disabled) {
   box-shadow: 0 1px 0 0 #0b6f67;
 }
 
@@ -287,7 +287,7 @@ body[data-ds-dark-theme] a:hover {
 @media (prefers-reduced-motion: reduce) {
   :is([data-dsh-surface="sidebar"], [data-pane="sidebar"]) [role="treeitem"], [role="menu"] :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]),
   [role="listbox"] [role="option"], [data-dsh-part="new-session"], [data-composer-card="true"],
-  [data-composer-card="true"] button[class*="primary"] {
+  [data-composer-card="true"] > div:last-child > div:last-child > button:last-child {
     transition: none;
   }
 
