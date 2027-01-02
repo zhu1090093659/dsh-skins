@@ -11,10 +11,9 @@ export const CONVERSATION_CONTENT_ATTR = 'data-dsh-conversation-content'
 
 const ACTIVE_CONVERSATION_CONTENT_SELECTOR = [
   '[data-conversation-scroll] [data-chat-anchor-key]',
-  '[data-conversation-scroll] [class*="_userRow"]',
-  '[data-conversation-scroll] [class*="_compactionRow"]',
-  '[data-conversation-scroll] [class*="_contextRow"]',
-  '[data-conversation-scroll] [class*="_turnErrorRow"]',
+  '[data-conversation-scroll] [data-pending-steering]',
+  '[data-conversation-scroll] [data-inbox-admitting]',
+  '[data-conversation-scroll] [data-submission-echo]',
 ].join(', ')
 
 export type BackdropSource = 'skin' | 'wallpaper'

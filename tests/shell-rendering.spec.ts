@@ -237,8 +237,7 @@ describe('shell rendering adapter DOM work', () => {
 describe('shell rendering dark-theme badge correction', () => {
   it('scopes the dark-theme badge rule under the active visual selectors', () => {
     const css = shellRenderingCss()
-    expect(css).toContain('html[data-dsh-skin] body[data-ds-dark-theme] [data-question-key] [class*="_badge"]')
-    expect(css).toContain('html[data-dsh-skin] body[data-ds-dark-theme] [data-question-scroll] [class*="_badge"]')
+    expect(css).toContain('html[data-dsh-skin] body[data-ds-dark-theme] :is([data-question-key], [data-question-scroll]) [data-option-line] > span:nth-child(2)')
   })
 
   it('never orders a scoped html prefix after a body attribute', () => {

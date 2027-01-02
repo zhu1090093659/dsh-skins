@@ -5,15 +5,23 @@ export interface SemanticRule {
   selector: string
   attrs: readonly (readonly [SemanticAttr, string])[]
   note: string
+  /** Stamp this many parent hops above the matched element instead of the element itself. */
+  climb?: number
 }
 
 export const SEMANTIC_RULES_V1: readonly SemanticRule[] = [
   { selector: '[data-slot="root"]', attrs: [['data-dsh-surface', 'root']], note: 'ui-renderer root outlet' },
   { selector: '[data-slot="sidebar"]', attrs: [['data-dsh-surface', 'sidebar']], note: 'layout sidebar outlet' },
   {
-    selector: '[data-slot="conversation"], [class*="centerCol"]',
+    selector: '[data-slot="conversation"], [data-pane="conversation"]',
     attrs: [['data-dsh-surface', 'conversation']],
-    note: 'conversation column: legacy conversation outlet; since dsh 0.1.7 the column carries no data hook, so the css-module suffix (hash prefix varies, suffix stable) is the anchor',
+    note: 'conversation column: legacy conversation outlet or the compat data-pane stamp',
+  },
+  {
+    selector: '[data-slot="main"]',
+    climb: 2,
+    attrs: [['data-dsh-surface', 'conversation']],
+    note: 'conversation column: current shells wrap the keyed main slot in a panel div inside the center column, so stamp two parents above the slot wrapper',
   },
   { selector: '[data-slot="conversation.session.header"]', attrs: [['data-dsh-surface', 'session-header']], note: 'conversation header outlet' },
   { selector: '[data-slot="conversation.composer"]', attrs: [['data-dsh-surface', 'composer']], note: 'composer chain outlet' },
@@ -42,9 +50,9 @@ export const SEMANTIC_RULES_V1: readonly SemanticRule[] = [
   { selector: '[data-turn-tail]', attrs: [['data-dsh-part', 'turn-tail']], note: 'turn tail row' },
   { selector: '[data-side]', attrs: [['data-dsh-part', 'resize-handle']], note: 'column resize handle' },
   {
-    selector: 'button[class*="newSession"]',
+    selector: '[data-slot-children="sidebar.session.action"] > button, [data-slot="sidebar.session.action"] > button',
     attrs: [['data-dsh-part', 'new-session']],
-    note: 'sidebar new-session action (compat seam shields skins from localized labels)',
+    note: 'sidebar new-session action: the official button forwarded through the session-action HOC slot, located by the slot\'s documented forwarded-children wrapper',
   },
   {
     selector: '[data-dsh-taskboard-view], [data-dsh-taskboard-board]',
@@ -62,9 +70,9 @@ export const SEMANTIC_RULES_V1: readonly SemanticRule[] = [
     note: 'pet global root',
   },
   {
-    selector: '[class*="panelRow"]:has([data-dsh-panel-entry])',
+    selector: 'button:has([data-dsh-panel-entry])',
     attrs: [['data-dsh-part', 'sidebar-entry']],
-    note: 'a plugin-registered sidebar row (sidebar.panellist): the shell owns the row box and stamps no hook of its own, so the row is recognised by its css-module class plus the glyph identity the registering plugin outputs — same compat technique as newSession',
+    note: 'a plugin-registered sidebar row (sidebar.panellist): the row is recognised by the button that owns the glyph identity the registering plugin outputs',
   },
 ]
 
@@ -156,9 +164,12 @@ export function createSemanticAdapter(doc: Document): SemanticAdapter {
     }
     if (!hit) return
     live.matchedInPass += 1
+    let target: Element | null = el
+    for (let hop = 0; hop < (live.rule.climb ?? 0) && target !== null; hop += 1) target = target.parentElement
+    if (target === null) return
     for (const [name, value] of live.rule.attrs) {
-      if (el.getAttribute(name) !== value) {
-        el.setAttribute(name, value)
+      if (target.getAttribute(name) !== value) {
+        target.setAttribute(name, value)
         stamped += 1
       }
     }
