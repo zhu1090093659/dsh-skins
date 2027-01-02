@@ -274,7 +274,7 @@ function lastCompound(selector: string): string {
 function hitsBox(selector: string, box: 'overlay' | 'panel'): boolean {
   const target = lastCompound(selector)
   return box === 'overlay'
-    ? target.includes('[class*="_overlay"]')
+    ? target.startsWith('div[role="presentation"]:has(')
     : target === '[data-dsh-surface="settings"]'
 }
 

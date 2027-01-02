@@ -50,7 +50,7 @@ body[data-ds-dark-theme] a:active {
   color: var(--dsw-alias-tooltip-fg);
 }
 
-[role="dialog"], [role="dialog"] [class*="navCell"]:not([aria-current="true"]) {
+[role="dialog"], [role="dialog"][data-shortcut-modal="settings"] nav button:not([aria-current="true"]) {
   color: var(--dsw-alias-label-primary);
 }
 
@@ -174,11 +174,11 @@ body[data-ds-dark-theme] .aionui-floating-expand:disabled, body[data-ds-dark-the
   }
 }
 
-[data-phase="active"] [class*="composerSeat"] {
+[data-phase="active"] [data-composer-seat] {
   background: none !important;
 }
 
-[data-phase="active"] [class*="composerSeat"]:before {
+[data-phase="active"] [data-composer-seat]:before {
   content: "";
   z-index: -1;
   pointer-events: none;

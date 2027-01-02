@@ -31,7 +31,7 @@ function addConversationRow(): void {
   const pane = document.createElement('div')
   pane.setAttribute('data-pane', 'conversation')
   const row = document.createElement('div')
-  row.className = 'somehash_userRow'
+  row.setAttribute('data-pending-steering', '')
   pane.appendChild(row)
   document.body.appendChild(pane)
 }
@@ -45,6 +45,7 @@ function addOfficialConversationRow(): void {
 function removeConversationRow(): void {
   document.body.querySelectorAll('[data-pane="conversation"]').forEach(node => node.remove())
   document.body.querySelectorAll('[data-chat-anchor-key]').forEach(node => node.remove())
+  document.body.querySelectorAll('[data-pending-steering]').forEach(node => node.remove())
 }
 
 describe('BackgroundController', () => {

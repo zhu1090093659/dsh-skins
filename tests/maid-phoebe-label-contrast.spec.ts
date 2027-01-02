@@ -197,8 +197,8 @@ const DARK_CAPTION_SCOPES: Record<SkinId, ScopeSpec[]> = {
 }
 
 const SIDEBAR_DARK_SURFACE_SELECTORS = [
-  ':is([data-pane="sidebar"], [class*="sidebarCol"])',
-  "body :is([data-pane='sidebar'], [class*='sidebarCol'])",
+  '[data-pane="sidebar"]',
+  "body [data-pane='sidebar']",
   "body [data-phoebe-sidebar-footer] [data-slot='sidebar.settings'] > :is(button, [role='button'])",
   'body [data-cordis-badge]',
 ]

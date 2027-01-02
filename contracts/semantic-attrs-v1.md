@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | `root` | shell | 应用根出口；`[data-slot="root"]` |
 | `sidebar` | shell | 左导航列；`[data-slot="sidebar"]`（列容器本体上游缝落地前经适配器） |
-| `conversation` | shell | 中栏主区；`[data-slot="conversation"]`（旧 shell）/ `[class*="centerCol"]`（dsh 0.1.7 起中栏无 data 钩子，以 CSS-module 后缀锚定） |
+| `conversation` | shell | 中栏主区；`[data-slot="conversation"]`（旧 shell）/ 兼容适配器取 `[data-slot="main"]` 向上两级命中的中列容器 / `[data-pane="conversation"]`（聚合 compat 层） |
 | `session-header` | shell | 会话头；`[data-slot="conversation.session.header"]` |
 | `composer` | shell | 输入区；`[data-slot="conversation.composer"]` |
 | `details` | shell | 右详情列；`[data-slot="details"]`（旧 shell）/ `[data-rightbar-col]`（dsh 0.1.7 起官方钩子，收起时 0 宽、打标不产生绘制） |
@@ -85,13 +85,13 @@ shell 区域（owner: shell）：
 | `queue-dock` | 排队条；`[data-queue-dock]` |
 | `turn-tail` | turn 尾行；`[data-turn-tail]` |
 | `resize-handle` | 列宽手柄；`[data-side]` |
-| `new-session` | 侧栏新会话按钮；官方稳定属性落地前由兼容适配器从 `button[class*="newSession"]` 补打，皮肤不得依赖本地化文案 |
+| `new-session` | 侧栏新会话按钮；兼容适配器从 `[data-slot="sidebar.session.action"] > button` 或 `[data-slot-children="sidebar.session.action"] > button`（HOC 转发内容）补打，皮肤不得依赖本地化文案 |
 
 family / 插件区域：
 
 | data-dsh-part | owner | 含义 / 锚定方式 |
 | --- | --- | --- |
-| `sidebar-entry` | shell（行盒）+ 注册插件（身份） | 插件经 `sidebar.panellist` 注册的侧栏面板行（任务看板 / ssh / 技能中心；官方 Plugins / Schedule 行不属此值）。行盒归 shell，兼容适配器按 `[class*="panelRow"]:has([data-dsh-panel-entry])` 补打——CSS-module 后缀 + 插件字形身份，同 `new-session` 手法；上游诉求见下文脆弱点 2 |
+| `sidebar-entry` | shell（行盒）+ 注册插件（身份） | 插件经 `sidebar.panellist` 注册的侧栏面板行（任务看板 / ssh / 技能中心；官方 Plugins / Schedule 行不属此值）。行盒归 shell，兼容适配器按 `button:has([data-dsh-panel-entry])` 补打——插件字形身份；上游诉求见下文脆弱点 2 |
 | `header` | task-board | 看板头；`[data-dsh-taskboard-board] > header` |
 | `column` | task-board | 状态列；`section[data-status]` |
 | `card` | task-board | 任务卡；列内 `article[data-status]` 条目，`data-tone` 为最近执行结果（running / succeeded / failed / cancelled，无执行或归档时缺省），`data-compact` 标记紧凑密度 |
@@ -183,7 +183,7 @@ family / 插件区域：
 
 `sidebar.panellist` 的行盒、标签与选中态归 shell，插件的客户端代码在这行里**只**
 拥有自己的字形（`renderSlot('sidebar.panellist', …, { only: id })` 的返回值，落在
-shell 的 `[class*="panelGlyph"]` 内）。shell 目前不把 entry id 透传到 DOM，因此行身份
+shell 面板行按钮的字形槽内）。shell 目前不把 entry id 透传到 DOM，因此行身份
 由**字形自带**该属性，皮肤用 `:has()` 从行反查归属：
 
 | 属性 | owner | 取值 / 锚定方式 |
@@ -217,7 +217,7 @@ shell 的 `[class*="panelGlyph"]` 内）。shell 目前不把 entry id 透传到
 
 ## 已知脆弱点（上游主题缝 PR 诉求）
 
-1. AppFrame 三列容器本体只有 hash 类，列级钩子缺失 → 诉求：三列自带稳定 data 钩子。
-2. 侧栏导航行已有官方 list slot（`sidebar.panellist`，2026-09 面板家族迁移后插件不再注入 DOM），但行盒本体仍只有 CSS-module 类、无稳定 data 钩子 → 诉求：`sidebar.panellist` 的行盒自带稳定属性（现由兼容适配器从 `[class*="panelRow"]:has([data-dsh-panel-entry])` 补打 `sidebar-entry`，见 part 组）。
+1. AppFrame 三列容器本体缺少列级 data 钩子（现行 shell 提供 `[data-slot="main"]` 与 `[data-rightbar-col]`，左列靠 `[data-slot="sidebar"]` 的父级推出）→ 诉求：三列自带稳定 data 钩子。
+2. 侧栏导航行已有官方 list slot（`sidebar.panellist`，2026-09 面板家族迁移后插件不再注入 DOM），但行盒本体没有独立 data 钩子 → 诉求：`sidebar.panellist` 的行盒自带稳定属性（现由兼容适配器从 `button:has([data-dsh-panel-entry])` 补打 `sidebar-entry`，见 part 组）。
 3. 设置模态只有 `role="dialog"`（与其他对话框撞车）→ 诉求：设置 dialog 根专属标识。
 4. list slot 的单 entry 无 DOM 归属标识 → 诉求：slot entry 渲染透传 entry id 到 DOM（现由各插件字形自带的 `data-dsh-panel-entry` 代偿，见 part 组末尾）。

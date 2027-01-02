@@ -62,10 +62,6 @@ export function shellRenderingCss(): string {
       margin: 0 !important;
       padding: 0 !important;
     }
-    ${scoped('[data-slot="sidebar.workspaces"] [class*="_fade"]')} {
-      background: none !important;
-      background-image: none !important;
-    }
     ${scoped('[data-composer-card] textarea[data-phase]::placeholder')},
     ${scoped('textarea[data-dsh-part="composer-input"]::placeholder')} {
       color: var(--dsw-alias-label-secondary, var(--dsw-alias-label-caption)) !important;
@@ -187,10 +183,9 @@ export function shellRenderingCss(): string {
     ${scoped('[data-conversation-scroll] [data-chat-flow-kind]')},
     ${scoped('[data-conversation-scroll] [data-dsh-part="message-row"]')},
     ${scoped('[data-conversation-scroll] [data-turn-tail]')},
-    ${scoped('[data-conversation-scroll] [class*="_userRow"]')},
-    ${scoped('[data-conversation-scroll] [class*="_compactionRow"]')},
-    ${scoped('[data-conversation-scroll] [class*="_contextRow"]')},
-    ${scoped('[data-conversation-scroll] [class*="_turnErrorRow"]')} {
+    ${scoped('[data-conversation-scroll] [data-pending-steering]')},
+    ${scoped('[data-conversation-scroll] [data-inbox-admitting]')},
+    ${scoped('[data-conversation-scroll] [data-submission-echo]')} {
       scroll-margin-bottom: var(--dsh-composer-height, ${DEFAULT_COMPOSER_CLEARANCE_PX}px) !important;
     }
     /* dsh 0.1.7 turned the right sidebar panel shell into an always-mounted,
@@ -215,8 +210,7 @@ export function shellRenderingCss(): string {
        The dark-theme attribute lives on <body>, so it belongs inside the
        scoped selector: prefixing the already-scoped list produced
        "body ... html ...", a descendant chain that can never match (#1490). */
-    ${scoped('body[data-ds-dark-theme] [data-question-key] [class*="_badge"]')},
-    ${scoped('body[data-ds-dark-theme] [data-question-scroll] [class*="_badge"]')} {
+    ${scoped('body[data-ds-dark-theme] :is([data-question-key], [data-question-scroll]) [data-option-line] > span:nth-child(2)')} {
       color: var(--dsw-alias-label-primary, #ffffff) !important;
       background: var(--dsw-alias-interactive-bg-active, color-mix(in srgb, var(--dsw-alias-button-info-fill, #4a5fa8) 50%, transparent)) !important;
     }

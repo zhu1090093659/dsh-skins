@@ -102,9 +102,9 @@ describe('maid-atelier hooks: character stage and decorative elements', () => {
     const { ctx, runCleanup } = setup()
 
     const frame = document.createElement('div')
-    frame.className = 'ZTP-Xa_frame'
+    frame.setAttribute('data-dsh-frame', '')
     const column = document.createElement('div')
-    column.className = 'ZTP-Xa_sidebarCol'
+    column.setAttribute('data-pane', 'sidebar')
     column.appendChild(document.createElement('div'))
     frame.appendChild(column)
     document.body.appendChild(frame)
@@ -145,7 +145,7 @@ describe('maid-atelier hooks: character stage and decorative elements', () => {
 
   it('mounts titlebar brand onto desktop frame element and positions it vertically centered in titlebar height (#1763)', () => {
     const frame = document.createElement('div')
-    frame.className = 'ZTP-Xa_frame'
+    frame.setAttribute('data-dsh-frame', '')
     document.body.appendChild(frame)
 
     const { ctx, runCleanup } = setup()

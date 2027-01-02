@@ -102,6 +102,12 @@ const CONVERSATION_SCROLL_SELECTOR = '[data-conversation-scroll]'
 const CHAT_FLOW_SELECTOR = '[data-chat-flow]'
 const COMPOSER_SEAT_SELECTOR = '[data-composer-seat]'
 const COMPOSER_CARD_SELECTOR = '[data-composer-card]'
+const composerCardOf = (root) => {
+  for (const card of root.querySelectorAll(COMPOSER_CARD_SELECTOR)) {
+    if (card.querySelector('[data-composer-input][aria-expanded]') === null) return card
+  }
+  return null
+}
 const HIGH_CHURN_SELECTOR = '.xterm, [data-input-backdrop]'
 
 const FAVICON = [
@@ -300,19 +306,11 @@ const SEGMENT_GAP_MS = 420
 const GROUP_GAP_MS = 640
 const GROUP_HOLD_MS = 20000
 
-/* The hero headline is the title text span inside the shell's title group.
-   The shell (dsh-client-ui-conversation EmptyHero.tsx) renders:
-     div.headline > span.titleGroup > (span  <- headline text
-                                       span.previewBadge)
-   An earlier shell exposed the text span as .headlineText; the class is gone,
-   so the old [class*='headlineText'] anchor matched nothing and the whole
-   typewriter stood down. Keep the legacy class as a first choice and fall back
-   to the group, then take its first child span -- the text, never the badge --
-   which is the node this controller writes textContent on. */
-const HEADLINE_SELECTOR = [
-  "[data-phase='hero'] [class*='headlineText']",
-  "[data-phase='hero'] [class*='titleGroup'] > span:first-child",
-].join(', ')
+/* The hero headline is the inline conversation.hero.headline slot inside the
+   shell's title group (dsh-client-ui-conversation EmptyHero.tsx). The slot
+   outlet carries data-slot="conversation.hero.headline" beside the preview
+   badge; this controller writes its textContent. */
+const HEADLINE_SELECTOR = "[data-phase='hero'] [data-slot='conversation.hero.headline']"
 
 function splitGraphemes(value) {
   if (typeof Intl.Segmenter === 'function') {
@@ -352,8 +350,7 @@ const BODY_DRAGGING_ATTRIBUTE = 'data-orca-composer-handle-dragging'
 const HANDLE_ATTRIBUTE = 'data-orca-composer-handle'
 const RESTORE_ATTRIBUTE = 'data-orca-composer-restore'
 const RESTORE_EXIT_ATTRIBUTE = 'data-orca-composer-restore-exiting'
-const TO_BOTTOM_SELECTOR = ".Md3f7G_toBottom, button[aria-label='回到底部'], button[aria-label='Back to bottom']"
-const COMPOSER_CARD_SELECTOR_FILTERED = "[data-composer-card]:not([class*='cardWorkspaceTrigger'])"
+const TO_BOTTOM_SELECTOR = "div:has(> div > [data-chat-flow]) > div > button"
 
 const ACTIVATION_DEAD_ZONE = 8
 const COMMIT_THRESHOLD = 0.56
@@ -1619,7 +1616,7 @@ export default function defineSkinHooks() {
         }
         const stageHeroExit = (root) => {
           const seat = seatOf(root)
-          const card = root.querySelector(COMPOSER_CARD_SELECTOR_FILTERED)
+          const card = composerCardOf(root)
           if (seat === null || card === null || seat.hasAttribute(COMPOSER_EXIT_ATTRIBUTE)) return
           mountExitGhost(card)
           seat.setAttribute(COMPOSER_EXIT_ATTRIBUTE, '')
@@ -1640,7 +1637,7 @@ export default function defineSkinHooks() {
           if (root?.dataset.phase !== 'hero') return
           if (event.key !== 'Enter' || event.shiftKey || event.repeat || event.isComposing || event.keyCode === 229) return
           const card = target.closest(COMPOSER_CARD_SELECTOR)
-          if (card === null || card.matches("[class*='cardWorkspaceTrigger']")) return
+          if (card === null || card.querySelector('[data-composer-input][aria-expanded]') !== null) return
           if (card.querySelector("[aria-expanded='true']") !== null) return
           const primary = primaryButtonOf(card)
           if (primary === null || primary.disabled) return
@@ -2034,7 +2031,7 @@ export default function defineSkinHooks() {
         }
         const mountBinding = (seat) => {
           const root = phaseRootOf(seat)
-          const card = seat.querySelector(COMPOSER_CARD_SELECTOR_FILTERED)
+          const card = composerCardOf(seat)
           if (root === null || card === null) return
           const phase = root.dataset.phase ?? ''
           let binding = bindings.get(seat)
@@ -2670,8 +2667,8 @@ export default function defineSkinHooks() {
       /* --------------------------- rail search -------------------------- */
 
       const railSearchDisposer = (() => {
-        const SEARCH_INPUT_SELECTOR = "[data-slot='sidebar'] input[class*='searchInput']"
-        const SEARCH_BUTTON_SELECTOR = "button[class*='searchButton']"
+        const SEARCH_INPUT_SELECTOR = "[data-slot='sidebar'] input[type='text']"
+        const SEARCH_BUTTON_SELECTOR = "button:has(svg[data-icon*='search'])"
         const RECHECK_DELAY_MS = 320
         const pending = new Map()
         const searchContextOf = (target) => {

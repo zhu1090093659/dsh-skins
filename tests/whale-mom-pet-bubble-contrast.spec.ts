@@ -32,27 +32,27 @@ describe('whale-mom pet bubble contrast', () => {
 
   const bubbleRules = rules.flatMap((rule) =>
     rule.selectors
-      .filter((selector) => selector.includes('[class*="bubble"]'))
+      .filter((selector) => selector.includes('[data-message-bubble]') || selector.includes('[data-dsh-pet-root]'))
       .map((selector) => ({ selector, body: rule.body })),
   )
 
   it('user sees the shell-wide bubble color come from the theme token', () => {
-    // Given the whale-mom patches with the shell-wide [class*="bubble"] rules
+    // Given the whale-mom patches with the shell-wide user bubble rule
     // When those rules are inspected
     // Then one of them colors the bubble from the theme token
     expect(
       bubbleRules.some(
         (rule) =>
-          rule.selector === '[class*="bubble"]' &&
+          rule.selector === '[data-message-bubble]' &&
           rule.body.includes('color: var(--dsh-skin-text-strong)'),
       ),
-      'shell-wide [class*="bubble"] color rule missing — update this test with the skin',
+      'shell-wide [data-message-bubble] color rule missing — update this test with the skin',
     ).toBe(true)
   })
 
   it('user sees the pet bubble text color restored with equal-or-higher specificity', () => {
     // Given the pet-scoped guards beside the shell-wide bubble rule
-    const shellWide = bubbleRules.filter((rule) => rule.selector === '[class*="bubble"]')
+    const shellWide = bubbleRules.filter((rule) => rule.selector === '[data-message-bubble]')
     const guards = bubbleRules.filter((rule) => rule.selector.includes('[data-dsh-pet-root]'))
 
     // When the guards are compared with the shell-wide rule

@@ -33,14 +33,14 @@
 [data-pane="sidebar"] ::selection { background: rgb(var(--ef-cyan-rgb) / .3); }
 
 /* 等宽微标签工具类（皮肤内部复用） */
-[data-slot="sidebar"] [class*="brandName"],
-[data-dsh-part="new-session"] [class*="newSessionLabel"]:not([class*="Mask"]) {
+[data-slot="sidebar"] [data-window-drag] > :first-child > span > span:nth-child(2),
+[data-dsh-part="new-session"] > span:first-child > span > span {
   font-family: var(--ef-mono);
   font-size: 11px;
   letter-spacing: .16em;
 }
 /* 「工作区」这类分区小标题：跟上面的按钮同一套黑体，颜色对齐右侧那排功能键 */
-[data-slot="sidebar.workspaces"] [class*="sectionLabel"] {
+[data-slot="sidebar.workspaces"] [data-sidebar-workspace-header] > span:first-child {
   font-family: var(--ef-ui);
   font-size: 12px;
   letter-spacing: .02em;
@@ -55,37 +55,32 @@
 
 /* 会话行 = BAKER 通讯名录。形状/底纹/尺寸/缩进/配色/圆角全部在第 15 节（按参考站复刻），
    这里只留定位与过渡底座 */
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"] {
+[role="treeitem"][data-row-key^="session:"] {
   position: relative;
   transition: background-color .13s, color .25s ease;
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"],
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"] * {
+[role="treeitem"][data-row-key^="session:"][aria-selected="true"],
+[role="treeitem"][data-row-key^="session:"][aria-selected="true"] * {
   color: #1c1c1c;                      /* 源站 .subcard.is-selected .subcard__text */
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"] [class*="title"] {
+[role="treeitem"][data-row-key^="session:"] > :nth-child(2) {
   font-size: 12.5px;
   letter-spacing: .01em;
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"] [class*="matrix"] rect,
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"] svg rect {
+[role="treeitem"][data-row-key^="session:"][aria-selected="true"] svg rect {
   fill: var(--ef-signal-ink);
 }
 
 /* 侧栏状态方阵图标 = 终末地像素指示灯 */
-[class*="matrix"] rect { fill: var(--ef-cyan); }
-[class*="matrix"][data-state="error"] rect { fill: var(--ef-alert); }
 
 /* 新建会话 / 导航行：青色描边块，悬停点亮 */
 [data-dsh-part="new-session"],
-button[class*="newSession"],
-[data-pane="sidebar"] button[class*="entry"] {
+[data-pane="sidebar"] :is(nav button, [data-dsh-part="sidebar-entry"]) {
   border-radius: 2px;
   transition: background-color .13s, border-color .13s, color .13s;
 }
 [data-dsh-part="new-session"]:hover,
-button[class*="newSession"]:hover,
-[data-pane="sidebar"] button[class*="entry"]:hover {
+[data-pane="sidebar"] :is(nav button, [data-dsh-part="sidebar-entry"]):hover {
   background: rgb(var(--ef-cyan-rgb) / .12);
   box-shadow: inset 2px 0 0 var(--ef-cyan);
 }
@@ -96,10 +91,10 @@ button[class*="newSession"]:hover,
 [data-dsh-part="new-session"]:hover { border-color: rgb(var(--ef-cyan-rgb) / .55); }
 
 /* 侧栏分区标题：细线 + 等宽字 */
-[data-slot="sidebar.workspaces"] [class*="sectionHeader"] {
+[data-slot="sidebar.workspaces"] [data-sidebar-workspace-header] {
   border-bottom: 1px solid var(--ef-line);
 }
-[data-slot="sidebar"] [class*="searchInput"] {
+[data-slot="sidebar"] [data-sidebar-workspace-header] input[type="text"] {
   border-radius: 2px;
   font-family: var(--ef-mono);
   font-size: 11.5px;
@@ -150,7 +145,7 @@ button[class*="newSession"]:hover,
   pointer-events: none;
 }
 /* 右侧栏收起：顶栏功能键整体左移，挪到标头图形的左侧（77px = 顶栏高度） */
-[data-slot="main.conversation"] header [class*="titleRow"] {
+[data-slot="main.conversation"] header > div:first-child {
   padding-right: calc(var(--ef-art-ratio) * 75px + 14px);   /* 75px = 顶栏内容高；+14px = 功能键多让一点 */
   /* titleRow 与 tabs 同为 header>* 且同 z-index:1，tabs 在 DOM 之后胜出 →
      页签区域把下拉菜单（··· / 打开方式）的点击截走。抬到 tabs 之上。 */
@@ -163,16 +158,15 @@ button[class*="newSession"]:hover,
 [data-rightbar-collapsed="false"] [data-slot="main.conversation"] header::after {
   display: none;
 }
-:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) [data-slot="main.conversation"] header [class*="titleRow"],
-[data-rightbar-collapsed="false"] [data-slot="main.conversation"] header [class*="titleRow"] {
+:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) [data-slot="main.conversation"] header > div:first-child,
+[data-rightbar-collapsed="false"] [data-slot="main.conversation"] header > div:first-child {
   padding-right: 0;
 }
-[data-slot="main.conversation"] header [class*="crumbCurrent"],
-[data-slot="main.conversation"] header [class*="title"] {
+[data-slot="main.conversation"] header nav {
   font-weight: 600;
   letter-spacing: .015em;
 }
-[data-slot="main.conversation"] header [class*="headerUtilities"] {
+[data-slot="main.conversation"] header div:has(> [data-slot="conversation.session.header.utilities"]) {
   display: flex;
   align-items: center;
   /* 下拉菜单（··· / 打开方式）挂在功能键容器里；同为 header>* 的 tabs 在 DOM 之后、
@@ -183,7 +177,7 @@ button[class*="newSession"]:hover,
 }
 
 /* 页签：等宽字 + 青色下划线指示 */
-[data-slot="main.conversation"] header [class*="tabs"] {
+[data-slot="main.conversation"] header div:has(> [data-conversation-tabs]) {
   border-bottom: 0;
 }
 button[role="tab"] {
@@ -192,7 +186,6 @@ button[role="tab"] {
   letter-spacing: .1em;
   border-radius: 0;
 }
-button[role="tab"][class*="tabActive"],
 button[role="tab"][aria-selected="true"] {
   color: var(--ef-cyan) !important;
   box-shadow: inset 0 -2px 0 var(--ef-cyan);
@@ -201,12 +194,11 @@ button[role="tab"][aria-selected="true"] {
 /* ---------------------------------------------------------------- 3 消息 --- */
 
 /* 用户消息 = BAKER 白色胶囊（浅色主题改为墨色胶囊） */
-[data-chat-flow-kind="user"] [class*="userStack"] {
+[data-chat-flow-kind="user"] div:has(> [data-message-attachments]) {
   align-items: flex-end;
 }
-[data-chat-flow-kind="user"] [class*="bubble"],
-[data-chat-flow-kind="steering"] [class*="bubble"],
-[class*="userRow"] [class*="bubble"] {
+[data-chat-flow-kind="user"] [data-message-bubble],
+[data-chat-flow-kind="steering"] [data-message-bubble] {
   position: relative;
   background: rgba(240, 238, 238, calc(.72 + .28 * var(--ef-bubble-alpha, 1)));
   color: #14100f;
@@ -218,9 +210,8 @@ button[role="tab"][aria-selected="true"] {
   box-shadow: 0 8px 26px rgba(0, 0, 0, .45);
 }
 /* 胶囊右下角的信号黄切角 */
-[data-chat-flow-kind="user"] [class*="bubble"]::after,
-[data-chat-flow-kind="steering"] [class*="bubble"]::after,
-[class*="userRow"] [class*="bubble"]::after {
+[data-chat-flow-kind="user"] [data-message-bubble]::after,
+[data-chat-flow-kind="steering"] [data-message-bubble]::after {
   content: "";
   position: absolute;
   right: 0;
@@ -232,7 +223,7 @@ button[role="tab"][aria-selected="true"] {
   border-bottom-right-radius: 3px;
   opacity: .9;
 }
-[data-chat-flow-kind="user"] [class*="attachmentRow"] [class*="frame"] {
+[data-chat-flow-kind="user"] [data-message-attachments] div {
   border-radius: 8px;
   border: 1px solid var(--ef-line-strong);
 }
@@ -244,40 +235,42 @@ button[role="tab"][aria-selected="true"] {
   border-left: 2px solid rgb(var(--ef-cyan-rgb) / .34);
 }
 /* （原「助手步骤行首 8px 青色方块」已按用户要求删除：最终输出和思考行都嫌它丑） */
-[data-chat-flow-kind="assistant-step"] [class*="markdown"] {
+[data-chat-flow-kind="assistant-step"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) {
   font-size: 13.5px;
   line-height: 1.78;
 }
 
 /* 时间与操作行：等宽微标签 */
-[class*="timeStart"], [class*="timeEnd"] {
+[data-clock] {
   font-family: var(--ef-mono);
   font-size: 10.5px;
   letter-spacing: .1em;
 }
-[data-chat-flow-kind="user"] [class*="actions"] button,
-[data-chat-flow-kind="assistant-step"] [class*="actions"] button {
+[data-chat-flow-kind="user"] [data-clock] button,
+[data-chat-flow-kind="assistant-step"] [data-clock] button {
   border-radius: 2px;
 }
 
 /* 上下文注入 / 系统提示：第 12 节统一按「工具卡」的样子做（这里不再单独画灰导轨） */
-[class*="thinkBody"], [data-context-injection-body], [data-system-prompt-body] {
+[data-variant="think"] [data-open] > div:not([data-disclosure-header]),
+[data-context-injection-body],
+[data-system-prompt-body] {
   font-family: var(--ef-mono);
   font-size: 11.5px;
 }
-[class*="thinkingQuote"] {
+[data-trajectory-scroll] div:has(> button[aria-expanded]) {
   border-left: 2px solid rgb(var(--ef-signal-rgb) / .5);
   font-family: var(--ef-mono);
 }
 
 /* turn 状态行（深度求索中…） */
-[class*="turnStatus"]:not([class*="turnStatusClock"]) {
+[data-chat-running] {
   font-family: var(--ef-mono);
   font-size: 11px;
   letter-spacing: .06em;
   color: var(--ef-cyan);
 }
-[class*="turnStatusClock"] {
+[data-chat-running] {
   font-family: var(--ef-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -285,7 +278,7 @@ button[role="tab"][aria-selected="true"] {
 /* ------------------------------------------------------------ 4 工具控制台 --- */
 
 [data-slot="tool.call.toolview"] > [data-tool],
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]) {          /* 思考条：与代码/工具调用卡完全同一套设置（三类条统一） */
+[data-variant="think"] {          /* 思考条：与代码/工具调用卡完全同一套设置（三类条统一） */
   position: relative;
   background: rgba(41, 43, 42, .62);
   border: 1px solid var(--ef-line);
@@ -297,7 +290,7 @@ button[role="tab"][aria-selected="true"] {
   transition: background-color .14s, border-color .14s;
 }
 [data-slot="tool.call.toolview"] > [data-tool]:hover,
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]):hover {
+[data-variant="think"]:hover {
   background: rgb(var(--ef-cyan-rgb) / .08);
   border-color: rgb(var(--ef-cyan-rgb) / .45);
 }
@@ -309,11 +302,11 @@ button[role="tab"][aria-selected="true"] {
    第 12 节那套尺寸是给「裸行」用的，卡片里的行回到应用的 5px 内边距，
    缺的高度由卡片的上下内边距补（6 + 24 + 6 = 36），这样卡片内的行仍是 24px 高。 */
 [data-slot="tool.call.toolview"] > [data-tool] [data-disclosure-row],
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]) [data-disclosure-row] {
+[data-variant="think"] [data-disclosure-row] {
   padding: 5px 10px;
   margin-left: 0;   /* 卡片自带左导轨，取消第 12 节给裸行补的 -5px */
 }
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]) {
+[data-variant="think"] {
   box-sizing: border-box;
   min-height: 36px;
   /* 竖向不留内边距：卡片固定 36px，留 5px 会把 34px 的行推到 +6 —— 行里的文字与行尾
@@ -325,57 +318,57 @@ button[role="tab"][aria-selected="true"] {
      卡片框与代码卡/上下文卡同一条左缘（425）。图标位置由第 12 节的 -2px 补偿改回 0 来配平。 */
   margin-left: -2px;
 }
-[data-slot="tool.call.toolview"] > [data-tool] [class*="title"],
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]) [class*="title"] {
+[data-slot="tool.call.toolview"] > [data-tool] [data-disclosure-row] > :nth-child(2),
+[data-variant="think"] span {
   font-family: var(--ef-mono);
   font-size: 11.5px;
   letter-spacing: .08em;
 }
-[data-slot="tool.call.toolview"] > [data-tool] [class*="summary"],
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]) [class*="summary"] {
+[data-slot="tool.call.toolview"] > [data-tool] [data-disclosure-row] span,
+[data-variant="think"] [data-disclosure-row] span {
   font-family: var(--ef-mono);
   font-size: 11.5px;
   letter-spacing: .01em;
 }
-[data-slot="tool.call.toolview"] > [data-tool] [class*="chevron"] { opacity: .65; }
-[data-slot="tool.call.toolview"] > [data-tool][data-state="ok"] [class*="iconIdle"],
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]) [class*="iconIdle"] { color: var(--ef-cyan); }
-[data-slot="tool.call.toolview"] > [data-tool][data-state="error"] [class*="iconIdle"] { color: var(--ef-alert); }
+[data-slot="tool.call.toolview"] > [data-tool] svg { opacity: .65; }
+[data-slot="tool.call.toolview"] > [data-tool][data-state="ok"] [data-disclosure-row] > :first-child,
+[data-variant="think"] span:first-child { color: var(--ef-cyan); }
+[data-slot="tool.call.toolview"] > [data-tool][data-state="error"] [data-disclosure-row] > :first-child { color: var(--ef-alert); }
 
 /* 子调用：虚线导轨 */
-[class*="subCalls"] {
+[data-subcalls] {
   border-left: 1px dashed var(--ef-line-strong);
   margin-left: 9px;
   padding-left: 7px;
 }
 
 /* 工具详情里的 markdown / 代码 */
-[data-slot="tool.call.toolview"] [class*="md-code-block"],
+[data-slot="tool.call.toolview"] .md-code-block,
 [data-slot="tool.call.toolview"] pre {
   border-radius: 2px;
   border-left: 2px solid var(--ef-cyan-deep);
 }
-[class*="toolCallPayload"], [class*="resultPreview"], [class*="contentText"] {
+[data-trajectory-scroll] code {
   font-family: var(--ef-mono);
   font-size: 11.5px;
 }
 
 /* 代码块通用：青色导轨 + 斜纹标题 */
-[class*="md-code-block"] {
+.md-code-block {
   border-radius: 2px;
   border-left: 2px solid var(--ef-cyan-deep);
 }
-[class*="md-code-block"] > :first-child {
+.md-code-block > :first-child {
   font-family: var(--ef-mono);
   font-size: 10.5px;
   letter-spacing: .1em;
   background-image: repeating-linear-gradient(135deg, var(--ef-hatch) 0 6px, transparent 6px 13px);
 }
-[class*="markdown"] :not(pre) > code {
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) :not(pre) > code {
   font-family: var(--ef-mono);
   border-radius: 2px;
 }
-[class*="markdown"] blockquote {
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) blockquote {
   border-left: 2px solid var(--ef-cyan);
   font-family: var(--ef-mono);
   font-size: 12.5px;
@@ -434,7 +427,7 @@ button[role="tab"][aria-selected="true"] {
 [data-input-scroll] ::selection { background: rgb(var(--ef-cyan-rgb) / .35); color: #06171c; }
 
 /* 输入区按钮：圆角方块化 */
-[data-slot="conversation.composer"] button[class*="add"],
+[data-slot="conversation.composer"] button[aria-haspopup="listbox"],
 [data-slot="conversation.input.left"] button,
 [data-slot="conversation.input.right"] button,
 [data-slot="conversation.input.model"] button {
@@ -445,7 +438,7 @@ button[role="tab"][aria-selected="true"] {
 }
 
 /* 底部统计 / 提示条 */
-[class*="composerStats"], [class*="stats"] {
+[data-composer-stat] {
   font-family: var(--ef-mono);
   font-size: 10.5px;
   letter-spacing: .05em;
@@ -456,7 +449,7 @@ button[role="tab"][aria-selected="true"] {
 /* 通用弹窗外框。⚠ 提问窗（Mbwy4a_card）不吃这一条：它是 role=dialog 的 section，
    皮肤这个 4px 圆角的描边和卡片本体的圆角对不上（用户反馈的「灰色描边错位」），
    而且用户明确说「提问窗的描边直接用 DeepSeek 预设的就行，留着青色提交键已经有皮肤味了」。 */
-[role="dialog"]:not(:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"])) {
+[role="dialog"]:not([data-question-key] > section) {
   border: 1px solid var(--ef-line-strong);
   border-radius: 4px;
   box-shadow: var(--ef-shadow-3);
@@ -464,13 +457,13 @@ button[role="tab"][aria-selected="true"] {
 /* 提问窗：皮肤只动底色与提交键，描边/圆角/阴影全都交回应用。
    应用自己在卡片上挂了一条 0.5px 的浅色环（box-shadow）—— 半像素环在缩放屏上会糊成
    一条错位的灰边，用户两次都指着它说「没去干净」，所以这里连它一起去掉。 */
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]),
-:is([class*="Mbwy4a_frame"], [class*="mAtvLq_frame"]) {
+[data-question-key] > section,
+[data-question-key] {
   border: 0 !important;
   box-shadow: none !important;
   border-radius: var(--ef-radius);
 }
-[role="menu"], [class*="menu"][role="menu"], [class*="menuView"] {
+[role="menu"] {
   border-radius: 3px;
 }
 [role="tooltip"], [data-slot="shell.overlay"] [role="tooltip"] {
@@ -485,30 +478,30 @@ button[role="tab"][aria-selected="true"] {
    按钮行 `Mbwy4a_footer`；按钮走通用类 `_button_cfgyt_*` + `_primary_cfgyt_*`（提交）/
    `_outline_cfgyt_*`（跳过本题）。 */
 /* 只改卡片底色：头部那条青色装饰是 Mbwy4a_header::before 画的，一并去掉 */
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]),
-:is([class*="Mbwy4a_header"], [class*="mAtvLq_header"]) {
+[data-question-key] > section,
+[data-question-key] > section > header {
   background-image: none !important;
   background-color: #1b1d1c !important;
 }
 /* ⚠ 必须连卡片一起限定：聊天页顶栏的类名里也含 "header"，
    只写 [class*="header"]::before 会把顶栏那条双青条一起删掉（上一版就是这个 bug） */
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) :is([class*="Mbwy4a_header"], [class*="mAtvLq_header"])::before,
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) :is([class*="Mbwy4a_header"], [class*="mAtvLq_header"])::after {
+[data-question-key] > section > header::before,
+[data-question-key] > section > header::after {
   background-image: none !important;
 }
 /* 提交键 = 应用那套 _primary_ 按钮（旧配色是发暗的 #0E7D95），换亮青；
    「跳过本题」是 _outline_ 变体，显式恢复成描边样式（第一版把整排按钮都刷成青色了）。 */
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) button[class*="_primary"] {
+[data-question-key] > section footer > div:last-child > button:last-child {
   background-image: none !important;
   background-color: var(--ef-cyan) !important;
   border-color: var(--ef-cyan) !important;
   color: #08171c !important;
   font-weight: 600;
 }
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) button[class*="_primary"]:hover {
+[data-question-key] > section footer > div:last-child > button:last-child:hover {
   background-color: #3fdcff !important;
 }
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) button[class*="_outline"] {
+[data-question-key] > section footer > div:last-child > button:first-child {
   background-image: none !important;
   background-color: transparent !important;
   border: 1px solid var(--ef-line-strong) !important;
@@ -516,57 +509,49 @@ button[role="tab"][aria-selected="true"] {
 }
 
 /* 主按钮（模型页「保存」、其它确定键…）：应用的旧配色是发暗的蓝，统一换成亮信号青 */
-[class*="VOzbGW_panel"] button:is([class*="primary"], [class*="Primary"], [class*="submit"], [class*="Submit"]),
-[class*="VOzbGW_panel"] button[class*="_primary"],
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) button[class*="_primary"] {
+:is([data-question-key] footer > div:last-child > button:last-child, [data-shortcut-modal="settings"] button[type="submit"]) {
   background-image: none !important;
   background-color: var(--ef-cyan) !important;
   border-color: var(--ef-cyan) !important;
   color: #08171c !important;
   font-weight: 600;
 }
-[class*="VOzbGW_panel"] button:is([class*="primary"], [class*="Primary"]):hover,
-[class*="VOzbGW_panel"] button[class*="_primary"]:hover {
+:is([data-question-key] footer > div:last-child > button:last-child, [data-shortcut-modal="settings"] button[type="submit"]):hover {
   background-color: #3fdcff !important;
 }
-
-[class*="hovercard"], [class*="hoverCard"] {
-  border: 1px solid var(--ef-line-strong);
-  border-radius: 3px;
-}
-[data-slot="rightbar"] [class*="panel"] {
+[data-slot="rightbar"] [data-sidebar-right-panel] {
   border-left: 1px solid var(--ef-line);
 }
 /* 快捷键提示 / 空态 */
-[class*="empty"] [class*="title"], [class*="hero"] [class*="title"] {
+[data-phase="hero"] [data-slot="conversation.hero.headline"] {
   letter-spacing: .02em;
 }
 
 /* ------------------------------------------------- 7 终末地补充语汇 --- */
 
 /* 思考行 = 信号黄导轨（与青色工具导轨区分） */
-[data-chat-flow-kind="assistant-step"]:has([class*="thinkingToggle"]),
-[data-chat-flow-kind="assistant-step"]:has([class*="thinkingQuote"]) {
+[data-chat-flow-kind="assistant-step"]:has([data-trajectory-scroll] button[aria-expanded]),
+[data-chat-flow-kind="assistant-step"]:has([data-trajectory-scroll] div:has(> button[aria-expanded])) {
   border-left-color: rgb(var(--ef-signal-rgb) / .38);
 }
-[data-chat-flow-kind="assistant-step"]:has([class*="thinkingToggle"])::before,
-[data-chat-flow-kind="assistant-step"]:has([class*="thinkingQuote"])::before {
+[data-chat-flow-kind="assistant-step"]:has([data-trajectory-scroll] button[aria-expanded])::before,
+[data-chat-flow-kind="assistant-step"]:has([data-trajectory-scroll] div:has(> button[aria-expanded]))::before {
   background: var(--ef-signal);
 }
-[class*="thinkingToggle"] {
+[data-trajectory-scroll] button[aria-expanded] {
   font-family: var(--ef-mono);
   font-size: 11px;
   letter-spacing: .06em;
 }
-[class*="thinkingQuote"] [class*="markdown"] {
+[data-trajectory-scroll] div:has(> button[aria-expanded]) :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) {
   font-family: var(--ef-mono);
   font-size: 11.5px;
   color: var(--dsw-alias-label-tertiary);
 }
 
 /* 上下文注入 / 系统提示：整行升格成卡片（原来只是一条灰导轨），与工具/思考卡同一套 */
-[data-chat-flow-kind="context"] > div > [class*="root"],
-[data-chat-flow-kind="system-prompt"] > div > [class*="root"] {
+[data-chat-flow-kind="context"] > div > div:has(> [data-disclosure-header]),
+[data-chat-flow-kind="system-prompt"] > div > div:has(> [data-disclosure-header]) {
   position: relative;
   box-sizing: border-box;
   background-color: rgba(41, 43, 42, .62) !important;
@@ -588,17 +573,17 @@ button[role="tab"][aria-selected="true"] {
   color: var(--dsw-alias-label-tertiary);
   transition: background-color .14s, border-color .14s;
 }
-[data-chat-flow-kind="context"] > div > [class*="root"]:hover,
-[data-chat-flow-kind="system-prompt"] > div > [class*="root"]:hover {
+[data-chat-flow-kind="context"] > div > div:has(> [data-disclosure-header]):hover,
+[data-chat-flow-kind="system-prompt"] > div > div:has(> [data-disclosure-header]):hover {
   background-color: rgb(var(--ef-cyan-rgb) / .08) !important;
   border-color: rgb(var(--ef-cyan-rgb) / .45) !important;
   border-left-color: var(--ef-cyan) !important;
 }
 /* 上下文注入行的行首图标：应用给的是灰的（label-tertiary），其余折叠行都是青色 —— 统一成青 */
-[data-chat-flow-kind="context"] [class*="leading"],
-[data-chat-flow-kind="system-prompt"] [class*="leading"] { color: var(--ef-cyan); }
-[data-chat-flow-kind="context"] [class*="leading"] svg,
-[data-chat-flow-kind="system-prompt"] [class*="leading"] svg { opacity: 1; }
+[data-chat-flow-kind="context"] [data-disclosure-row] > :first-child,
+[data-chat-flow-kind="system-prompt"] [data-disclosure-row] > :first-child { color: var(--ef-cyan); }
+[data-chat-flow-kind="context"] [data-disclosure-row] > :first-child svg,
+[data-chat-flow-kind="system-prompt"] [data-disclosure-row] > :first-child svg { opacity: 1; }
 
 /* 折叠行悬停：青色描边（展开态不再铺底：卡片的底已经够用，铺了会在卡片顶部留下一条色带） */
 [data-disclosure-row]:hover {
@@ -612,20 +597,21 @@ button[role="tab"][aria-selected="true"] {
 }
 
 /* 用户消息操作条：等宽、右对齐 */
-[data-chat-flow-kind="user"] [class*="actions"] {
+[data-chat-flow-kind="user"] [data-clock] {
   font-family: var(--ef-mono);
   letter-spacing: .08em;
 }
 
 /* 队列 / 任务坞 / turn 尾行 */
-[data-queue-dock], [data-turn-tail], [class*="queueDock"] {
+[data-queue-dock],
+[data-turn-tail] {
   font-family: var(--ef-mono);
   font-size: 11px;
   letter-spacing: .04em;
 }
 
 /* 会话列最小化的空白态：给个取景框提示 */
-[data-slot="conversation.composer"] [class*="hero"] {
+[data-phase="hero"] {
   letter-spacing: .02em;
 }
 
@@ -633,31 +619,25 @@ button[role="tab"][aria-selected="true"] {
 /* 相框本身 + 任何一层容器 + 里面的 img 全部压成同一个圆角，
    否则应用在别的尺寸档位上会用自己的 16px/更大圆角盖回来 */
 [data-slot="conversation.message.images"],
-[data-slot="conversation.message.images"] *:not(img),
-[class*="gallery"],
-[class*="gallery"] *:not(img) {
+[data-slot="conversation.message.images"] *:not(img) {
   border-radius: var(--ef-radius) !important;
   overflow: hidden;
 }
 [data-slot="conversation.message.images"] img,
-[class*="gallery"] img,
-[class*="gallery"] [class*="frame"] img {
+[data-slot="conversation.message.images"] div img {
   border-radius: var(--ef-radius) !important;
   display: block;
 }
-[class*="gallery"] [class*="frame"],
-[data-slot="conversation.message.images"] [class*="frame"] {
+[data-slot="conversation.message.images"] div {
   border: 1px solid var(--ef-line-strong);
   box-shadow: 0 6px 18px rgba(0, 0, 0, .32);
 }
-[class*="gallery"] [class*="frame"]:hover {
+[data-slot="conversation.message.images"] div:hover {
   border-color: var(--ef-cyan);
 }
 
 /* 输入区「待发送附件」缩略图：应用给的是 999px（近圆），这里压回全局 12px */
-[data-slot="conversation.input.attachments"] [class*="_54WpYG_thumbnail"],
-[data-slot="conversation.input.attachments"] [class*="_54WpYG_imageItem"],
-[data-slot="conversation.input.attachments"] [class*="JVDQca_item"] {
+[data-slot="conversation.input.attachments"] div {
   border-radius: var(--ef-radius) !important;
   overflow: hidden;
 }
@@ -672,7 +652,7 @@ button[role="tab"][aria-selected="true"] {
    桌面端（DesktopUI）的 ConversationRoot.module.css 哈希是 Dc7zOa_*（web 是 wSkVaW_*）——
    实测 desktop 包里 wSkVaW_ 出现 0 次 → 本节四条规则在桌面端一条都不匹配，
    现象就是「聊天页整块底板（磨砂底/灰边/圆角/三色条）全都没有」。两类哈希并联即可两端通吃。 */
-:is([class*="wSkVaW_root"], [class*="Dc7zOa_root"]) {
+[data-phase] {
   position: relative;
   margin: 8px 10px 10px 6px;
   border: 0;
@@ -683,7 +663,7 @@ button[role="tab"][aria-selected="true"] {
 }
 
 /* 聊天页：自己的浅灰近白描边 + BAKER 磨砂灰底板（顶边与顶栏那条青线分成两条横线） */
-:is([class*="wSkVaW_body"], [class*="Dc7zOa_body"]) {
+[data-conversation-content] {
   position: relative;
   margin-top: var(--ef-deck);
   border: 1px solid var(--ef-edge);
@@ -711,7 +691,7 @@ button[role="tab"][aria-selected="true"] {
 /* 黑色实体：压在三色条与滚动内容之间，下边缘就是聊天页真正的顶边——
    两端平齐，右端「三色条区」按 --ef-notch 整段下凹（BAKER 的凹槽），
    于是滚动的文字永远撞不到三色条上 */
-:is([class*="wSkVaW_body"], [class*="Dc7zOa_body"])::before {
+[data-conversation-content]::before {
   content: "";
   position: absolute;
   left: -1px;
@@ -734,7 +714,7 @@ button[role="tab"][aria-selected="true"] {
 }
 
 /* 顶边描边 = 左平段 + 45° 斜边 + 凹槽底边 + 45° 斜边；三色条压在平齐高度上 */
-:is([class*="wSkVaW_body"], [class*="Dc7zOa_body"])::after {
+[data-conversation-content]::after {
   content: "";
   position: absolute;
   left: -1px;
@@ -785,7 +765,7 @@ button[role="tab"][aria-selected="true"] {
 /* ------------------------------------------------ 9 侧栏与输入区收尾 --- */
 
 /* 侧栏品牌行的斜纹信号条 */
-[data-pane="sidebar"] [class*="logoRow"] {
+[data-pane="sidebar"] [data-window-drag] {
   border-bottom: 1px solid var(--ef-line);
   background-image: repeating-linear-gradient(135deg, var(--ef-hatch) 0 5px, transparent 5px 11px);
   background-repeat: no-repeat;
@@ -794,8 +774,7 @@ button[role="tab"][aria-selected="true"] {
 }
 
 /* 新建会话 = 终末地动作块 */
-[data-dsh-part="new-session"],
-button[class*="newSession"] {
+[data-dsh-part="new-session"] {
   border: 1px solid rgb(var(--ef-cyan-rgb) / .35);
   background: rgb(var(--ef-cyan-rgb) / .07);
   border-radius: 8px;
@@ -805,14 +784,12 @@ button[class*="newSession"] {
 [data-dsh-part="new-session"]::before {
   align-self: center;
 }
-[data-dsh-part="new-session"]:hover,
-button[class*="newSession"]:hover {
+[data-dsh-part="new-session"]:hover {
   background: rgb(var(--ef-cyan-rgb) / .16);
   border-color: var(--ef-cyan);
   box-shadow: none;
 }
-[data-dsh-part="new-session"] span,
-button[class*="newSession"] span {
+[data-dsh-part="new-session"] span {
   letter-spacing: .14em;
 }
 /* 文案改写：新会话 → New Baker（原文字用 0 号字藏掉，再用 ::after 写上）
@@ -820,11 +797,11 @@ button[class*="newSession"] span {
      "newSessionLabel" 子串，不加排除就会让 ::after 渲染两遍 —— 一行里出现两个 "New Baker"
      （mask 盒 50px 高、label 盒 25px 高 → 一高一低，看着像「错位」，用户报的就是这个）。
      这条是 making-skin §4.2「短子串污染」的实例。 */
-[data-dsh-part="new-session"] [class*="newSessionLabel"]:not([class*="Mask"]) {
+[data-dsh-part="new-session"] > span:first-child > span > span {
   font-size: 0;
   letter-spacing: 0;
 }
-[data-dsh-part="new-session"] [class*="newSessionLabel"]:not([class*="Mask"])::after {
+[data-dsh-part="new-session"] > span:first-child > span > span::after {
   content: "New Baker";
   font-size: 11px;
   line-height: 22px;
@@ -844,11 +821,11 @@ button[class*="newSession"] span {
 }
 
 /* 侧栏导航行：图标随悬停点亮为信号青 */
-[data-pane="sidebar"] button[class*="entry"] { border-radius: 2px; }
-[data-pane="sidebar"] button[class*="entry"] [class*="entryIcon"] {
+[data-pane="sidebar"] :is(nav button, [data-dsh-part="sidebar-entry"]) { border-radius: 2px; }
+[data-pane="sidebar"] :is(nav button, [data-dsh-part="sidebar-entry"]) > span:first-child {
   color: var(--dsw-alias-label-tertiary);
 }
-[data-pane="sidebar"] button[class*="entry"]:hover [class*="entryIcon"] {
+[data-pane="sidebar"] :is(nav button, [data-dsh-part="sidebar-entry"]):hover > span:first-child {
   color: var(--ef-cyan);
 }
 
@@ -867,13 +844,13 @@ button[class*="newSession"] span {
   background: rgb(var(--ef-cyan-rgb) / .14);
 }
 /* 外层已经整行上色，内层主按钮不要再单独上一次 */
-[data-pane="sidebar"] [data-dsh-usage-entry] button[class*="entryMain"],
-[data-pane="sidebar"] [data-dsh-usage-entry] button[class*="entryMain"]:hover {
+[data-pane="sidebar"] [data-dsh-usage-entry] button,
+[data-pane="sidebar"] [data-dsh-usage-entry] button:hover {
   background: none;
   box-shadow: none;
   border-radius: 2px;
 }
-[data-pane="sidebar"] [data-dsh-usage-entry][data-active="true"] button[class*="entryMain"] {
+[data-pane="sidebar"] [data-dsh-usage-entry][data-active="true"] button {
   color: var(--dsw-alias-label-primary);
 }
 
@@ -886,14 +863,14 @@ button[class*="newSession"] span {
    CDP 实测（web，改动前）：前 3 行 bw 0px / h36 / 有效行距 4px，后 3 行 bw 1px / h38 / margin-block 3px / 有效行距 10px。
    改用行类名后缀 button[class*="_panelRow"]（web hHd-Xa_ / desktop n_2Q3W_ 通用）把六行拉成同一规格；
    带 data-pane 的两条留给不带该类的行（如「用量」复合行）。 */
-button[class*="_panelRow"],
+[data-pane="sidebar"] button,
 [data-pane="sidebar"] button[data-dsh-part="sidebar-entry"],
 [data-pane="sidebar"] [data-dsh-usage-entry] {
   border: 1px solid var(--ef-line);
   border-radius: 8px;
   margin-block: 3px;
 }
-button[class*="_panelRow"]:hover,
+[data-pane="sidebar"] button:hover,
 [data-pane="sidebar"] button[data-dsh-part="sidebar-entry"]:hover,
 [data-pane="sidebar"] [data-dsh-usage-entry]:hover {
   border-color: rgb(var(--ef-cyan-rgb) / .45);
@@ -904,19 +881,18 @@ button[class*="_panelRow"]:hover,
 :is([data-dsh-frame][data-sidebar-collapsed="true"], [data-dsh-surface="root"]:has([data-sidebar-collapsed="true"])) [data-dsh-part="new-session"]::before {
   margin-right: 0;
 }
-:is([data-dsh-frame][data-sidebar-collapsed="true"], [data-dsh-surface="root"]:has([data-sidebar-collapsed="true"])) [class*="cvtkAW_sidebarPanel"] {
+:is([data-dsh-frame][data-sidebar-collapsed="true"], [data-dsh-surface="root"]:has([data-sidebar-collapsed="true"])) [data-dsh-usage-foot-card] {
   display: none;   /* 56px 里塞不下「DeepSeek 剩余 CNY …」，直接收起来，展开态照旧 */
 }
 
 /* 输入区按钮：BAKER 圆形钮 */
 [data-composer-card] button { border-radius: 999px; }
-[data-composer-card] [class*="trigger"] {
+[data-composer-card] button[aria-haspopup] {
   font-family: var(--ef-mono);
   font-size: 11.5px;
   letter-spacing: .02em;
 }
-[data-composer-card] [class*="mode"] ,
-[data-composer-card] [class*="chip"] {
+[data-composer-chip] {
   font-family: var(--ef-mono);
   font-size: 11px;
   letter-spacing: .03em;
@@ -964,65 +940,64 @@ button[class*="_panelRow"]:hover,
    本皮肤里这些配件的底色是不透明 rgb(27,29,28)，毛玻璃翻不出任何东西，故置空。
    值的写法是刻意的：app 那边是 `blur(var(…))`，把变量写成非法值 → 整条声明在**计算值阶段**失效
    → backdrop-filter 回退成 none（写 `0px` 没用，blur(0px) 照样造包含块）。 */
-[class*="composerSeat"],
+[data-composer-seat],
 [data-slot="conversation.input.dock"],
 [data-slot="conversation.composer.dock"] {
   --dsh-composer-accessory-blur: none;
 }
 
 /* (7) token 统计小条：加同色描边，与窗口下沿分开 */
-:is([class*="bOPqQW_root"], [class*="iq1doa_root"]) {
+[data-composer-stat] {
   /* 该元素上 border 会被应用的模块样式吃掉，改用 box-shadow 描边并加 !important 保底 */
   box-shadow: 0 0 0 1px var(--ef-edge) !important;
   border-radius: var(--ef-radius);
 }
-:is([class*="bOPqQW_pill"], [class*="iq1doa_pill"]) {
+[data-composer-stat] > :first-child {
   border-radius: calc(var(--ef-radius) - 3px);
 }
 
 /* (7) 发送键：改用顶栏同款亮青 */
-:is([class*="uV2eYG_primary"], [class*="RlGAzG_primary"]) {
+[data-composer-card] > div:last-child > div:last-child > button:last-child {
   background: var(--ef-cyan);
   color: #0b1416;
 }
-:is([class*="uV2eYG_primary"], [class*="RlGAzG_primary"]):hover {
+[data-composer-card] > div:last-child > div:last-child > button:last-child:hover {
   background: var(--ef-cyan-bright);
   color: #0b1416;
 }
 
 /* (6) 灰色聊天框内的文字层级提亮 */
-[class*="Sh0Q9G_triggerLabel"],
-:is([class*="_7KE1Ra_triggerLabel"], [class*="wq12jW_triggerLabel"]) {
+[data-slot="conversation.input.model"] button > span:nth-child(2) {
   color: var(--dsw-alias-label-primary);
 }
-:is([class*="_7KE1Ra_triggerEffort"], [class*="wq12jW_triggerEffort"]) {
+[data-slot="conversation.input.model"] button > span:nth-child(3) {
   color: var(--dsw-alias-label-secondary);
 }
-:is([class*="JObwrW_trigger"], [class*="_2WTFBq_trigger"]) {
+[data-composer-card] button:has(> svg > circle) {
   color: var(--dsw-alias-label-secondary);
 }
-:is([class*="JObwrW_track"], [class*="_2WTFBq_track"]) {
+[data-composer-card] button:has(> svg > circle) svg > circle:first-child {
   stroke: rgba(233, 235, 234, .42);
 }
-:is([class*="JObwrW_fill"], [class*="_2WTFBq_fill"]) {
+[data-composer-card] button:has(> svg > circle) svg > circle:last-child {
   stroke: #e9ebea;
 }
-:is([class*="uV2eYG_tools"], [class*="RlGAzG_tools"]) button {
+[data-composer-card] > div:last-child > div:first-child button {
   color: var(--dsw-alias-label-secondary);
 }
 
 /* (3)(4) 右侧栏卡片：圆角对齐全局 + 图标垂直居中 */
-[class*="geFEbW_entry"] {
+[data-sidebar-right-guide-entry] {
   border-radius: var(--ef-radius);
 }
-[class*="geFEbW_entry"] [class*="entryIcon"],
-[class*="geFEbW_entry"] [class*="entryIcon"] > span {
+[data-sidebar-right-guide-entry] > span:first-child,
+[data-sidebar-right-guide-entry] > span:first-child > span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 0;
 }
-[class*="geFEbW_entry"] svg {
+[data-sidebar-right-guide-entry] svg {
   display: block;
 }
 
@@ -1034,11 +1009,11 @@ button[class*="_panelRow"]:hover,
      视口 1264 → 正好压住聊天窗右半），无条件刷黑底就把聊天区右一半直接盖黑了（用户报的「右边一半被黑块盖住」）。
      判展开只能用正向 :has(右侧栏自己的 data-sidebar-right-open)：展开态 data-rightbar-collapsed 是被整个摘掉的，
      不能靠 :not([data-rightbar-collapsed="true"]) 反推。 */
-:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) :is([class*="P3OORG_panel"], [class*="OUqwTW_panel"]),
-:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) :is([class*="P3OORG_panelBody"], [class*="OUqwTW_panelBody"]) {
+:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) [data-sidebar-right-panel],
+:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) [data-sidebar-right-panel] > div:first-child {
   background: rgba(19, 21, 20, .97);
 }
-:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) :is([class*="P3OORG_panel"], [class*="OUqwTW_panel"]) {
+:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) [data-sidebar-right-panel] {
   border-left: 1px solid var(--ef-edge-dark);
 }
 
@@ -1072,12 +1047,12 @@ button[class*="_panelRow"]:hover,
      否则选中态的黄色块会把文字盖住；选中态文字还要另写一条带 [aria-selected="true"] 的规则。 */
 
 /* 名录列宽度跟应用给的一致（原来加到 250px，会横向溢出） */
-[class*="groupSection"] {
+[data-sidebar-list-area] [role="tree"] > div {
   width: 100%;
 }
 
 /* (1) 工作区行 = 源站 .card（源站那张角色卡，去掉角色头像） */
-[class*="projectRow"] {
+[role="treeitem"][data-row-key^="workspace:"] {
   position: relative;
   box-sizing: border-box;
   height: calc(92.99px * var(--ef-bk));
@@ -1094,11 +1069,11 @@ button[class*="_panelRow"]:hover,
   background-size: 100% 100%, calc(100% - 35.28px * var(--ef-bk)) 100%;
   transition: background-color .13s;
 }
-[class*="projectRow"]:hover {
+[role="treeitem"][data-row-key^="workspace:"]:hover {
   background-color: #555655;                       /* #3e3f3d 叠 #ffffff1f（源站 .card:hover:before） */
 }
 /* 头像框位只占位（用户要求：不要框、也不做头像），里面就是应用自己的文件夹图标 */
-[class*="projectRow"] > [class*="folder"] {
+[role="treeitem"][data-row-key^="workspace:"] > span:first-child {
   flex: 0 0 auto;
   width: calc(76px * var(--ef-bk));
   height: calc(76px * var(--ef-bk));
@@ -1111,13 +1086,13 @@ button[class*="_panelRow"]:hover,
   position: relative;
   z-index: 1;
 }
-[class*="projectRow"] > [class*="folder"] svg { width: 17px; height: 17px; }
-[class*="projectRow"] [class*="projectText"] {
+[role="treeitem"][data-row-key^="workspace:"] > span:first-child svg { width: 17px; height: 17px; }
+[role="treeitem"][data-row-key^="workspace:"] > span:nth-child(3) {
   margin-left: calc(17.52px * var(--ef-bk));       /* 名字左缘 102.02 设计 − 头像框右缘 84.5 */
   position: relative;
   z-index: 1;
 }
-[class*="projectRow"] [class*="title"] {
+[role="treeitem"][data-row-key^="workspace:"] > span:nth-child(3) > span {
   font-family: var(--ef-baker-font);
   font-size: calc(24.12px * var(--ef-bk));
   font-weight: 500;
@@ -1125,7 +1100,7 @@ button[class*="_panelRow"]:hover,
   color: #fff;
 }
 /* 名字下面的虚线段 + 右上「••▬」（源站 .card__underline / .card__corner，都 .40） */
-[class*="projectRow"]::before {
+[role="treeitem"][data-row-key^="workspace:"]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1141,7 +1116,7 @@ button[class*="_panelRow"]:hover,
 /* 右下角的「⋯」= 应用自己的工作区操作菜单钮（原来只在悬停时出现在行尾），
    按用户要求摆到源站 .card__btn 那个位置（右下角）并常显；
    同一格里的「＋ 新建会话」按钮删掉 —— 它的功能改由 ⋯ 菜单里的「新会话」承担（见 hooks.mjs） */
-[class*="projectRow"] [class*="rowActions"] {
+[role="treeitem"][data-row-key^="workspace:"] > span:last-child {
   display: flex !important;
   position: absolute;
   right: calc(11.16px * var(--ef-bk));
@@ -1152,23 +1127,23 @@ button[class*="_panelRow"]:hover,
   visibility: visible !important;
   align-items: center;
 }
-[class*="projectRow"] [class*="rowActions"] button[aria-label*="新建会话"] {
+[role="treeitem"][data-row-key^="workspace:"] > span:last-child button[aria-label*="新建会话"] {
   display: none !important;                        /* 用户要求：加号直接删掉 */
 }
-[class*="projectRow"] [class*="rowActions"] button {
+[role="treeitem"][data-row-key^="workspace:"] > span:last-child button {
   width: calc(31.2px * var(--ef-bk));
   height: calc(31.2px * var(--ef-bk));
   padding: 0;
   opacity: .62;
 }
-[class*="projectRow"] [class*="rowActions"] button:hover { opacity: 1; }
-[class*="projectRow"] [class*="rowActions"] svg {
+[role="treeitem"][data-row-key^="workspace:"] > span:last-child button:hover { opacity: 1; }
+[role="treeitem"][data-row-key^="workspace:"] > span:last-child svg {
   width: calc(16px * var(--ef-bk));
   height: calc(16px * var(--ef-bk));
 }
 
 /* (2) 会话行 = 源站 .subcard */
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"] {
+[role="treeitem"][data-row-key^="session:"] {
   position: relative;
   box-sizing: border-box;
   height: calc(68.95px * var(--ef-bk));
@@ -1182,11 +1157,11 @@ button[class*="_panelRow"]:hover,
   background-position: left top, calc(297.93px * var(--ef-bk)) 0.2px;
   background-size: 100% 100%, calc(100% - 297.93px * var(--ef-bk)) 100%;
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"]:hover:not([aria-selected="true"]) {
+[role="treeitem"][data-row-key^="session:"]:hover:not([aria-selected="true"]) {
   background-color: #434140;                       /* #292827 叠 #ffffff1f（源站 .subcard:hover:before） */
 }
 /* 选中态：源站是 .subcard__rect:after 那块 #ffef00 从左往右展开（scaleX 0→1） */
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"]::before {
+[role="treeitem"][data-row-key^="session:"]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1197,18 +1172,18 @@ button[class*="_panelRow"]:hover,
   transition: transform .1s ease-out;
   pointer-events: none;
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"] {
+[role="treeitem"][data-row-key^="session:"][aria-selected="true"] {
   background-color: transparent;
   background-image: none;
   border-color: transparent;                       /* 保持 1px 边框占位，换状态不跳 */
   box-shadow: none;
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"]::before {
+[role="treeitem"][data-row-key^="session:"][aria-selected="true"]::before {
   transform: scaleX(1);
 }
 /* 第二层伪元素：源站的 subcard__faint（选中时只隐底纹、faint 留着，而且 faint 画在黄块之上）
    + 选中后才出现的深色装饰 badge / wing / 线 / 两支箭头 */
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"]::after {
+[role="treeitem"][data-row-key^="session:"]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1239,12 +1214,12 @@ button[class*="_panelRow"]:hover,
     calc(70.89px * var(--ef-bk)) 0,
     calc(115.45px * var(--ef-bk)) 0;
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"]::after {
+[role="treeitem"][data-row-key^="session:"][aria-selected="true"]::after {
   opacity: 1;
 }
 /* 行内图标框：49.08 设计 px / 圆角 2.74 / 底色 #353534；气泡 31.5×25.5 居中
    （源站是白图标 + brightness(.882)，这里直接烘成 #e1e1e1 / 选中 #1c1c1c 两张 svg） */
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"] [class*="slot"] {
+[role="treeitem"][data-row-key^="session:"] > span:first-child {
   flex: 0 0 auto;
   width: calc(49.08px * var(--ef-bk));
   height: calc(49.08px * var(--ef-bk));
@@ -1263,14 +1238,14 @@ button[class*="_panelRow"]:hover,
   top: 0;
   z-index: 1;
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"] [class*="slot"] svg {
+[role="treeitem"][data-row-key^="session:"] > span:first-child svg {
   display: none;
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"] [class*="slot"] {
+[role="treeitem"][data-row-key^="session:"][aria-selected="true"] > span:first-child {
   background-color: transparent;
   background-image: url("assets/baker-sub-icon-dark.svg");
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"] [class*="title"] {
+[role="treeitem"][data-row-key^="session:"] > :nth-child(2) {
   position: relative;
   z-index: 1;
   margin-left: calc(21.58px * var(--ef-bk));       /* 文字左缘 82.59 设计 − 图标框右缘 61.01 */
@@ -1280,30 +1255,31 @@ button[class*="_panelRow"]:hover,
   line-height: 1;
   color: #e3e1e1;
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"] [class*="title"] {
+[data-dsh-responsive-part="sidebar-entry"][role="treeitem"][data-row-key^="session:"][aria-selected="true"] > :nth-child(2) {
   color: #1c1c1c;                                  /* 源站 .subcard.is-selected .subcard__text */
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"] [class*="time"] {
+[role="treeitem"][data-row-key^="session:"] > span:nth-child(3) > span:first-child {
   position: relative;
   z-index: 1;
   font-family: var(--ef-baker-font);
   font-size: calc(19px * var(--ef-bk));
   color: rgb(227 225 225 / .5);
 }
-[data-dsh-responsive-part="sidebar-entry"][class*="sessionRow"][aria-selected="true"] [class*="time"] {
+[role="treeitem"][data-row-key^="session:"][aria-selected="true"] > span:nth-child(3) > span:first-child {
   color: rgb(28 28 28 / .62);                      /* 黄底上时间也跟着转深色 */
 }
 
 /* 名录滚动条：用户要求直接隐藏（滚轮照样能滚），隐藏后行右侧也不会被压住 */
-[class*="listArea"], [class*="treeBody"] {
+[data-sidebar-list-area],
+[data-sidebar-list-area] > div {
   scrollbar-width: none;
 }
-[class*="listArea"]::-webkit-scrollbar,
-[class*="treeBody"]::-webkit-scrollbar {
+[data-sidebar-list-area]::-webkit-scrollbar,
+[data-sidebar-list-area] > div::-webkit-scrollbar {
   width: 0;
   height: 0;
 }
-[class*="treeBody"] [class*="row"] {
+[data-sidebar-list-area] [role="treeitem"] {
   border-radius: 8px;
 }
 
@@ -1350,12 +1326,12 @@ button[class*="_panelRow"]:hover,
   margin-right: 8px !important;   /* 上下文行那个分隔符原来不带右外边距，摘要位置是偏的 */
 }
 /* 上下文注入行：标题与摘要取工具卡的同一套字号，两行的字才对得齐 */
-[data-chat-flow-kind="context"] [data-disclosure-row] [class*="title"],
-[data-chat-flow-kind="system-prompt"] [data-disclosure-row] [class*="title"],
-[data-chat-flow-kind="context"] [data-disclosure-row] [class*="source"],
-[data-chat-flow-kind="context"] [data-disclosure-row] [class*="summary"],
-[data-chat-flow-kind="system-prompt"] [data-disclosure-row] [class*="source"],
-[data-chat-flow-kind="system-prompt"] [data-disclosure-row] [class*="summary"] {
+[data-chat-flow-kind="context"] [data-disclosure-row] > :nth-child(2),
+[data-chat-flow-kind="system-prompt"] [data-disclosure-row] > :nth-child(2),
+[data-chat-flow-kind="context"] [data-disclosure-row] [data-context-source],
+[data-chat-flow-kind="context"] [data-disclosure-row] span,
+[data-chat-flow-kind="system-prompt"] [data-disclosure-row] [data-context-source],
+[data-chat-flow-kind="system-prompt"] [data-disclosure-row] span {
   font-family: var(--ef-mono);
   font-size: 11.5px;
   letter-spacing: .01em;
@@ -1365,9 +1341,9 @@ button[class*="_panelRow"]:hover,
    clip-path 会把这些行提成合成层，悬停重绘之后留下一块白框残影——
    用户点名过多次的 bug，这里连同卡片本身一起去掉 clip-path。 ---- */
 [data-slot="tool.call.toolview"] > [data-tool],
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]),
-[data-chat-flow-kind="context"] > div > [class*="root"],
-[data-chat-flow-kind="system-prompt"] > div > [class*="root"] {
+[data-variant="think"],
+[data-chat-flow-kind="context"] > div > div:has(> [data-disclosure-header]),
+[data-chat-flow-kind="system-prompt"] > div > div:has(> [data-disclosure-header]) {
   background-image:
     linear-gradient(to bottom left, #292b2a calc(var(--ef-cut) * .7071), transparent 0);
   background-repeat: no-repeat;
@@ -1375,30 +1351,30 @@ button[class*="_panelRow"]:hover,
   background-size: var(--ef-cut) var(--ef-cut);
 }
 [data-slot="tool.call.toolview"] > [data-tool]:hover,
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]):hover {
+[data-variant="think"]:hover {
   background-image:
     linear-gradient(to bottom left, #1f2b2e calc(var(--ef-cut) * .7071), transparent 0);
 }
 
 /* 纯思考的助手步骤：它自己的青导轨 + 行首方块与「思考卡」的左导轨重复，
    去掉后思考卡左缘正好和代码/工具卡对齐（同为内容列 425） */
-[data-chat-flow-kind="assistant-step"]:has(:is([class*="lcKema_root"], [class*="_3GBCTG_root"])):not(:has([class*="markdown"])) {
+[data-chat-flow-kind="assistant-step"]:has([data-variant="think"]):not(:has(:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]))) {
   border-left-color: transparent;
   padding-left: 0;
 }
-[data-chat-flow-kind="assistant-step"]:has(:is([class*="lcKema_root"], [class*="_3GBCTG_root"])):not(:has([class*="markdown"]))::before {
+[data-chat-flow-kind="assistant-step"]:has([data-variant="think"]):not(:has(:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"])))::before {
   display: none;
 }
 
 /* 思考行的行首：应用展开时会把图标换成下拉箭头，这里一律换成同一张图标
    （下拉标识已经挪到行尾了，左边随时随地都是图标） */
-:is([class*="lcKema_leading"], [class*="_3GBCTG_leading"]) {
+[data-variant="think"] [data-disclosure-row] > :first-child {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
-:is([class*="lcKema_leading"], [class*="_3GBCTG_leading"]) svg { display: none; }
-:is([class*="lcKema_leading"], [class*="_3GBCTG_leading"])::before {
+[data-variant="think"] [data-disclosure-row] > :first-child svg { display: none; }
+[data-variant="think"] [data-disclosure-row] > :first-child::before {
   content: "";
   width: 14px;
   height: 14px;
@@ -1409,8 +1385,8 @@ button[class*="_panelRow"]:hover,
 }
 
 /* 图标常显：原来鼠标一悬停，左侧图标会被下拉箭头顶掉 */
-[data-disclosure-row] [class*="iconIdle"] { opacity: 1 !important; }
-[data-disclosure-row] [class*="chevronHover"] { display: none !important; }
+[data-disclosure-row] > :first-child { opacity: 1 !important; }
+[data-disclosure-row] > :first-child > svg { display: none !important; }
 
 /* 思考卡展开后，应用会把这张卡的行（lcKema_row）钉在聊天窗顶边（position:sticky + z-index:1）。
    行没有底色（实测 computed bg = rgba(0,0,0,0)），卡片自己又是半透明的 —— 正文从行底下穿过
@@ -1418,7 +1394,7 @@ button[class*="_panelRow"]:hover,
    [444,100,662,108]，重叠 34px）。
    皮肤不给这行上底色（贴一条色带反而更难看，已否决），改为取消这行的悬停固定：行随卡片一起
    滚走，正文自然不会再从它底下穿过去。折叠、悬停、行尾下拉键都不受影响。 */
-:is([class*="lcKema_row"], [class*="_3GBCTG_row"])[data-disclosure-row] {
+[data-variant="think"] [data-disclosure-row] {
   position: static !important;
 }
 
@@ -1445,22 +1421,22 @@ button[class*="_panelRow"]:hover,
 }
 
 /* 聊天/侧栏宽度拖拽把手（应用给 z-index 8）会浮在三色条与黑实体上面，压回内容层 */
-[class*="wSkVaW_widthHandle"], [class*="Dc7zOa_widthHandle"] { z-index: 1 !important; }
+[data-width-handle] { z-index: 1 !important; }
 
 /* --------------- 12b 开始页右侧的入口卡（文件 / 终端 / 浏览器…） --- */
 
 /* 悬停/聚焦 → 亮蓝底；点开对应面板之后 → 常态蓝底 + 蓝描边（这就是用户说的
    「鼠标点击并展开页面后生效，关闭页面后取消」）。 */
-[class*="paneCard"] {
+[data-dsh-pane] button[title] {
   border-radius: var(--ef-radius);
   transition: background-color .13s, border-color .13s, box-shadow .13s;
 }
-[class*="paneCard"]:hover,
-[class*="paneCard"]:focus-visible {
+[data-dsh-pane] button[title]:hover,
+[data-dsh-pane] button[title]:focus-visible {
   background-color: rgb(var(--ef-cyan-rgb) / .12) !important;
   border-color: rgb(var(--ef-cyan-rgb) / .55) !important;
 }
-[class*="paneCard"]:has([aria-expanded="true"]) {
+[data-dsh-pane] button[title]:has([aria-expanded="true"]) {
   background-color: rgb(var(--ef-cyan-rgb) / .14) !important;
   /* 用户看过之后觉得「点开后一直保持蓝边」丑，改成只保持蓝底 */
   border-color: var(--ef-line) !important;
@@ -1484,8 +1460,7 @@ button[class*="_panelRow"]:hover,
   box-shadow: none;
 }
 /* 下拉出来的用量面板外壳也不要蓝描边（只要行上的蓝底） */
-[data-dsh-usage-entry] [class*="sidebarPanel"],
-[data-dsh-usage-entry] ~ div [class*="sidebarPanel"] {
+[data-dsh-usage-foot-card] {
   border-color: var(--ef-line) !important;
   box-shadow: none !important;
 }
@@ -1499,8 +1474,7 @@ button[class*="_panelRow"]:hover,
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
-[data-dsh-usage-entry] ~ div > [class*="Panel"],
-[data-dsh-usage-entry] ~ div > [class*="panel"] {
+[data-dsh-usage-entry] ~ div > [data-dsh-usage-foot-card] {
   width: 100% !important;
   max-width: 100% !important;
   margin-left: 0 !important;
@@ -1512,22 +1486,16 @@ button[class*="_panelRow"]:hover,
 
 /* 设置页里的卡片（插件卡 / 终端 / Agent 循环 / 网页搜索…）统一：
    同一条描边 + 同一个圆角（跟设置页自己的 12px 对齐，不然就像图 6 图 7 那样看着很怪） */
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) :is(
-  [class*="card"],
-  [class*="_card"],
-  [class*="Card"],
-  [class*="rowCard"],
-  [class*="RowCard"]
-) {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) :is(div:has(> [data-slot="settings.general.group"]), li:has(> div[data-state]), li[data-agent-preset-id], [data-plugin-models]) {
   border-radius: var(--ef-radius) !important;
 }
 /* 宠物 / 创意工坊：用户明确不要补框，这两个页签的内容样式一律不动
    （kKk9aW = 宠物、RcIGlq + bkhjFa = 创意工坊及其卡片） */
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) :is([class*="kKk9aW"], [class*="KApx_W"], [class*="RcIGlq"], [class*="bkhjFa"]) {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) :is([data-dsh-plugin="pet"], li:has(> div[data-state])) {
   box-shadow: none !important;
   border-color: var(--dsw-alias-border-l2) !important;
 }
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) :is([class*="kKk9aW"], [class*="KApx_W"], [class*="RcIGlq"], [class*="bkhjFa"]) [class*="body"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) :is([data-dsh-plugin="pet"] section, li:has(> div[data-state]) > div[data-state] > div) {
   border-color: var(--dsw-alias-border-l2) !important;
 }
 
@@ -1537,13 +1505,13 @@ button[class*="_panelRow"]:hover,
    所有带这个属性的元素都框了一遍（用户点名的误加蓝边），现在改成按卡片结构限定。 */
 /* 展开态：整张卡只保留一圈蓝框（用卡片自己的 border），内容区不再套第二个框；
    头部与内容之间补一条蓝线当分隔（= 用户要的「整个大外圈 + 中间一行」）。 */
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) li[class*="card"]:is([class*="_cardOpen"], [class*="--open"]):not([class*="kKk9aW"], [class*="KApx_W"], [class*="RcIGlq"]),
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="dsh-ego-card--open"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) li:has(> div[data-state]:not([data-state="hidden"])):not([data-dsh-plugin="pet"] *),
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) .dsh-ego-card--open {
   border: 1px solid var(--ef-cyan) !important;
   border-radius: var(--ef-radius) !important;
 }
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) li[class*="card"]:is([class*="_cardOpen"], [class*="--open"]):not([class*="kKk9aW"], [class*="KApx_W"], [class*="RcIGlq"]) > [class*="body"],
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="dsh-ego-card--open"] > [class*="__body"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) li:has(> div[data-state]:not([data-state="hidden"])) > div[data-state],
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) .dsh-ego-card--open > div {
   border: 0 !important;
   border-top: 1px solid var(--ef-cyan) !important;
   border-radius: 0 !important;
@@ -1554,53 +1522,52 @@ button[class*="_panelRow"]:hover,
    「大外圈只包住上面那半」。现在：
      · 未选中：完全没有蓝边（应用自己的常态描边），也不留中间那条线；
      · 选中（rtSEdW_cardActive）：整圈蓝框画在整个 card 上 + 中间一条蓝线（用户要的样式）。 */
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="cardMain"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) li[data-agent-preset-id] > button[aria-pressed] {
   border-radius: var(--ef-radius) var(--ef-radius) 0 0 !important;
   margin-bottom: 0 !important;
   box-shadow: none !important;
 }
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="cardFoot"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) li[data-agent-preset-id] > div:last-child {
   border-top: 0;
   margin-top: 0 !important;
   border-radius: 0 0 var(--ef-radius) var(--ef-radius) !important;
 }
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="cardActive"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) li[data-agent-preset-id]:has(> button[aria-pressed="true"]) {
   border: 1px solid var(--ef-cyan) !important;
 }
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="cardActive"] [class*="cardFoot"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) li[data-agent-preset-id]:has(> button[aria-pressed="true"]) > div:last-child {
   border-top: 1px solid var(--ef-cyan);
 }
 
 /* 三选一这类小方框照旧给整圈蓝描边（皮肤页那张「当前激活」卡也在内） */
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) :is([class*="themeCube"], [class*="pluginCard"], [class*="skinCard"], [class*="_card"]):is([aria-pressed="true"], [aria-selected="true"], [class*="_selected"], [class*="_cardOn"], [class*="_cardOpen"]):not([class*="kKk9aW"], [class*="KApx_W"], [class*="RcIGlq"], [class*="bkhjFa"]),
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class~="eDzMgW_card"]:has([class*="badgeActive"]) {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) button[aria-pressed="true"],
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) li:has(> div[data-state]:not([data-state="hidden"])) {
   box-shadow: inset 0 0 0 1px var(--ef-cyan);
 }
 
 /* 皮肤卡 / 归档管理的会话卡：只给应用的常态描边，别再加蓝边 */
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="eDzMgW_card"],
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="dsh-session-archive"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) [data-dsh-plugin="session-archive"] {
   box-shadow: none;
 }
 /* 侧边卡片页：用户要求这一页里所有带蓝的东西都去掉蓝 */
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="_2vuxea_"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) [data-settings-row] {
   box-shadow: none !important;
 }
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="_2vuxea_"] :is([class*="card"], [class*="cardMain"], [class*="icon"], button, [class*="badge"]) {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) [data-settings-row],
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) [data-settings-row] button {
   box-shadow: none !important;
   border-color: var(--ef-line) !important;
 }
 /* 侧边卡片页：连「打开」状态的青底也去掉 —— 用户要这一页完全没有蓝色，
    回到应用自己的卡片底色（原来的青底是皮肤给 cardOn 加的） */
-:is([class*="VOzbGW_panel"], [data-dsh-surface="settings"]) [class*="_2vuxea_"] [class*="cardOn"] {
+:is([data-shortcut-modal="settings"], [data-dsh-surface="settings"]) [data-settings-row]:has([data-settings-toggle="on"], [role="switch"][aria-checked="true"]) {
   background-color: transparent !important;
   background-image: none !important;
 }
 /* 侧边卡片页：开关「拉条」的开态 = 亮信号青（原来走 --dsw-alias-button-primary-fill，
    是皮肤压暗过的 #0E7D95）。卡片上的小拉条（cardSwitch）与「常规」里那个带 input 的
    大拉条各有一套类名，所以两条都写；thumb 保持应用的深色 —— 亮青底 + 深色圆点就是参考图里的拉条。 */
-[class*="_2vuxea_cardOn"] [class*="_2vuxea_cardSwitchTrack"],
-[class*="_2vuxea_switch"]:has(input:checked) [class*="_2vuxea_switchTrack"] {
+[role="switch"][aria-checked="true"] {
   background-color: var(--ef-cyan) !important;
   border-color: var(--ef-cyan) !important;
 }
@@ -1621,7 +1588,7 @@ button[class*="_panelRow"]:hover,
 /* 设置弹窗直接沿用聊天页资产：同一个磨砂底（底色 + 截图纹理 + soft-light + blur）、
    同一条 --ef-edge 描边、同一个 --ef-radius —— 区别只有「四边都给圆角」，
    于是顶边三色条与它上方的黑实体也整体留在面板内部，并且往里挪一点避开圆角。 */
-[class*="VOzbGW_panel"] {
+[data-shortcut-modal="settings"] {
   position: relative;
   border: 1px solid var(--ef-edge);
   border-radius: var(--ef-radius);
@@ -1645,8 +1612,8 @@ button[class*="_panelRow"]:hover,
 }
 /* 黑实体（覆盖）+ 顶边描边 + 三色条：画法与聊天页 ::before / ::after 完全一致，
    只是画在面板内部；两者都给上圆角，免得从面板的圆角处冒出去 */
-[class*="VOzbGW_panel"]::before,
-[class*="VOzbGW_panel"]::after {
+[data-shortcut-modal="settings"]::before,
+[data-shortcut-modal="settings"]::after {
   content: "";
   position: absolute;
   left: 0;
@@ -1655,7 +1622,7 @@ button[class*="_panelRow"]:hover,
   height: var(--ef-set-recess);
   pointer-events: none;
 }
-[class*="VOzbGW_panel"]::before {
+[data-shortcut-modal="settings"]::before {
   background: #060807;
   z-index: 2;
   /* 只填凹槽（两道斜边之间），顶框那条线仍由面板自己的 border-top 画 ——
@@ -1667,7 +1634,7 @@ button[class*="_panelRow"]:hover,
     calc(100% - var(--ef-set-flat)) 0
   );
 }
-[class*="VOzbGW_panel"]::after {
+[data-shortcut-modal="settings"]::after {
   z-index: 3;
   background-image:
     linear-gradient(#e202e2, #e202e2),
@@ -1698,28 +1665,26 @@ button[class*="_panelRow"]:hover,
    导航行类名 y7bFDa_navCell / y7bFDa_active（web 哈希 VOzbGW_* 在 desktop 全落空）。
    加平台无关的 [data-dsh-surface="settings"] 作用域 + _navCell/_active 后缀匹配，与原 VOzbGW 并联，
    两端都命中。实测 desktop 选中态原为宿主默认 rgb(23,50,58) 无青环、hover 原为宿主灰 rgb(35,37,36)。 */
-[data-dsh-surface="settings"] [class*="navCell"][class*="_active"],
-[class*="VOzbGW_navCell"][class*="VOzbGW_active"] {
+[data-shortcut-modal="settings"] nav button[aria-current="true"] {
   background: rgb(22, 52, 58);
   box-shadow: inset 0 0 0 1px var(--ef-cyan);
 }
-[data-dsh-surface="settings"] [class*="navCell"]:not([class*="_active"]):hover,
-[class*="VOzbGW_navCell"]:not([class*="VOzbGW_active"]):hover {
+[data-shortcut-modal="settings"] nav button:not([aria-current="true"]):hover {
   background: rgb(var(--ef-cyan-rgb) / .10);
 }
 
 /* 设置页里所有可点的方框（下拉、选择、卡片…）：悬停统一走侧栏按钮那支青蓝，
    原来各自是一片灰 —— 见用户点名的「光标挪上去显示同样的蓝色」。
    ★ D5：同样补 [data-dsh-surface="settings"] 作用域（desktop 的设置页根不是 VOzbGW_panel）。 */
-[class*="VOzbGW_panel"] button:hover,
+[data-shortcut-modal="settings"] button:hover,
 [data-dsh-surface="settings"] button:hover,
-[class*="VOzbGW_panel"] [role="button"]:hover,
+[data-shortcut-modal="settings"] [role="button"]:hover,
 [data-dsh-surface="settings"] [role="button"]:hover,
-[class*="VOzbGW_panel"] [role="radio"]:hover,
+[data-shortcut-modal="settings"] [role="radio"]:hover,
 [data-dsh-surface="settings"] [role="radio"]:hover,
-[class*="VOzbGW_panel"] [role="switch"]:hover,
+[data-shortcut-modal="settings"] [role="switch"]:hover,
 [data-dsh-surface="settings"] [role="switch"]:hover,
-[class*="VOzbGW_panel"] [role="combobox"]:hover,
+[data-shortcut-modal="settings"] [role="combobox"]:hover,
 [data-dsh-surface="settings"] [role="combobox"]:hover {
   background-color: rgb(var(--ef-cyan-rgb) / .12);
 }
@@ -1732,12 +1697,6 @@ button[class*="_panelRow"]:hover,
    （用户点名的「悬浮显示蓝色不全」）。把按钮盒向左右各扩 12px 铺满内边距盒：
    负 margin 进位、padding 同量回拉（2→14），文字与箭头坐标不变；
    border-radius 9px = 面板圆角 10 - 边框 1，贴着内边框走，composite 仍是单层青。 */
-[class*="Qzh-QG_panel"] > button[class*="Qzh-QG_header"] {
-  margin-inline: -12px;
-  width: calc(100% + 24px);
-  padding-inline: 14px;
-  border-radius: 9px;
-}
 
 
 /* ========================== 14 折叠行收尾（v0.15） ========================== */
@@ -1759,11 +1718,11 @@ button[class*="_panelRow"]:hover,
    于是「图标没了、箭头跑到了左边」。这里把箭头藏掉，用同一枚图标按卡片根的 data-tool 补回来
    （遮罩染色，颜色跟着 currentColor 走；思考行已由 lcKema_leading 那套负责，排除掉）。 */
 [data-disclosure-row][aria-expanded="true"] > span:first-child > svg { display: none !important; }
-[data-disclosure-row][aria-expanded="true"] > span:first-child:not(:is([class*="lcKema_leading"], [class*="_3GBCTG_leading"])) {
+[data-disclosure-row][aria-expanded="true"] > span:first-child:not([data-variant="think"] [data-disclosure-row] > :first-child) {
   color: var(--ef-cyan);
   --ef-row-icon: url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M6.1%203.1Q6.6%207.8%2011.3%208.3Q6.6%208.8%206.1%2013.5Q5.6%208.8%200.9%208.3Q5.6%207.8%206.1%203.1Z%22%20fill%3D%22%23000%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M11.9%201Q12.2%203.7%2014.9%204Q12.2%204.3%2011.9%207Q11.6%204.3%208.9%204Q11.6%203.7%2011.9%201Z%22%20fill%3D%22%23000%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12.5%209.4Q12.7%2011.4%2014.7%2011.6Q12.7%2011.8%2012.5%2013.8Q12.3%2011.8%2010.3%2011.6Q12.3%2011.4%2012.5%209.4Z%22%20fill%3D%22%23000%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");
 }
-[data-disclosure-row][aria-expanded="true"] > span:first-child:not(:is([class*="lcKema_leading"], [class*="_3GBCTG_leading"]))::before {
+[data-disclosure-row][aria-expanded="true"] > span:first-child:not([data-variant="think"] [data-disclosure-row] > :first-child)::before {
   content: "";
   /* 必须和折叠态同尺寸：折叠态那枚 svg 被第 12 节撑到 16px，这里给 14px 就变成「一展开图标变小」 */
   flex: 0 0 16px;
@@ -1806,23 +1765,23 @@ button[class*="_panelRow"]:hover,
    卡片自己是红 .10，行内再叠一层就成了卡片里外深浅不一。） */
 
 /* 14e 代码卡展开后的代码块：蓝条只留在 typescript 标题行，下面的源码不再描蓝 */
-[data-slot="tool.call.toolview"] > [data-variant="code"] :is([class*="md-code-block"], pre) {
+[data-slot="tool.call.toolview"] > [data-variant="code"] :is(.md-code-block, pre) {
   border-left-color: transparent !important;
 }
-[data-slot="tool.call.toolview"] > [data-variant="code"] [class*="bannerWrap"] {
+[data-slot="tool.call.toolview"] > [data-variant="code"] .md-code-block > div:first-child {
   border-left: 2px solid var(--ef-cyan-deep);
   margin-left: -2px;
 }
 /* 出错的代码卡（data-state="error"）：那条蓝条跟着整张卡走红 */
-[data-slot="tool.call.toolview"] > [data-variant="code"][data-state="error"] [class*="bannerWrap"] {
+[data-slot="tool.call.toolview"] > [data-variant="code"][data-state="error"] .md-code-block > div:first-child {
   border-left-color: var(--ef-alert);
 }
 
 /* 14f 思考行行首：应用那枚图标盒（span 包着的 iconIdle）里的 svg 已被第 12 节藏掉，
    空盒子仍占 16px，把 ::before 那枚图标挤到左边 7px —— 整个盒子一起藏掉，图标回到正中；
    同时把 ::before 从 14px 提到 16px，与其它行的 16px 图标同尺寸。 */
-:is([class*="lcKema_leading"], [class*="_3GBCTG_leading"]) > span { display: none !important; }
-:is([class*="lcKema_leading"], [class*="_3GBCTG_leading"])::before {
+[data-variant="think"] [data-disclosure-row] > :first-child > span { display: none !important; }
+[data-variant="think"] [data-disclosure-row] > :first-child::before {
   flex: 0 0 16px;
   width: 16px;
   height: 16px;
@@ -1840,9 +1799,9 @@ button[class*="_panelRow"]:hover,
    现在颜色完全交给卡片，整张卡均匀一块。 */
 [data-slot="tool.call.toolview"] > [data-tool] [data-disclosure-row]:hover,
 [data-chat-flow-kind="tool-call"] [data-disclosure-row]:hover,
-:is([class*="lcKema_root"], [class*="_3GBCTG_root"]) [data-disclosure-row]:hover,
-[data-chat-flow-kind="context"] > div > [class*="root"] [data-disclosure-row]:hover,
-[data-chat-flow-kind="system-prompt"] > div > [class*="root"] [data-disclosure-row]:hover {
+[data-variant="think"] [data-disclosure-row]:hover,
+[data-chat-flow-kind="context"] > div > div:has(> [data-disclosure-header]) [data-disclosure-row]:hover,
+[data-chat-flow-kind="system-prompt"] > div > div:has(> [data-disclosure-header]) [data-disclosure-row]:hover {
   background-color: transparent;
 }
 
@@ -1853,8 +1812,7 @@ button[class*="_panelRow"]:hover,
 
 /* ---------------------------------------------------------------- 15 亮蓝主按钮 --- */
 /* 主按钮填充已改信号青 #19cffd（与发送键一致），前景必须用深色才有对比度（用户点名） */
-[class*="primaryButton"],
-[class*="_primary"]:not([class*="primaryButton"]):is(button) {
+:is([data-question-key] footer > div:last-child > button:last-child, [data-composer-card] button[aria-busy]) {
   color: #0b1416 !important;
 }
 /* Agent 浏览器侧栏「打开真实页 / 弹出窗口」→ 亮蓝 + 深字 */
@@ -1893,13 +1851,13 @@ button.dsh-ego-side-login-btn:hover,
    皮肤没映射 --dsw-alias-label-danger → 变量未定义，底色按「无效期计算」退成透明，
    露出深色弹窗底；文字又被本节 _primary 的黑字规则盖住 → 黑字压深底（用户报的 bug）。
    显式给亮蓝底（--ef-cyan，与发送键/主按钮同色），黑字保留。 */
-button[class*="_primary"][class*="dangerButton"] {
+[role="dialog"] div:has(> button:first-child:nth-last-child(2)) > button:last-child {
   background: var(--ef-cyan) !important;
   background-image: none !important;
   border-color: var(--ef-cyan) !important;
   color: #0b1416 !important;
 }
-button[class*="_primary"][class*="dangerButton"]:hover:not(:disabled) {
+[role="dialog"] div:has(> button:first-child:nth-last-child(2)) > button:last-child:hover:not(:disabled) {
   background: var(--ef-cyan-bright) !important;
 }
 
@@ -1924,7 +1882,7 @@ body {
 }
 /* 兜底：直接压在浮层真底板上（ri079 是 0.1.7-rc2 实测哈希；token 那条是不依赖哈希的正解，
    这条保证即使 token 在更近的祖先上被应用重新定义，黑板照样生效）。 */
-:is([class*="_material_ri079_"], [class*="_material"]) {
+[data-menu-material] {
   background: #000 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -1940,18 +1898,17 @@ body {
 /* 2026-09-29 D2：选择器从全等哈希 button.hHd-Xa_panelRow 改为后缀匹配 [class*="_panelRow"]——
    desktop 的行类名是 button.n_2Q3W_panelRow（FINDINGS §4 D2），全等哈希在桌面端命中 0 个。
    实测 desktop 恰好 6 个（= 插件/技能/MCP/任务看板/技能中心/SSH），后缀写法 web/desktop 通用。 */
-button[class*="_panelRow"] {
+[data-pane="sidebar"] button {
   border-radius: 8px;
   transition: background-color .13s ease, box-shadow .13s ease, color .13s ease;
 }
-button[class*="_panelRow"]:hover,
-button[class*="_panelRow"][class*="_active"] {
+[data-pane="sidebar"] button:hover,
+[data-pane="sidebar"] button[aria-current="page"] {
   background-color: rgb(var(--ef-cyan-rgb) / .12);
   box-shadow: inset 2px 0 0 var(--ef-cyan);
   color: var(--ef-cyan);
 }
-button[class*="_panelRow"]:hover svg,
-button[class*="_panelRow"]:hover [class*="Glyph"] {
+[data-pane="sidebar"] button:hover svg {
   color: var(--ef-cyan);
 }
 div.cvtkAW_footCard,
@@ -1996,13 +1953,13 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
    → 底板实测 rgba(0,0,0,0) 全透明，面板里的字直接压在聊天内容上（最严重的一处撞色）。
    这里用 :is()/:has() 把范围钉死在「自身是 menu/listbox」或「内部含 menu/listbox」的浮层壳上，
    合成 DOM 自检过：含 listbox 的壳命中并变黑，不含的 ._surface_ri079_* 保持透明（不误伤）。 */
-:is([class*="_material_ri079_"], [class*="_material"]) {
+[data-menu-material] {
   background: #000 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-:is([class*="_surface_ri079_"], [class*="_surface"]):is([role="menu"], [role="listbox"]),
-:is([class*="_surface_ri079_"], [class*="_surface"]):has([role="menu"], [role="listbox"]) {
+[data-menu-material]:is([role="menu"], [role="listbox"]),
+[data-menu-material]:has([role="menu"], [role="listbox"]) {
   background-color: #000 !important;
 }
 
@@ -2037,10 +1994,10 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
      ② :not(:has([data-sidebar-right-open="true"]))（无「展开」标记，正向判定）
      展开态 = 有 open 标记 ⇒ 两条都不命中 ⇒ 保持 patches.css 第 11 节的 1px 描边
    --------------------------------------------------------------------- */
-:is([data-dsh-frame][data-rightbar-collapsed="true"], [data-dsh-surface="root"]:has([data-rightbar-collapsed="true"])) :is([class*="P3OORG_panel"], [class*="OUqwTW_panel"]),
-:is([data-dsh-frame][data-rightbar-collapsed="true"], [data-dsh-surface="root"]:has([data-rightbar-collapsed="true"])) :is([class*="P3OORG_panelBody"], [class*="OUqwTW_panelBody"]),
-:is([data-dsh-frame], [data-dsh-surface="root"]):not(:has([data-sidebar-right-open="true"])) :is([class*="P3OORG_panel"], [class*="OUqwTW_panel"]),
-:is([data-dsh-frame], [data-dsh-surface="root"]):not(:has([data-sidebar-right-open="true"])) :is([class*="P3OORG_panelBody"], [class*="OUqwTW_panelBody"]) {
+:is([data-dsh-frame][data-rightbar-collapsed="true"], [data-dsh-surface="root"]:has([data-rightbar-collapsed="true"])) [data-sidebar-right-panel],
+:is([data-dsh-frame][data-rightbar-collapsed="true"], [data-dsh-surface="root"]:has([data-rightbar-collapsed="true"])) [data-sidebar-right-panel] > div:first-child,
+:is([data-dsh-frame], [data-dsh-surface="root"]):not(:has([data-sidebar-right-open="true"])) [data-sidebar-right-panel],
+:is([data-dsh-frame], [data-dsh-surface="root"]):not(:has([data-sidebar-right-open="true"])) [data-sidebar-right-panel] > div:first-child {
   border-left-width: 0 !important;
   border-left-style: none !important;
 }
@@ -2062,7 +2019,7 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
    ★ 不能写成 [data-sidebar-right-panel]：那是 desktop 独有的锚点，写进去 web 侧就永远吃不到
      这条「无展开标记 ⇒ 不画线」的保护；也不能给 web 加 !important 之外的差异，避免两边观感分叉。
    --------------------------------------------------------------------- */
-[data-slot="rightbar"] [class*="_panel"] {
+[data-slot="rightbar"] [data-sidebar-right-panel] {
   border-left-width: 0 !important;
   border-left-style: none !important;
 }
@@ -2100,8 +2057,8 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
 }
 
 /* (1) 两组功能键脱离第一行文档流，贴顶栏右下 */
-:is([data-dsh-frame], [data-dsh-surface="root"]) [data-slot="main.conversation"] header [class*="headerUtilities"],
-:is([data-dsh-frame], [data-dsh-surface="root"]) [data-slot="main.conversation"] header [class*="headerCorner"] {
+:is([data-dsh-frame], [data-dsh-surface="root"]) [data-slot="main.conversation"] header div:has(> [data-slot="conversation.session.header.utilities"]),
+:is([data-dsh-frame], [data-dsh-surface="root"]) [data-slot="main.conversation"] header [data-conversation-header-corner] {
   position: absolute;
   bottom: var(--ef-hdrbar-bottom);
   margin: 0;
@@ -2109,26 +2066,20 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
   align-items: center;
 }
 /* (2) 展开态：右对齐顶栏右缘；corner 在最右，utilities 让开 corner 宽度 + gap */
-:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"])
-  [data-slot="main.conversation"] header [class*="headerCorner"] {
+:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) [data-slot="main.conversation"] header [data-conversation-header-corner] {
   right: var(--ef-hdrbar-right);
 }
-:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"])
-  [data-slot="main.conversation"] header [class*="headerUtilities"] {
+:is([data-dsh-frame], [data-dsh-surface="root"]):has([data-sidebar-right-open="true"]) [data-slot="main.conversation"] header div:has(> [data-slot="conversation.session.header.utilities"]) {
   right: calc(var(--ef-hdrbar-right) + var(--ef-hdr-corner-w) + 8px);
 }
 /* (3) 收起态：顶栏右侧被标头图占掉（顶栏内容高 75px × --ef-art-ratio）→ 整体左移到图左侧，
        与 titleRow 的 padding-right 用同一个表达式，保证两组功能键右缘对齐 */
-:is([data-dsh-frame], [data-dsh-surface="root"]):not(:has([data-sidebar-right-open="true"]))
-  [data-slot="main.conversation"] header [class*="headerCorner"],
-:is([data-dsh-frame][data-rightbar-collapsed="true"], [data-dsh-surface="root"]:has([data-rightbar-collapsed="true"]))
-  [data-slot="main.conversation"] header [class*="headerCorner"] {
+:is([data-dsh-frame], [data-dsh-surface="root"]):not(:has([data-sidebar-right-open="true"])) [data-slot="main.conversation"] header [data-conversation-header-corner],
+:is([data-dsh-frame][data-rightbar-collapsed="true"], [data-dsh-surface="root"]:has([data-rightbar-collapsed="true"])) [data-slot="main.conversation"] header [data-conversation-header-corner] {
   right: calc(var(--ef-art-ratio) * 75px + 14px);
 }
-:is([data-dsh-frame], [data-dsh-surface="root"]):not(:has([data-sidebar-right-open="true"]))
-  [data-slot="main.conversation"] header [class*="headerUtilities"],
-:is([data-dsh-frame][data-rightbar-collapsed="true"], [data-dsh-surface="root"]:has([data-rightbar-collapsed="true"]))
-  [data-slot="main.conversation"] header [class*="headerUtilities"] {
+:is([data-dsh-frame], [data-dsh-surface="root"]):not(:has([data-sidebar-right-open="true"])) [data-slot="main.conversation"] header div:has(> [data-slot="conversation.session.header.utilities"]),
+:is([data-dsh-frame][data-rightbar-collapsed="true"], [data-dsh-surface="root"]:has([data-rightbar-collapsed="true"])) [data-slot="main.conversation"] header div:has(> [data-slot="conversation.session.header.utilities"]) {
   right: calc(var(--ef-art-ratio) * 75px + 14px + var(--ef-hdr-corner-w) + 8px);
 }
 
@@ -2155,7 +2106,7 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
    after(期望)：卡片盒 36（Δh=0）/ 行 padding 5px 10px / 图标 x=452.5 / 标题 x=476.5
      / 卡片盒左缘 440.5（与工具卡 Δ0）/ 描边 2px 青 + 1px 白 11% / 圆角 2px / 底色不变
      / 无下拉箭头（技能行本来就没有，保留语义） */
-[data-slot="tool.call.toolview"] > [data-tool="skill"] > :is([data-expandable="true"], [class*="row"]) {
+[data-slot="tool.call.toolview"] > [data-tool="skill"] > [data-expandable="true"] {
   box-sizing: border-box;
   padding: 5px 10px;
   min-height: 34px;
@@ -2177,7 +2128,7 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
      按钮 rect 恒 [1078.5, y, 28, 28]、hover 前后 Δ(x,y,w,h) 全 0；
      顺带把被误伤的 tooltip 外观（背景 --dsw-alias-tooltip-bg / 前景 / 3px 7px 内边距 / 圆角 / 黄三角）还给应用。
    ★ 只针对 role="tooltip"，不动用户气泡本体（本块不修改 .xzv4MW_* 用户气泡） */
-[role="tooltip"][class*="bubble"] {
+[role="tooltip"] {
   position: fixed !important;
   padding: 3px 7px !important;
   border: 0 !important;
@@ -2188,7 +2139,7 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
   line-height: 20px !important;
   box-shadow: none !important;
 }
-[role="tooltip"][class*="bubble"]::after {
+[role="tooltip"]::after {
   content: none !important;   /* 去掉皮肤给用户气泡加的 11px 信号黄切角三角 */
 }
 
@@ -2263,7 +2214,7 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
 /* 名称排版 = 任务行 [class*="title"]（weight 400 / #e3e1e1 / 11.51px）
    ★ :not([class*="Mask"]) 必须保留：.hHd-Xa_newSessionLabelMask 的类名也含 newSessionLabel，
      少了排除就会让 ::after 渲染两遍（R2 坑，见 patches.css 791~795）。 */
-:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"] [class*="newSessionLabel"]:not([class*="Mask"])::after {
+:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"] > span:first-child > span > span::after {
   content: "New Baker";
   font-family: var(--ef-baker-font);
   font-size: calc(20.88px * var(--ef-bk) * 1.148);
@@ -2275,7 +2226,7 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
 
 /* 行尾快捷键 = 任务行行尾 [class*="time"]（小号、暗色、贴右）
    放在 margin-left:auto 上，不挤占「图标槽 + 名称」这一段的任务行布局 */
-:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"] [class*="newSessionShortcut"] {
+:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"] > span[aria-hidden="true"] {
   position: relative;
   z-index: 1;
   margin-left: auto;
@@ -2287,8 +2238,7 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
 /* hover 沿用任务行的底板提亮（#292827 → #434140），外加皮肤青描边做可辨识反馈。
    注意 patches.css 781~786 的 hover 用的是 `background:` 简写（会把 background-image 清成 none），
    这里显式重写整条 background，避免 hover 时底纹消失。 */
-:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"]:hover,
-:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) button[class*="newSession"]:hover {
+:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"]:hover {
   background-color: #434140;
   background-image: url("assets/baker-card-texture.png"), url("assets/baker-sub-faint.png");
   background-repeat: no-repeat, no-repeat;
@@ -2297,8 +2247,8 @@ div.cvtkAW_footCard button.cvtkAW_footToggle:hover {
   border-color: rgb(var(--ef-cyan-rgb) / .45);
   box-shadow: none;
 }
-:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"]:hover [class*="newSessionLabel"]:not([class*="Mask"])::after,
-:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"]:hover [class*="newSessionShortcut"] {
+:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"]:hover > span:first-child > span > span::after,
+:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"]:hover > span[aria-hidden="true"] {
   color: #fff;
 }
 
@@ -2343,13 +2293,12 @@ body {
    after(期望): bg rgba(255,255,255,.14) + color/svg #fff，rect 不变
    坑：`[role="tab"][aria-selected="true"]` 是青色选中态（color rgb(25,207,253) + inset 青下划线），
       必须排除，否则 hover 灰底会盖掉选中态 */
-[data-slot="main.conversation"] header button:hover:not([aria-selected="true"]):not([class*="primary"]),
-[data-slot="main.conversation"] header [role="button"]:hover:not([aria-selected="true"]):not([class*="primary"]) {
+[data-slot="main.conversation"] header button:hover:not([aria-selected="true"]):not([aria-busy]),
+[data-slot="main.conversation"] header [role="button"]:hover:not([aria-selected="true"]):not([aria-busy]) {
   background-color: var(--ef-hover-plate);
   color: var(--ef-hover-fg);
 }
-[data-slot="main.conversation"] header button:hover:not([aria-selected="true"]):not([class*="primary"]) svg,
-[data-slot="main.conversation"] header button:hover:not([aria-selected="true"]):not([class*="primary"]) [class*="Glyph"],
+[data-slot="main.conversation"] header button:hover:not([aria-selected="true"]):not([aria-busy]) svg,
 [data-slot="main.conversation"] header [role="button"]:hover:not([aria-selected="true"]) svg {
   color: var(--ef-hover-fg);
 }
@@ -2362,22 +2311,19 @@ body {
      cvtkAW_footMain / cvtkAW_footToggle（B2 青色卡片内层）一律不在本块选择器内 —— 不碰。 */
 [data-pane="sidebar"] button.hHd-Xa_brand:hover,
 [data-pane="sidebar"] button.hHd-Xa_iconButton:hover,
-[data-pane="sidebar"] button:is([class*="bhn1Oq_searchButton"], [class*="_9lTDKa_searchButton"]):hover,
-[data-pane="sidebar"] button:is([class*="bhn1Oq_iconButton"], [class*="_9lTDKa_iconButton"]):hover,
-[data-pane="sidebar"] button:is([class*="YDXeBa_iconButton"], [class*="hIlkoa_iconButton"]):hover,
-[data-pane="sidebar"] button[class*="WYT-ka_trigger"]:hover,
-[data-pane="sidebar"] button[class*="fThDlq_trigger"]:hover,
-[data-pane="sidebar"] button[class*="VOzbGW_trigger"]:hover {
+[data-pane="sidebar"] [data-sidebar-workspace-header] button[aria-expanded]:hover,
+[data-pane="sidebar"] [data-sidebar-workspace-header] button[aria-label]:hover,
+[data-pane="sidebar"] nav button:hover,
+[data-pane="sidebar"] [data-slot="settings.launcher"] button:hover {
   background-color: var(--ef-hover-plate);
   color: var(--ef-hover-fg);
 }
 [data-pane="sidebar"] button.hHd-Xa_brand:hover svg,
 [data-pane="sidebar"] button.hHd-Xa_iconButton:hover svg,
-[data-pane="sidebar"] button[class*="bhn1Oq_"]:hover svg,
-[data-pane="sidebar"] button:is([class*="YDXeBa_iconButton"], [class*="hIlkoa_iconButton"]):hover svg,
-[data-pane="sidebar"] button[class*="WYT-ka_trigger"]:hover svg,
-[data-pane="sidebar"] button[class*="fThDlq_trigger"]:hover svg,
-[data-pane="sidebar"] button[class*="VOzbGW_trigger"]:hover svg {
+[data-pane="sidebar"] [data-sidebar-workspace-header] button:hover svg,
+[data-pane="sidebar"] [data-sidebar-workspace-header] button[aria-label]:hover svg,
+[data-pane="sidebar"] nav button:hover svg,
+[data-pane="sidebar"] [data-slot="settings.launcher"] button:hover svg {
   color: var(--ef-hover-fg);
 }
 
@@ -2386,14 +2332,13 @@ body {
    after(期望): bg rgba(255,255,255,.14) + color/svg #fff，rect 不变
    ★ 边界：.dsh-ego-side-*（ego 浏览器插件 UI，patches.css 已用 !important 给青底/灰底，不属于「没有蓝底 hover」）
      与 aria-selected="true" 的选中页签，显式排除。 */
-:is([class*="P3OORG_panelBody"], [class*="OUqwTW_panelBody"]) button:hover:not([aria-selected="true"]):not([class*="dsh-ego-side"]),
-:is([class*="P3OORG_panelBody"], [class*="OUqwTW_panelBody"]) [role="button"]:hover:not([aria-selected="true"]):not([class*="dsh-ego-side"]) {
+[data-sidebar-right-panel] > div:first-child button:hover:not([aria-selected="true"]):not(:is(.dsh-ego-side-tab, .dsh-ego-side-back, .dsh-ego-side-login-btn)),
+[data-sidebar-right-panel] > div:first-child [role="button"]:hover:not([aria-selected="true"]):not(:is(.dsh-ego-side-tab, .dsh-ego-side-back, .dsh-ego-side-login-btn)) {
   background-color: var(--ef-hover-plate);
   color: var(--ef-hover-fg);
 }
-:is([class*="P3OORG_panelBody"], [class*="OUqwTW_panelBody"]) button:hover:not([aria-selected="true"]):not([class*="dsh-ego-side"]) svg,
-:is([class*="P3OORG_panelBody"], [class*="OUqwTW_panelBody"]) button:hover:not([aria-selected="true"]):not([class*="dsh-ego-side"]) [class*="Glyph"],
-:is([class*="P3OORG_panelBody"], [class*="OUqwTW_panelBody"]) [role="button"]:hover:not([aria-selected="true"]) svg {
+[data-sidebar-right-panel] > div:first-child button:hover:not([aria-selected="true"]):not(:is(.dsh-ego-side-tab, .dsh-ego-side-back, .dsh-ego-side-login-btn)) svg,
+[data-sidebar-right-panel] > div:first-child [role="button"]:hover:not([aria-selected="true"]) svg {
   color: var(--ef-hover-fg);
 }
 
@@ -2403,15 +2348,14 @@ body {
    after(期望): bg rgba(255,255,255,.14)（合成到灰输入卡上 = 明显更浅）+ color/svg #fff，rect 不变
    ★ 边界：uV2eYG_primary（发送/停止生成，青底 25,207,253 → 亮青 111,228,255）是主按钮，已有可见 hover，排除。
    坑：patches.css 876 给 [data-composer-card] button 定过 border-radius:999px，本块**不碰圆角**（几何零变化）。 */
-[data-composer-card] button:hover:not([class*="primary"]),
-[data-composer-card] [role="button"]:hover:not([class*="primary"]),
-:is([class*="uV2eYG_row"], [class*="RlGAzG_row"]) button:hover:not([class*="primary"]) {
+[data-composer-card] button:hover:not([aria-busy]),
+[data-composer-card] [role="button"]:hover:not([aria-busy]),
+[data-composer-card] > div:last-child button:hover:not([aria-busy]) {
   background-color: var(--ef-hover-plate);
   color: var(--ef-hover-fg);
 }
-[data-composer-card] button:hover:not([class*="primary"]) svg,
-[data-composer-card] button:hover:not([class*="primary"]) [class*="Glyph"],
-:is([class*="uV2eYG_row"], [class*="RlGAzG_row"]) button:hover:not([class*="primary"]) svg {
+[data-composer-card] button:hover:not([aria-busy]) svg,
+[data-composer-card] > div:last-child button:hover:not([aria-busy]) svg {
   color: var(--ef-hover-fg);
 }
 
@@ -2427,14 +2371,13 @@ body {
    用 role 选择器（不依赖哈希），特异性 (0,3,0) > 应用 `.…:hover` (0,2,0) */
 [role="menu"] :is([role="menuitem"], [role="option"]):hover,
 [role="listbox"] :is([role="menuitem"], [role="option"]):hover,
-:is([class*="_surface_ri079_"], [class*="_surface"]) :is([role="menuitem"], [role="option"]):hover {
+[data-menu-material] :is([role="menuitem"], [role="option"]):hover {
   background-color: var(--ef-hover-plate);
   color: var(--ef-hover-fg);
 }
 [role="menu"] :is([role="menuitem"], [role="option"]):hover svg,
-[role="menu"] :is([role="menuitem"], [role="option"]):hover [class*="Glyph"],
 [role="listbox"] :is([role="menuitem"], [role="option"]):hover svg,
-:is([class*="_surface_ri079_"], [class*="_surface"]) :is([role="menuitem"], [role="option"]):hover svg {
+[data-menu-material] :is([role="menuitem"], [role="option"]):hover svg {
   color: var(--ef-hover-fg);
 }
 
@@ -2444,7 +2387,7 @@ body {
    参照：未选中任务行标题 .YDXeBa_title = x76 / w142 / text-align:start / flex:1 1 0%
    after(期望)：标签 flex:1 1 0% + text-align:start → 左对齐、紧贴图标槽（x≈76）。
    仅补排版两项，不碰底纹/尺寸/圆角（那些在 sidebar 片段里已验）。 */
-:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"] [class*="newSessionLabel"]:not([class*="Mask"]) {
+:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"] > span:first-child > span > span {
   flex: 1 1 0%;
   text-align: start;
 }
@@ -2461,10 +2404,9 @@ body {
      两者 rect 完全相同 (346,y,14,14) → 箭头盖在图标上（用户看到的「左边是箭头、图标没了」）；行尾也没有箭头。
    参照：带 [data-disclosure-row] 的行由 patches.css 1360/1361/1364 那套处理，技能行不带该属性 → 吃不到。
    after(期望)：行首只剩技能图标（含 hover 全程可见），行尾出现与其他折叠行同款的 7×7 箭头、展开时翻转。 */
-:is([class*="iWrAna_row"], [class*="Xpfrra_row"]) svg[class*="chevron"],
-:is([class*="iWrAna_row"], [class*="Xpfrra_row"]) [class*="chevronHover"] { display: none !important; }
-:is([class*="iWrAna_row"], [class*="Xpfrra_row"]) [class*="iconIdle"] { opacity: 1 !important; }
-:is([class*="iWrAna_row"], [class*="Xpfrra_row"])[data-expandable="true"]::after {
+[data-slot="tool.call.toolview"] > [data-tool="skill"] [data-disclosure-row] > :first-child > svg { display: none !important; }
+[data-slot="tool.call.toolview"] > [data-tool="skill"] [data-disclosure-row] span:first-child { opacity: 1 !important; }
+[data-slot="tool.call.toolview"] > [data-tool="skill"] [data-disclosure-row][data-expandable="true"]::after {
   content: "";
   flex: 0 0 auto;
   width: 7px;
@@ -2477,10 +2419,10 @@ body {
   transition: transform .15s, border-color .15s;
   opacity: .7;
 }
-:is([class*="iWrAna_row"], [class*="Xpfrra_row"])[data-expandable="true"][aria-expanded="true"]::after {
+[data-slot="tool.call.toolview"] > [data-tool="skill"] [data-disclosure-row][data-expandable="true"][aria-expanded="true"]::after {
   transform: rotate(-135deg) translate(-1px, -1px);
 }
-:is([class*="iWrAna_row"], [class*="Xpfrra_row"])[data-expandable="true"]:hover::after {
+[data-slot="tool.call.toolview"] > [data-tool="skill"] [data-disclosure-row][data-expandable="true"]:hover::after {
   border-color: var(--ef-cyan);
   opacity: 1;
 }
@@ -2491,10 +2433,10 @@ body {
    17.7 曾把底板铺成整行 548×36 → 鱼片反馈「太大」。
    after(期望)：底板只包住标题文字并稍微外扩（右 8px、上下各 3px），圆角 6px；
      左边缘 = 标题左缘 464 → 天然避开左侧箭头(444..464，不撞)；hover 触发点仍是按钮本身。 */
-[class*="groupToggle"] [class*="groupTitle"] {
+[data-dsh-part="group-toggle"] > :nth-child(2) {
   position: relative;
 }
-[class*="groupToggle"] [class*="groupTitle"]::before {
+[data-dsh-part="group-toggle"] > :nth-child(2)::before {
   content: "";
   position: absolute;
   inset: -3px -8px;   /* 左右各 8px 对称（鱼片 2026-09-29 要求）：底板左缘 = 标题左缘 464 - 8 = 456，
@@ -2504,14 +2446,14 @@ body {
   transition: background-color .13s ease;
   pointer-events: none;
 }
-[class*="groupToggle"]:hover [class*="groupTitle"]::before {
+[data-dsh-part="group-toggle"]:hover > :nth-child(2)::before {
   background-color: rgb(var(--ef-cyan-rgb) / .16);
 }
-[class*="groupToggle"]:hover [class*="groupTitle"] {
+[data-dsh-part="group-toggle"]:hover > :nth-child(2) {
   color: var(--ef-cyan);
 }
-[class*="groupToggle"],
-[class*="groupToggle"]:hover {
+[data-dsh-part="group-toggle"],
+[data-dsh-part="group-toggle"]:hover {
   background-color: transparent !important;
 }
 
@@ -2524,8 +2466,7 @@ body {
   background-color: transparent !important;
   color: rgb(233, 235, 234) !important;
 }
-[data-pane="sidebar"] button.hHd-Xa_brand:hover svg,
-[data-pane="sidebar"] button.hHd-Xa_brand:hover [class*="Glyph"] {
+[data-pane="sidebar"] button.hHd-Xa_brand:hover svg {
   color: rgb(233, 235, 234) !important;
 }
 
@@ -2540,14 +2481,13 @@ body {
      分组标题（_7KE1Ra_groupTitle）不是可点行，不给 hover。 */
 [role="menu"] :is([role="menuitem"], [role="option"], [role="menuitemradio"], [role="menuitemcheckbox"]):hover,
 [role="listbox"] :is([role="menuitem"], [role="option"], [role="menuitemradio"], [role="menuitemcheckbox"]):hover,
-:is([class*="_surface_ri079_"], [class*="_surface"]) :is([role="menuitem"], [role="option"], [role="menuitemradio"], [role="menuitemcheckbox"]):hover {
+[data-menu-material] :is([role="menuitem"], [role="option"], [role="menuitemradio"], [role="menuitemcheckbox"]):hover {
   background-color: var(--ef-hover-plate);
   color: var(--ef-hover-fg);
 }
 [role="menu"] :is([role="menuitem"], [role="option"], [role="menuitemradio"], [role="menuitemcheckbox"]):hover svg,
-[role="menu"] :is([role="menuitem"], [role="option"], [role="menuitemradio"], [role="menuitemcheckbox"]):hover [class*="Glyph"],
 [role="listbox"] :is([role="menuitem"], [role="option"], [role="menuitemradio"], [role="menuitemcheckbox"]):hover svg,
-:is([class*="_surface_ri079_"], [class*="_surface"]) :is([role="menuitem"], [role="option"], [role="menuitemradio"], [role="menuitemcheckbox"]):hover svg {
+[data-menu-material] :is([role="menuitem"], [role="option"], [role="menuitemradio"], [role="menuitemcheckbox"]):hover svg {
   color: var(--ef-hover-fg);
 }
 
@@ -2562,7 +2502,7 @@ body {
      因为行盒同时被撑高 4px（22→26）抵消了一半；
      改用相对位移最可控：83..91 + 5px → 88..96，与快捷键提示墨迹的下缘 96 对齐。
    ★ 只做纵向位移，不动字号/颜色/水平位置（文字左缘仍是 76），也不撑行盒。 */
-:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"] [class*="newSessionLabel"]:not([class*="Mask"])::after {
+:is([data-dsh-frame]:not([data-sidebar-collapsed="true"]), [data-dsh-surface="root"]:not(:has([data-sidebar-collapsed="true"]))) [data-dsh-part="new-session"] > span:first-child > span > span::after {
   position: relative;
   top: 5px;
 }
@@ -2581,17 +2521,17 @@ body {
    after：顶栏 #151716 实底 + 发丝分隔线；viewport/整层用应用底色 rgb(19,21,20) 兜底；返回键入 BAKER 青系。
    ⚠ vPH_UG 是构建哈希（skill 坑 7），内核升级可能漂移 —— 这层没有 data-* 钩子，
      命中失效时先现场量类名（CDP 查 [class*="_viewport"]），再改下面三条。 */
-[class*="vPH_UG_overlay"] {
+[data-shortcut-modal="platform"] {
   background: rgb(19, 21, 20) !important;
 }
-[class*="vPH_UG_header"] {
+[data-shortcut-modal="platform"] > header {
   background: rgb(21, 23, 22) !important;
   border-bottom: 1px solid var(--ef-line);
 }
-[class*="vPH_UG_viewport"] {
+[data-shortcut-modal="platform"] > div {
   background: rgb(19, 21, 20) !important;
 }
-[class*="vPH_UG_back"] {
+[data-shortcut-modal="platform"] header button:first-child {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2599,7 +2539,7 @@ body {
   border-radius: 6px;
   transition: background-color .13s ease, color .13s ease;
 }
-[class*="vPH_UG_back"]:hover {
+[data-shortcut-modal="platform"] header button:first-child:hover {
   background: rgb(var(--ef-cyan-rgb) / .12);
   color: var(--ef-cyan);
 }
@@ -2609,26 +2549,26 @@ body {
   background-color: #131514 !important;
   z-index: 100 !important;
 }
-[data-sidebar-right-panel="fullscreen"][data-sidebar-right-open="true"] > [class*="_panelBody"] {
+[data-sidebar-right-panel="fullscreen"][data-sidebar-right-open="true"] > div:first-child {
   background-color: #131514 !important;
 }
 
 /* Question takeover: keep its header plain, not conversation artwork. */
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]),
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) header {
+[data-question-key] > section,
+[data-question-key] > section header {
   background: #060807 !important;
 }
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) header::before,
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) header::after {
+[data-question-key] > section header::before,
+[data-question-key] > section header::after {
   content: none !important;
   background: none !important;
 }
 
 /* One outer question card border, with a header/body separator. */
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) {
+[data-question-key] > section {
   border: 1px solid var(--ef-line-strong) !important;
 }
-:is([class*="Mbwy4a_card"], [class*="mAtvLq_card"]) > header {
+[data-question-key] > section > header {
   border: 0 !important;
   border-bottom: 1px solid var(--ef-line-strong) !important;
 }

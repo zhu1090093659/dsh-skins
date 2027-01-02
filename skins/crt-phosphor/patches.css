@@ -30,7 +30,7 @@ body {
   --crt-portrait-filter: saturate(0.95) contrast(1.04) brightness(1.02);
 }
 
-[class*="_frame"] {
+[data-dsh-frame] {
   background: transparent !important;
   box-shadow: inset 0 0 0 1px #3dff9e2b, inset 0 0 120px #0000008c;
 }
@@ -129,7 +129,7 @@ body :is(
 }
 
 /* --- headings: a hair of chromatic fringe, like a slightly mis-converged tube --- */
-:is(h1, h2, h3, [class*="headline"], [class*="Headline"]) {
+:is(h1, h2, h3, [data-slot="conversation.hero.headline"], [data-slot="conversation.hero.headline"] + span) {
   text-shadow:
     0 0 2px #3dff9e8c,
     0 0 14px #3dff9e40,
@@ -218,12 +218,12 @@ body {
  * does nothing. Insetting the host by her width moves its first card clear of her
  * band (measured on the live shell: card left 1134 -> 1326, her band 911..1263).
  */
-[class*="_frame"]:not([data-rightbar-collapsed]) [data-rightbar-col] [class*="_pane"]:not([class*="_paneBody"]) {
+[data-dsh-frame]:not([data-rightbar-collapsed]) [data-rightbar-col] [data-dockkit-pane] {
   padding-left: calc(clamp(460px, 76vh, 1040px) * 0.5083333 + 14px) !important;
   box-sizing: border-box;
 }
 
-[class*="_frame"]:not([data-rightbar-collapsed]) [data-rightbar-col] [class*="webview"] {
+[data-dsh-frame]:not([data-rightbar-collapsed]) [data-rightbar-col] [data-sidebar-browser-frame="webview"] {
   margin-left: clamp(48px, calc(clamp(460px, 76vh, 1040px) * 0.11), 118px) !important;
 }
 
@@ -233,7 +233,7 @@ body {
  * content out) and give the embedded browser's page surface its own margin so she
  * rests a hair over the page instead of burying it.
  */
-[class*="_frame"]:not([data-rightbar-collapsed]) [data-rightbar-col] [class*="_pane"]:not([class*="_paneBody"]) {
+[data-dsh-frame]:not([data-rightbar-collapsed]) [data-rightbar-col] [data-dockkit-pane] {
   padding-left: clamp(24px, calc(clamp(460px, 76vh, 1040px) * 0.13), 140px) !important;
   box-sizing: border-box;
 }

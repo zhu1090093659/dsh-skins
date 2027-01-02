@@ -34,7 +34,7 @@ describe('maid-atelier composer input color regression (Issue #1405)', () => {
 
   it('pins placeholder color for both textarea and contenteditable placeholder nodes', () => {
     expect(patchesCss).toMatch(
-      /\[data-composer-card\]\s+\[class\*="placeholder"\][\s\S]*?color:\s*#b6c2e0/,
+      /\[data-composer-card\]\s+\[data-composer-placeholder\][\s\S]*?color:\s*#b6c2e0/,
     )
   })
 })

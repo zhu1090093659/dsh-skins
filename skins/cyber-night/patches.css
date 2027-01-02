@@ -28,7 +28,7 @@ body {
    patch prefix pipeline. It matches only an element carrying that class, and
    maid-atelier already ships the identical rule, so the web host sees the same
    declaration under cyber-night and renders unchanged. */
-[class*="_frame"] {
+[data-dsh-frame] {
   background: transparent !important;
 }
 
@@ -187,7 +187,7 @@ transition: none;
 
 }
 
-[data-phase='active'] [class*='composerSeat'] {
+[data-phase='active'] [data-composer-seat] {
 background: transparent !important;
 }
 
@@ -262,7 +262,7 @@ background: var(--dsw-alias-tooltip-bg);
 color: var(--dsw-alias-label-primary);
 }
 
-[role='dialog'] [class*='navCell']:not([aria-current='true']) {
+[role='dialog'][data-shortcut-modal='settings'] nav button:not([aria-current='true']) {
 color: var(--dsw-alias-label-primary);
 }
 
@@ -289,7 +289,7 @@ background-image: none;
 transition: background-color 0.13s ease;
 }
 
-[data-phase='active'] [class*='composerSeat']::before {
+[data-phase='active'] [data-composer-seat]::before {
 content: '';
   position: absolute;
   inset: 0;

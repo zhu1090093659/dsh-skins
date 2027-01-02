@@ -36,7 +36,7 @@ body {
 /* The Windows desktop host paints `--dsw-specific-sidebar-fill` on the
    whole-window frame element, which is an ancestor of the conversation column
    and would crush the background illustration. */
-[class*="_frame"] {
+[data-dsh-frame] {
   background: transparent !important;
 }
 
@@ -50,11 +50,11 @@ body {
    shells. */
 :is(
   body,
-  [class*="_frame"],
+  [data-dsh-frame],
   [data-phase],
   [data-slot="conversation"],
   [data-dsh-surface="conversation"],
-  [class*="centerCol"]
+  [data-pane="conversation"]
 ) {
   --dsh-chat-user-width: min(clamp(420px, 38vw, 700px), calc(100% - 24px)) !important;
   --dsh-chat-content-width: min(clamp(420px, 38vw, 700px), calc(100% - 24px)) !important;
@@ -176,13 +176,13 @@ body[data-ds-dark-theme]:after {
 
 /* Sidebar: cyan edge + a faint inner glow so the glass reads as glass. */
 [data-dsh-surface="sidebar"],
-[class*="sidebarCol"] {
+[data-pane="sidebar"] {
   border-right: 1px solid #22d3ee3d;
   box-shadow: inset -18px 0 32px -28px #22d3ee8c;
 }
 
 [data-ds-dark-theme] [data-dsh-surface="sidebar"],
-[data-ds-dark-theme] [class*="sidebarCol"] {
+[data-ds-dark-theme] [data-pane="sidebar"] {
   border-right-color: #22d3ee47;
   box-shadow: inset -18px 0 36px -26px #22d3eea6;
 }
@@ -228,7 +228,7 @@ body[data-ds-dark-theme]:after {
  * (`[class*="_pane_"]` under `[data-rightbar-col]`); padding on the pane itself
  * does nothing because the host is positioned against the pane's padding box.
  */
-[class*="_frame"]:not([data-rightbar-collapsed]) [data-rightbar-col] [class*="_pane"]:not([class*="_paneBody"]) {
+[data-dsh-frame]:not([data-rightbar-collapsed]) [data-rightbar-col] [data-dockkit-pane] {
   padding-left: clamp(24px, calc(clamp(460px, 76vh, 1040px) * 0.13), 140px) !important;
   box-sizing: border-box;
 }
@@ -240,6 +240,6 @@ body[data-ds-dark-theme]:after {
  * The webview itself accepts a margin, so give it the last stretch. Nothing else in
  * the pane is affected, which keeps the card panels from being pushed too far.
  */
-[class*="_frame"]:not([data-rightbar-collapsed]) [data-rightbar-col] [class*="webview"] {
+[data-dsh-frame]:not([data-rightbar-collapsed]) [data-rightbar-col] [data-sidebar-browser-frame="webview"] {
   margin-left: clamp(48px, calc(clamp(460px, 76vh, 1040px) * 0.11), 118px) !important;
 }

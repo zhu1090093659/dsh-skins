@@ -78,7 +78,7 @@ describe('semantic adapter', () => {
   it('stamps surfaces and parts on existing and added nodes', async () => {
     document.body.innerHTML = `
       <div data-slot="sidebar"></div>
-      <button class="shell_newSession_hash" aria-label="新会话"></button>
+      <div data-slot="sidebar.session.action"><div data-slot-children="sidebar.session.action"><button aria-label="新会话"></button></div></div>
       <div data-chat-flow-kind="message"></div>
     `
     const adapter = createSemanticAdapter(document)
@@ -106,33 +106,35 @@ describe('semantic adapter', () => {
   it('stamps only the plugin rows of the shell panel list as sidebar entries', () => {
     // Given a shell-owned panel list whose rows are plain shell buttons, one of
     document.body.innerHTML = `
-      <nav class="shell_panelList_hash">
-        <button class="shell_panelRow_hash"><span class="shell_panelGlyph_hash"><svg data-dsh-panel-entry="ssh"></svg></span></button>
-        <button class="shell_panelRow_hash"><span class="shell_panelGlyph_hash"><svg></svg></span></button>
+      <nav>
+        <button id="plugin-row"><span><svg data-dsh-panel-entry="ssh"></svg></span></button>
+        <button id="shell-row"><span><svg></svg></span></button>
       </nav>
     `
     // When the semantic adapter starts
     const adapter = createSemanticAdapter(document)
     adapter.start()
     // Then the plugin's row is a sidebar entry and the shell's own row is not
-    const rows = document.querySelectorAll('[class*="panelRow"]')
+    const rows = document.querySelectorAll('nav > button')
     expect(rows[0]!.getAttribute('data-dsh-part')).toBe('sidebar-entry')
     expect(rows[1]!.hasAttribute('data-dsh-part')).toBe(false)
     adapter.stop()
   })
 
-  it('user on dsh 0.1.7 gets conversation, details and composer-input anchors stamped', () => {
-    // Given a 0.1.7 shell that exposes only the CSS-module centerCol class, the
+  it('user on current shells gets conversation, details and composer-input anchors stamped from stable hooks', () => {
+    // Given a current shell exposing data-pane, the keyed main slot inside its column wrapper, the rightbar hook and the composer input
     document.body.innerHTML = `
-      <div class="pI_x6G_centerCol"></div>
+      <div id="pane" data-pane="conversation"></div>
+      <div id="column"><div class="panel"><div data-slot="main"></div></div></div>
       <div data-rightbar-col="true"></div>
       <div data-composer-input="true" contenteditable="true"></div>
     `
     // When the semantic adapter starts
     const adapter = createSemanticAdapter(document)
     adapter.start()
-    // Then each 0.1.7 anchor lands on its skin-center surface or part
-    expect(document.querySelector('[class*="centerCol"]')!.getAttribute('data-dsh-surface')).toBe('conversation')
+    // Then the conversation column anchors land through the stable pane stamp and the main slot wrapper
+    expect(document.querySelector('#pane')!.getAttribute('data-dsh-surface')).toBe('conversation')
+    expect(document.querySelector('#column')!.getAttribute('data-dsh-surface')).toBe('conversation')
     expect(document.querySelector('[data-rightbar-col]')!.getAttribute('data-dsh-surface')).toBe('details')
     expect(document.querySelector('[data-composer-input]')!.getAttribute('data-dsh-part')).toBe('composer-input')
     adapter.stop()
@@ -160,12 +162,12 @@ describe('shared shell rendering adapter (#954)', () => {
     expect(css).not.toContain('[id="root"]')
   })
 
-  it('scopes the workspace fade correction to active skin-center visual modes', () => {
+  it('anchors shell overrides on stable data hooks instead of class-name fragments', () => {
     const css = shellRenderingCss()
-    expect(css).toContain('html[data-dsh-skin] [data-slot="sidebar.workspaces"] [class*="_fade"]')
-    expect(css).toContain('html[data-dsh-custom-theme]:not([data-dsh-skin]) [data-slot="sidebar.workspaces"]')
-    expect(css).toContain('background-image: none !important;')
-    expect(css).not.toMatch(/^\s*\[data-slot="sidebar\.workspaces"\]/m)
+    expect(css).not.toContain('class*=')
+    expect(css).toContain('html[data-dsh-skin] [data-conversation-scroll] [data-pending-steering]')
+    expect(css).toContain('html[data-dsh-custom-theme]:not([data-dsh-skin]) [data-conversation-scroll] [data-pending-steering]')
+    expect(css).toContain('html[data-dsh-skin] body[data-ds-dark-theme] :is([data-question-key], [data-question-scroll]) [data-option-line] > span:nth-child(2)')
   })
 
   it('uses readable theme text tokens for the composer placeholder', () => {

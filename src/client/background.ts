@@ -35,10 +35,9 @@ export interface SkinBackgroundHandle {
 
 const CONVERSATION_CONTENT_SELECTOR = [
   '[data-chat-anchor-key]',
-  '[data-pane="conversation"] [class*="_userRow"]',
-  '[data-pane="conversation"] [class*="_compactionRow"]',
-  '[data-pane="conversation"] [class*="_contextRow"]',
-  '[data-pane="conversation"] [class*="_turnErrorRow"]',
+  '[data-pending-steering]',
+  '[data-inbox-admitting]',
+  '[data-submission-echo]',
 ].join(', ')
 
 export class BackgroundController implements SkinBackgroundHandle {

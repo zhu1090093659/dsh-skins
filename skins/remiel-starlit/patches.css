@@ -92,7 +92,7 @@ body[data-ds-dark-theme] a:visited {
   color: var(--dsw-alias-label-primary);
 }
 
-[role='dialog'] [class*='navCell']:not([aria-current='true']) {
+[role='dialog'][data-shortcut-modal='settings'] nav button:not([aria-current='true']) {
   color: var(--dsw-alias-label-primary);
 }
 
@@ -175,11 +175,11 @@ body[data-ds-dark-theme] .aionui-menu-item:not(.aionui-menu-item-disabled):hover
 
 /* --- composer seat: frosted fade band over the art ------------------------ */
 
-[data-phase='active'] [class*='composerSeat'] {
+[data-phase='active'] [data-composer-seat] {
   background: transparent !important;
 }
 
-[data-phase='active'] [class*='composerSeat']::before {
+[data-phase='active'] [data-composer-seat]::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -194,7 +194,7 @@ body[data-ds-dark-theme] .aionui-menu-item:not(.aionui-menu-item-disabled):hover
   backdrop-filter: blur(6px);
 }
 
-body[data-ds-dark-theme] [data-phase='active'] [class*='composerSeat']::before {
+body[data-ds-dark-theme] [data-phase='active'] [data-composer-seat]::before {
   background: linear-gradient(
     180deg,
     transparent 0px,
@@ -294,14 +294,12 @@ body[data-ds-dark-theme] [role="dialog"] * {
         声明 background: transparent !important（dsh-web-all 0-3-0）。本规则转换
         后是 0-3-2，同时带 !important 时按权重取胜，会把那条通明覆盖成半透明暗色，
         在左侧留下一条多余竖条。限定后两条规则互不重叠。 */
-[data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [data-pane='sidebar'],
-[data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [class*='sidebarCol'] {
+[data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [data-pane='sidebar'] {
   background-color: rgba(250, 242, 251, 0.3) !important;
   background-image: none !important;
 }
 
-body[data-ds-dark-theme] [data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [data-pane='sidebar'],
-body[data-ds-dark-theme] [data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [class*='sidebarCol'] {
+body[data-ds-dark-theme] [data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [data-pane='sidebar'] {
   background-color: rgba(31, 20, 39, 0.29) !important;
   background-image: none !important;
 }
@@ -316,13 +314,11 @@ body[data-ds-dark-theme] [data-dsh-frame]:not([data-sidebar-drawer]):not([data-s
    取值由宿主的两段 color-mix 逐步推算，不是估的。 */
 
 @media (prefers-reduced-transparency: reduce) {
-  [data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [data-pane='sidebar'],
-  [data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [class*='sidebarCol'] {
+  [data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [data-pane='sidebar'] {
     background-color: rgba(250, 242, 251, 0.673) !important;
   }
 
-  body[data-ds-dark-theme] [data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [data-pane='sidebar'],
-  body[data-ds-dark-theme] [data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [class*='sidebarCol'] {
+  body[data-ds-dark-theme] [data-dsh-frame]:not([data-sidebar-drawer]):not([data-sidebar-collapsed]) [data-pane='sidebar'] {
     background-color: rgba(31, 20, 39, 0.522) !important;
   }
 }
@@ -356,16 +352,14 @@ body[data-ds-dark-theme] [data-dsh-frame]::before {
 
 /* 4) 中栏 / 右栏 / 底栏：钉住 bg-base 的定值，防止宿主改 token 或叠帧底后偏移 */
 [data-pane='conversation'],
-[class*='centerCol'],
-[class*='bottomRow'],
+[data-shell-bottom],
 [data-rightbar-col] {
   background-color: rgba(255, 248, 252, 0.62) !important;
   background-image: none !important;
 }
 
 body[data-ds-dark-theme] [data-pane='conversation'],
-body[data-ds-dark-theme] [class*='centerCol'],
-body[data-ds-dark-theme] [class*='bottomRow'],
+body[data-ds-dark-theme] [data-shell-bottom],
 body[data-ds-dark-theme] [data-rightbar-col] {
   background-color: rgba(25, 16, 31, 0.48) !important;
   background-image: none !important;

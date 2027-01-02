@@ -26,7 +26,7 @@ body[data-ds-dark-theme] [id="root"] {
   color: var(--dsw-alias-tooltip-fg);
 }
 
-[role="dialog"], [role="dialog"] [class*="navCell"]:not([aria-current="true"]) {
+[role="dialog"], [role="dialog"][data-shortcut-modal="settings"] nav button:not([aria-current="true"]) {
   color: var(--dsw-alias-label-primary);
 }
 

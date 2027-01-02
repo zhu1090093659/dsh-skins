@@ -11,7 +11,7 @@
    shell's CSS-module hash (e.g. BynINW_frame) without being neutralized by the
    skin patch prefix pipeline; blue-fantasy, maid-atelier and cyber-night ship
    the identical rule (issues #1763 / #1803). */
-[class*="_frame"] {
+[data-dsh-frame] {
   background: transparent !important;
 }
 
@@ -49,7 +49,7 @@ body[data-ds-dark-theme] a:visited {
   color: var(--dsw-alias-tooltip-fg);
 }
 
-[role="dialog"], [role="dialog"] [class*="navCell"]:not([aria-current="true"]) {
+[role="dialog"], [role="dialog"][data-shortcut-modal="settings"] nav button:not([aria-current="true"]) {
   color: var(--dsw-alias-label-primary);
 }
 
@@ -174,11 +174,11 @@ body[data-ds-dark-theme] .aionui-menu-item:not(.aionui-menu-item-disabled):hover
   }
 }
 
-[data-phase="active"] [class*="composerSeat"] {
+[data-phase="active"] [data-composer-seat] {
   background: none !important;
 }
 
-[data-phase="active"] [class*="composerSeat"]:before {
+[data-phase="active"] [data-composer-seat]:before {
   content: "";
   z-index: -1;
   pointer-events: none;
@@ -188,7 +188,7 @@ body[data-ds-dark-theme] .aionui-menu-item:not(.aionui-menu-item-disabled):hover
   inset: 0;
 }
 
-body[data-ds-dark-theme] [data-phase="active"] [class*="composerSeat"]:before {
+body[data-ds-dark-theme] [data-phase="active"] [data-composer-seat]:before {
   backdrop-filter: blur(6px);
   background: linear-gradient(#0000 0, #101624d1 36px);
 }

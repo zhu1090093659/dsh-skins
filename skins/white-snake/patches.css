@@ -87,7 +87,7 @@ body[data-ds-dark-theme] [data-phase="active"] [data-composer-seat]:before {
 }
 
 /* Cohesive frosted glass card for Assistant conversation markdown blocks (Main chat & Subagent sidebar chat) */
-:is([data-slot="main.conversation"], [data-sidebar-chat]) div[class$="_markdown"] {
+:is([data-slot="main.conversation"], [data-sidebar-chat]) :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) {
   /* 下限 0.62：防止外部透明度滑杆把正文对比度压到 AA 以下（WS-04） */
   background: rgba(242, 245, 242, max(0.62, var(--dsh-skin-bubble-alpha, 0.82))) !important;
   backdrop-filter: blur(var(--dsh-skin-bubble-blur, 14px)) saturate(1.15);
@@ -99,19 +99,19 @@ body[data-ds-dark-theme] [data-phase="active"] [data-composer-seat]:before {
   line-height: 1.65;
 }
 
-body[data-ds-dark-theme] :is([data-slot="main.conversation"], [data-sidebar-chat]) div[class$="_markdown"] {
+body[data-ds-dark-theme] :is([data-slot="main.conversation"], [data-sidebar-chat]) :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) {
   background: rgba(16, 26, 29, max(0.62, var(--dsh-skin-bubble-alpha, 0.84))) !important;
   border-color: rgba(45, 212, 191, 0.14);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* 消除正文未到达时产生的空 Markdown 幽灵白条（WS-09） */
-:is([data-slot="main.conversation"], [data-sidebar-chat]) div[class$="_markdown"]:empty {
+:is([data-slot="main.conversation"], [data-sidebar-chat]) div:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):empty {
   display: none !important;
 }
 
 /* User message bubbles with frosted glass backdrop */
-:is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"]) [class$="_bubble"] {
+:is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"]) [data-message-bubble] {
   background: rgba(235, 242, 237, max(0.62, var(--dsh-skin-bubble-alpha, 0.85))) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
@@ -120,7 +120,7 @@ body[data-ds-dark-theme] :is([data-slot="main.conversation"], [data-sidebar-chat
   border-radius: 12px !important;
 }
 
-body[data-ds-dark-theme] :is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"]) [class$="_bubble"] {
+body[data-ds-dark-theme] :is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"]) [data-message-bubble] {
   background: rgba(18, 30, 34, max(0.62, var(--dsh-skin-bubble-alpha, 0.85))) !important;
   border: 1px solid rgba(45, 212, 191, 0.25) !important;
   color: #ebf5f3 !important;
@@ -170,7 +170,7 @@ body[data-ds-dark-theme] [data-variant="think"] [data-disclosure-row] span {
   line-height: 1.6 !important;
 }
 
-[data-variant="think"] [data-disclosure-row] + div :where(p, li, blockquote, span:not([class*="shiki"] span)) {
+[data-variant="think"] [data-disclosure-row] + div :where(p, li, blockquote, span:not([data-code-block-content] span)) {
   color: #161e19 !important;
   -webkit-text-fill-color: #161e19 !important;
 }
@@ -179,7 +179,7 @@ body[data-ds-dark-theme] [data-variant="think"] [data-disclosure-row] + div {
   color: #d1e2de !important;
 }
 
-body[data-ds-dark-theme] [data-variant="think"] [data-disclosure-row] + div :where(p, li, blockquote, span:not([class*="shiki"] span)) {
+body[data-ds-dark-theme] [data-variant="think"] [data-disclosure-row] + div :where(p, li, blockquote, span:not([data-code-block-content] span)) {
   color: #d1e2de !important;
   -webkit-text-fill-color: #d1e2de !important;
 }
@@ -399,7 +399,7 @@ body[data-ds-dark-theme] [data-plan-artifacts] [data-plan-card]:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
 }
 
-[data-plan-artifacts] [data-plan-card] [class*="cardOpen"] {
+[data-plan-artifacts] [data-plan-card] > span:last-child {
   background: rgba(16, 124, 101, 0.10) !important;
   border: 1px solid rgba(16, 124, 101, 0.25) !important;
   color: #107c65 !important;
@@ -407,7 +407,7 @@ body[data-ds-dark-theme] [data-plan-artifacts] [data-plan-card]:hover {
   border-radius: 8px !important;
 }
 
-body[data-ds-dark-theme] [data-plan-artifacts] [data-plan-card] [class*="cardOpen"] {
+body[data-ds-dark-theme] [data-plan-artifacts] [data-plan-card] > span:last-child {
   background: rgba(45, 212, 191, 0.15) !important;
   border-color: rgba(45, 212, 191, 0.35) !important;
   color: #2dd4bf !important;
