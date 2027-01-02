@@ -1,0 +1,33 @@
+普鲸 / Pujing
+
+皮肤与印记
+LiangTian-cs 制作 skin.css、patches.css 与 assets/chapter.svg。
+界面参考 DSH 的 Whale Song（鲸吟）。
+https://github.com/zhu1090093659/dsh-skins/tree/main/skins/whale-song
+
+背景与截图
+assets/pujing.webp 是以鲸鱼娘同人改绘为参考、使用 OpenAI 图像工具生成的二创背景。
+preview/ 使用工坊试穿界面，evidence/ 使用隔离运行的 DSH Web 界面。
+两组截图均展示本次重绘。游戏原图与参考改绘文件均未随包提供。
+
+游戏及角色
+《明日方舟》15-16「永恒与此刻的误差」，普瑞赛斯，剧情插画「好久不见」。
+相关游戏权利归上海鹰角网络科技有限公司。
+https://prts.wiki/w/文件:Avg_60_i25.png
+
+鲸鱼娘原始角色设计为上善，DeepSeek 女仆再设计为 ZipZipPipe。
+https://www.pixiv.net/users/62155430
+https://www.pixiv.net/users/18604994
+角色署名依据本仓 skins/diy-journal/NOTICE 与 skins/maid-atelier/NOTICE。
+以上署名仅指角色设计，具体参考改绘的作者尚未核实。
+
+参考改绘
+蓝色大肥鱼《普鲸》收录页，来源标注为 QQ 群投稿。
+https://xn--pssy23gqgbz2d718b.com/works/deepseek202609300011.html
+该收录记录未提供具体改绘作者及再分发许可。
+
+权利范围
+本作是非官方同人皮肤，仅供个人非商业使用，与 DeepSeek、鹰角网络及本仓库无隶属关系。
+角色、第三方美术及商标权利归各自权利人，不包含在仓库代码许可内。
+本声明不授予第三方素材的使用权。相关再分发许可尚未核实。
+本贡献的版权与合规责任由贡献者承担，本仓库仅作分发。

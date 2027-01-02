@@ -1,0 +1,86 @@
+[data-pane="sidebar"] {
+  background: linear-gradient(165deg, rgb(var(--pj-paper) / .46), rgb(var(--pj-paper) / .25));
+  box-shadow: inset -1px 0 var(--pj-edge), 6px 0 30px var(--pj-shadow);
+  backdrop-filter: blur(13px) saturate(114%);
+}
+
+[data-composer-card] {
+  border-color: var(--pj-edge);
+  border-radius: 14px;
+  box-shadow: 0 12px 36px var(--pj-shadow), inset 0 1px var(--pj-edge);
+}
+
+[data-composer-card]:focus-within {
+  border-color: var(--pj-accent);
+  box-shadow: 0 0 0 2px var(--dsw-alias-interactive-bg-hover), 0 12px 36px var(--pj-shadow);
+}
+
+img[src$="/assets/pujing.webp"] {
+  object-position: 64% 29%;
+}
+
+@media (min-width: 980px) and (min-aspect-ratio: 6/5) {
+  body[data-dsh-backdrop-active] [data-phase="hero"] [data-composer-seat] {
+    width: min(50vw, 860px);
+    max-width: calc(100% - 3vw);
+    margin-inline: auto 3vw;
+  }
+}
+
+body[data-dsh-backdrop-active]::before,
+body[data-dsh-backdrop-active]::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body[data-dsh-backdrop-active]::before {
+  inset: 0;
+  background-color: rgb(var(--pj-paper) / 0);
+}
+
+body[data-dsh-backdrop-active]::after {
+  right: 3.4vw;
+  bottom: 5.5vh;
+  width: clamp(196px, 18vw, 284px);
+  aspect-ratio: 280 / 94;
+  background: linear-gradient(90deg, var(--pj-accent) 0 29%, var(--pj-ink) 29% 96%, var(--pj-gold) 96%);
+  mask: url("assets/chapter.svg") center / contain no-repeat;
+  opacity: .84;
+}
+
+body[data-dsh-conversation-content]::before {
+  background-color: rgb(var(--pj-paper) / calc(.56 + .36 * var(--dsh-skin-bubble-alpha, .5)));
+}
+
+body[data-dsh-conversation-content]::after {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-dsh-backdrop-active]::before,
+  body[data-dsh-backdrop-active]::after {
+    transition: background-color .24s ease, opacity .24s ease;
+  }
+}
+
+@media (max-aspect-ratio: 3/2) {
+  img[src$="/assets/pujing.webp"] { object-position: 38% 29%; }
+}
+
+@media (max-width: 979px), (aspect-ratio < 6/5) {
+  body[data-dsh-backdrop-active] [data-phase="hero"] [data-composer-seat] {
+    margin-top: min(52vh, max(0px, 100vh - 300px));
+  }
+
+  body[data-dsh-backdrop-active]:not([data-dsh-conversation-content])::before {
+    background: linear-gradient(transparent 49%, rgb(var(--pj-paper) / .72) 66%, rgb(var(--pj-paper) / .42));
+  }
+
+  body[data-dsh-backdrop-active]::after { display: none; }
+}
+
+@media (max-height: 540px) {
+  body[data-dsh-backdrop-active]::after { display: none; }
+}
