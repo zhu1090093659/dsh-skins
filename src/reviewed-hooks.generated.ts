@@ -22,7 +22,7 @@ export const REVIEWED_SKIN_HOOKS: Readonly<Record<string, ReviewedSkinHooksIdent
   "blueprint": {
     entry: "hooks.mjs",
     manifestSha256: "e36d9d53aae73c4693e36fc2e130bca2996cda6dcd8f80917627897774232a3e",
-    hooksSha256: "086184c78ea212c3674bae76eee077cbe83862e4c6cdcd0e2ee65804f6784b54",
+    hooksSha256: "b4cb390730119d6bb3e4228d421b5a221f748cafdc3cf533b5f41bd0595d387c",
   },
   "cyber-night": {
     entry: "hooks.mjs",
@@ -32,7 +32,7 @@ export const REVIEWED_SKIN_HOOKS: Readonly<Record<string, ReviewedSkinHooksIdent
   "diy-journal": {
     entry: "hooks.mjs",
     manifestSha256: "b3f200c5a34f6c3b65b78f5d5cb81d40d7a1c7d999bde1e412708210b889dd18",
-    hooksSha256: "6a286d2191b2ffdf2bdec7f92ffb9896cd9dfd12055160118fc120dc8efa9572",
+    hooksSha256: "0b5eb3c53f6d22e715898e79b095774b63f8083f65604c62dbff70dbd20bd639",
   },
   "dragon-heir": {
     entry: "hooks.mjs",
@@ -62,7 +62,7 @@ export const REVIEWED_SKIN_HOOKS: Readonly<Record<string, ReviewedSkinHooksIdent
   "maid-atelier": {
     entry: "hooks.mjs",
     manifestSha256: "7596a704bce65006381d27417d4c12bb09d7e5ede038a6f486cfa58e62314aa5",
-    hooksSha256: "1f2e0f12c19c8b07301d290dc8d8ca5428f0051fe9417b50c8951919f8136e74",
+    hooksSha256: "21c6d8eba60b197a80873c39ea8383fca962f3c802a32aebfed9bcd23480a2a4",
   },
   "matrix": {
     entry: "hooks.mjs",
@@ -72,7 +72,7 @@ export const REVIEWED_SKIN_HOOKS: Readonly<Record<string, ReviewedSkinHooksIdent
   "miku": {
     entry: "hooks.mjs",
     manifestSha256: "50b7512a140b272d7250eacc3c8bddb40191fba0e580ded8c57d59b85a1f29eb",
-    hooksSha256: "7d1d144d749cb786a102cbd243c3f35f4e9c0a3b5fb0a75f18a82d8e7197994d",
+    hooksSha256: "af0b62f949f2d6e4be2e64da44049a8744581456d7c79e8725dea6e70afd41c0",
   },
   "minecraft": {
     entry: "hooks.mjs",
@@ -82,12 +82,12 @@ export const REVIEWED_SKIN_HOOKS: Readonly<Record<string, ReviewedSkinHooksIdent
   "orca-link": {
     entry: "hooks.mjs",
     manifestSha256: "48b9c76b6f8fc4fad1473d987c0ebd8c10f4734e2eff2091bbb9040c9a5ce089",
-    hooksSha256: "603b0b8aa5ab1d580011bc4ba5d00e82f0d3d76c9a3cd76cbb83043906e3a026",
+    hooksSha256: "a7f1da4ea22a0eb0969d4d07d12bdc718ec93acec039307be5fe88dd09c2abba",
   },
   "phoebe-atelier": {
     entry: "hooks.mjs",
     manifestSha256: "76cfe0d34f644fcaff6c03dbf84fd82ececf18ef56f3c791a9ab0b5b17a30615",
-    hooksSha256: "f39b57db0de26c1b0972cd7160d6197c281c4d66ba6abb6fe193a666da0d5f22",
+    hooksSha256: "47a826d6792ac3577da2260578d4ab91808ebc75c267ad949baf48ada5db48bd",
   },
   "porco-rosso": {
     entry: "hooks.mjs",
@@ -112,7 +112,7 @@ export const REVIEWED_SKIN_HOOKS: Readonly<Record<string, ReviewedSkinHooksIdent
   "verdandi": {
     entry: "hooks.mjs",
     manifestSha256: "538eba4041d5cd5630742d62ebd3f536cc602640b16a59039998f4c8755d3bbf",
-    hooksSha256: "0c7b73a818a36e3858d08235127dbf2020f4e4e845ab83a59434cc650cc30218",
+    hooksSha256: "13064f7150d72d95deda66413d4ef975547fed40549af1e9cb550b8480e58fee",
   },
   "war-thunder": {
     entry: "hooks.mjs",
@@ -137,6 +137,6 @@ export const REVIEWED_SKIN_HOOKS: Readonly<Record<string, ReviewedSkinHooksIdent
   "xp": {
     entry: "hooks.mjs",
     manifestSha256: "8bceb95c45b400b67ceb80a7f063b6c2086c0e9f9907a7b72a592d33017623eb",
-    hooksSha256: "1574d30f271f481a681feddc0608b04b0aec684e323fec0b00481f08450e4eb3",
+    hooksSha256: "cd3dc33df006e2e23090074cb919e6cc1ab4d36c672b2b69ba16ec868fcbc02e",
   },
 }

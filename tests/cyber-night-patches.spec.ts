@@ -44,12 +44,12 @@ describe('cyber-night background illustration: Windows frame transparency (#1763
     // Given the Windows shell's 90% opaque sidebar fill on its frame element
     // When the skin's patch stylesheet is read
     // Then the frame is forced transparent, because that frame is a stacking
-    const declarations = block(CSS, '[class*="_frame"]')
+    const declarations = block(CSS, '[data-dsh-frame]')
     expect(declarations).toContain('background: transparent !important')
   })
 
-  it('anchors on the hashed class suffix the host actually emits', () => {
-    expect(CSS).toContain('[class*="_frame"]')
+  it('anchors on the stable frame attribute the host exposes', () => {
+    expect(CSS).toContain('[data-dsh-frame]')
   })
 })
 
@@ -67,15 +67,15 @@ describe('cyber-night fix as the skin-center serves it', () => {
 
   it('scopes the frame rule into a selector that can match the shell frame', () => {
     // Then the attribute selector survives the prefixing intact, unquoted-value
-    expect(TRANSFORMED.code).toContain(`${SCOPE} [class*="_frame"]`)
+    expect(TRANSFORMED.code).toContain(`${SCOPE} [data-dsh-frame]`)
   })
 
   it('reports no scoping or whitelist diagnostics for the added rules', () => {
-    expect(TRANSFORMED.warnings.filter((w) => w.includes('_frame'))).toEqual([])
+    expect(TRANSFORMED.warnings.filter((w) => w.includes('data-dsh-frame'))).toEqual([])
   })
 })
 
-const WINDOWS_SHELL = '<div class="ZTP-Xa_frame">'
+const WINDOWS_SHELL = '<div class="ZTP-Xa_frame" data-dsh-frame="">'
   + '<div data-dsh-skin-layer="background" style="position:absolute;inset:0;z-index:-2"></div>'
   + '<div data-dsh-skin-layer="foreground"></div></div>'
 

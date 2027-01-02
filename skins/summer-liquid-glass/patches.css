@@ -6,11 +6,11 @@
   background: none;
 }
 
-[data-phase="active"] [class*="composerSeat"] {
+[data-phase="active"] [data-composer-seat] {
   background: none !important;
 }
 
-[data-phase="active"] [class*="composerSeat"]:before {
+[data-phase="active"] [data-composer-seat]:before {
   content: "";
   position: absolute;
   inset: 0;

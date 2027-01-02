@@ -150,12 +150,12 @@ html body[data-dsh-wt-peek] [data-pane="details"] > div {
 }
 
 html body[data-dsh-wt-peek] [role="dialog"],
-html body[data-dsh-wt-peek] [class*="overlay"] {
+html body[data-dsh-wt-peek] [data-shell-overlay], [role="presentation"] {
   background: rgba(243, 239, 225, 0.12);
 }
 
 html body[data-ds-dark-theme][data-dsh-wt-peek] [role="dialog"],
-html body[data-ds-dark-theme][data-dsh-wt-peek] [class*="overlay"] {
+html body[data-ds-dark-theme][data-dsh-wt-peek] [data-shell-overlay], [role="presentation"] {
   background: rgba(22, 27, 18, 0.14);
 }
 
@@ -193,8 +193,7 @@ html body[data-ds-dark-theme][data-dsh-wt-peek] [class*="overlay"] {
   background: rgba(243, 238, 222, 0.97);
 }
 
-[role="dialog"] [class*="content"],
-[role="dialog"] [class*="panel"] {
+[role="dialog"] > div {
   background: transparent;
 }
 

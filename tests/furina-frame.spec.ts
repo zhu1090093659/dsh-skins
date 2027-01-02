@@ -9,7 +9,7 @@ import { transformSkinCss } from '../src/core/css-safety/transform.ts'
 
 const SKIN_ID = 'furina'
 const SCOPE = `html[data-dsh-skin="${SKIN_ID}"]`
-const FRAME_RULE = '[class*="_frame"]'
+const FRAME_RULE = '[data-dsh-frame]'
 const DIR = resolve(__dirname, '../skins/furina')
 const PATCHES = readFileSync(resolve(DIR, 'patches.css'), 'utf8')
 const SKIN = readFileSync(resolve(DIR, 'skin.css'), 'utf8')
@@ -31,7 +31,7 @@ describe('furina Windows frame transparency (#78)', () => {
     expect(block(PATCHES, FRAME_RULE)).toContain('background: transparent !important')
   })
 
-  it('anchors on the hashed class suffix the host actually emits', () => {
+  it('anchors on the stable frame attribute the host exposes', () => {
     expect(PATCHES).toContain(FRAME_RULE)
   })
 
@@ -63,14 +63,14 @@ describe('furina frame fix as the skin-center serves it', () => {
   })
 
   it('reports no fatal diagnostic for the added rule', () => {
-    expect(TRANSFORMED.warnings.filter((w) => w.includes('_frame'))).toEqual([])
+    expect(TRANSFORMED.warnings.filter((w) => w.includes('data-dsh-frame'))).toEqual([])
   })
 })
 
 const WINDOWS_SHELL = '<div data-dsh-skin-layer="background" '
   + 'style="position:absolute;inset:0;z-index:-2"></div>'
   + '<div id="root">'
-  + '<div class="BynINW_frame">'
+  + '<div class="BynINW_frame" data-dsh-frame="">'
   + '<div class="sidebarCol"></div>'
   + '<div class="conversationCol"></div>'
   + '</div>'
