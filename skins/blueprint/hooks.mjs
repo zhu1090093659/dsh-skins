@@ -20,8 +20,9 @@ const BRAND_CLASS = 'dsh-bp-brand-mark'
  * CSS-Modules hashes, so the skin stamps a stable attribute and styles that
  * instead (see [data-dsh-bp] in patches.css).
  */
-const BUILD_TITLE = '[class*="localBuildTitle"]'
-const BUILD_VERSION = '[class*="buildVersion"]'
+const BUILD_IDENTITY = '[data-slot="sidebar.brand.name"] [data-copy-version]'
+const BUILD_TITLE = `${BUILD_IDENTITY} > span:first-child`
+const BUILD_VERSION = `${BUILD_IDENTITY} > span:last-child`
 
 /**
  * The shell's own DeepSeek whale silhouette, reused as a drafted line drawing:

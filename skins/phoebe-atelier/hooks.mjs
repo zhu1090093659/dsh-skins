@@ -101,7 +101,13 @@ var PHOEBE_ATELIER_COMPOSER_BRAND = `<svg viewBox="0 0 212 36" fill="none" xmlns
 var SEAT_SELECTOR = "[data-composer-seat]";
 var SCROLLPORT_SELECTOR = "[data-conversation-scroll]";
 var CHAT_FLOW_SELECTOR = "[data-chat-flow]";
-var CARD_SELECTOR = "[data-composer-card]:not([class*='cardWorkspaceTrigger'])";
+var CARD_SELECTOR = "[data-composer-card]";
+var composerCardOf = (root) => {
+  for (const card of root.querySelectorAll(CARD_SELECTOR)) {
+    if (card.querySelector("[data-composer-input][aria-expanded]") === null) return card;
+  }
+  return null;
+};
 var MODE_ATTRIBUTE = "data-phoebe-composer-mode";
 var CAPSULE_ATTRIBUTE = "data-phoebe-composer-capsule";
 var EXPANDING_ATTRIBUTE = "data-phoebe-composer-expanding";
@@ -192,7 +198,7 @@ function installPhoebeComposerCapsule(body) {
         pending();
         return;
       }
-      const card = seat.querySelector(CARD_SELECTOR);
+      const card = composerCardOf(seat);
       const textarea = card?.querySelector("textarea") ?? null;
       if (card === null || textarea === null) {
         wasCapsule.set(seat, false);
@@ -225,7 +231,8 @@ function installPhoebeComposerCapsule(body) {
     if (!current()) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
-    const card = target.closest(CARD_SELECTOR);
+    const cardHit = target.closest(CARD_SELECTOR);
+    const card = cardHit !== null && cardHit.querySelector("[data-composer-input][aria-expanded]") === null ? cardHit : null;
     if (card !== null) {
       const seat = card.closest(SEAT_SELECTOR);
       if (seat !== null) interacted.set(seat, true);
@@ -265,7 +272,8 @@ function installPhoebeComposerCapsule(body) {
     if (!current()) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
-    const card = target.closest(CARD_SELECTOR);
+    const cardHit = target.closest(CARD_SELECTOR);
+    const card = cardHit !== null && cardHit.querySelector("[data-composer-input][aria-expanded]") === null ? cardHit : null;
     if (card === null) return;
     const seat = card.closest(SEAT_SELECTOR);
     if (seat === null || !seat.hasAttribute(CAPSULE_ATTRIBUTE)) return;
@@ -1021,9 +1029,12 @@ var SKIN_TITLE = "\u8F89\u5F26\u5723\u5802 \xB7 \u83F2\u6BD4 \xB7 DeepSeek Harne
 var SKIN_OWNER2 = "phoebe-atelier";
 var SKIN_SYSTEM_CHROME_COLOR = "#10152c";
 var VIEWPORT_RESIZE_SETTLE_MS = 120;
-var SIDEBAR_COLUMN_SELECTOR = ":is([data-pane='sidebar'], [class*='sidebarCol'])";
-var CONVERSATION_COLUMN_SELECTOR = ":is([data-pane='conversation'], [class*='centerCol'])";
-var SETTINGS_MASK_SELECTOR = "[role='presentation'] > [class*='mask']";
+var SIDEBAR_COLUMN_SELECTOR = "[data-pane='sidebar'], [data-slot='sidebar']";
+var findSidebarColumn = () => document.querySelector("[data-pane='sidebar']") ?? document.querySelector('[data-slot="sidebar"]')?.parentElement ?? null;
+var CONVERSATION_COLUMN_SELECTOR = "[data-pane='conversation'], [data-slot='main']";
+var findConversationColumn = () => document.querySelector("[data-pane='conversation']") ?? document.querySelector('[data-slot="main"]')?.parentElement?.parentElement ?? null;
+var findAppFrame = () => document.querySelector('[data-dsh-frame]') ?? findSidebarColumn()?.parentElement ?? null;
+var SETTINGS_MASK_SELECTOR = "[data-slot='sidebar.settings'] [role='presentation'] > [aria-hidden='true']";
 var SETTINGS_DIALOG_SELECTOR = "[data-slot='sidebar.settings'] [role='dialog'][aria-modal='true']";
 var ACTIVE_CONVERSATION_SELECTOR = "[data-phase='active']";
 var ACTIVE_CHAT_SELECTOR = `${ACTIVE_CONVERSATION_SELECTOR} [data-chat-flow]`;
@@ -1140,13 +1151,13 @@ function createCharacterStage() {
   return stage;
 }
 function ensureChatAreaStage(stage) {
-  const chat = document.querySelector(CONVERSATION_COLUMN_SELECTOR);
+  const chat = findConversationColumn();
   if (!chat) return false;
   if (stage.parentElement !== chat) chat.prepend(stage);
   return true;
 }
 function ensureChatAreaChrome(...chrome) {
-  const chat = document.querySelector(CONVERSATION_COLUMN_SELECTOR);
+  const chat = findConversationColumn();
   if (!chat) return false;
   for (const element of chrome) {
     if (element.parentElement !== chat) chat.append(element);
@@ -1181,7 +1192,11 @@ function createSidebarCorners() {
   return corners;
 }
 function decorateTitlebarBrand(ownedNodes) {
-  const titlebar = document.querySelector("[class*='titlebar']");
+  const titlebar = document.documentElement.hasAttribute('data-windows-titlebar')
+    ? (findAppFrame() ?? document.body)
+    : (document.documentElement.getAttribute('data-platform') === 'darwin'
+      ? (findSidebarColumn()?.querySelector(':scope > [data-window-drag]') ?? null)
+      : null);
   if (!titlebar) return;
   if (titlebar.querySelector("[data-skin-chrome='titlebar-brand']")) return;
   const brand = document.createElement("span");
@@ -1193,7 +1208,7 @@ function decorateTitlebarBrand(ownedNodes) {
   titlebar.prepend(brand);
 }
 function decorateSidebar(ownedNodes, decoratedElements) {
-  const sidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR);
+  const sidebar = findSidebarColumn();
   const sidebarRoot = sidebar?.querySelector(":scope > div");
   if (!sidebar || !sidebarRoot) return;
   const settingsSlot = sidebar.querySelector("[data-slot='sidebar.settings']");
@@ -1234,7 +1249,7 @@ function decorateSidebar(ownedNodes, decoratedElements) {
   }
 }
 function decorateWorkspaceTree(decoratedElements) {
-  const sidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR);
+  const sidebar = findSidebarColumn();
   if (!sidebar) return;
   const current = /* @__PURE__ */ new Map();
   sidebar.querySelectorAll(WORKSPACE_FLAG_SELECTOR).forEach((element) => {
@@ -1255,7 +1270,7 @@ function decorateWorkspaceTree(decoratedElements) {
   };
   sidebar.querySelectorAll("[role='tree']").forEach((tree) => {
     const rows = [...tree.querySelectorAll("[role='treeitem']")];
-    if (tree.matches("[class*='flatList']") && !rows.some((row) => row.hasAttribute("aria-expanded"))) {
+    if (!rows.some((row) => row.hasAttribute("aria-expanded"))) {
       rows.filter((row) => row.hasAttribute("aria-selected")).forEach((sessionRow) => {
         claim(sessionRow, "data-phoebe-session-row");
         claim(sessionRow, "data-phoebe-session-flat");
@@ -1486,12 +1501,12 @@ function apply(ctx) {
   const appendRule = (rule) => {
     widthSheet.sheet.insertRule(rule, widthSheet.sheet.cssRules.length);
   };
-  appendRule('body[data-dsh-phoebe-atelier] [class*="frame"][data-wco] { grid-template-rows: env(titlebar-area-height, 40px) 1fr; }');
-  appendRule('body[data-dsh-phoebe-atelier] [class*="frame"][data-desktop] { grid-template-rows: 32px 1fr; }');
-  appendRule('body[data-dsh-phoebe-atelier] [class*="frame"] [class*="handle"] { top: var(--phoebe-titlebar-height, 0px); }');
+  appendRule('body[data-dsh-phoebe-atelier] [data-dsh-frame][data-wco] { grid-template-rows: env(titlebar-area-height, 40px) 1fr; }');
+  appendRule('body[data-dsh-phoebe-atelier] [data-dsh-frame][data-desktop] { grid-template-rows: 32px 1fr; }');
+  appendRule('body[data-dsh-phoebe-atelier] [data-dsh-frame] [data-side] { top: var(--phoebe-titlebar-height, 0px); }');
   const widthRule = widthSheet.sheet.cssRules[0];
   syncTitlebarHeight = () => {
-    const columns = document.querySelector(SIDEBAR_COLUMN_SELECTOR);
+    const columns = findSidebarColumn();
     if (columns !== null) {
       const top = columns.getBoundingClientRect().top;
       if (top > 0) {
@@ -1501,7 +1516,7 @@ function apply(ctx) {
         return;
       }
     }
-    if (document.querySelector("[class*='frame'][data-desktop]") !== null) {
+    if (document.querySelector('[data-dsh-frame][data-desktop]') !== null) {
       widthRule.style.setProperty("--phoebe-titlebar-height", "32px");
       return;
     }
@@ -1562,13 +1577,13 @@ function apply(ctx) {
   let observedChatArea;
   const ensureResizeObserved = () => {
     if (!resizeObserver) return;
-    const sidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR);
+    const sidebar = findSidebarColumn();
     if (sidebar !== observedSidebar) {
       if (observedSidebar) resizeObserver.unobserve(observedSidebar);
       observedSidebar = sidebar ?? void 0;
       if (sidebar) resizeObserver.observe(sidebar);
     }
-    const chat = document.querySelector(CONVERSATION_COLUMN_SELECTOR);
+    const chat = findConversationColumn();
     if (chat !== observedChatArea) {
       if (observedChatArea) resizeObserver.unobserve(observedChatArea);
       observedChatArea = chat ?? void 0;
@@ -1576,17 +1591,17 @@ function apply(ctx) {
     }
   };
   recoverRailSearchFocus = (event) => {
-    const target = event.target instanceof Element ? event.target.closest("button[class*='searchButton']") : null;
-    const railSearch = target?.closest("[class*='search']");
-    if (target === null || railSearch === null || railSearch.querySelector("input[class*='searchInput']") !== null) return;
+    const target = event.target instanceof Element ? event.target.closest("button:has(svg[data-icon*='search'])") : null;
+    const railSearch = target?.closest('div');
+    if (target === null || railSearch === null || railSearch.querySelector("input[type='text']") !== null) return;
     if (railSearchFocusFrame !== void 0) cancelAnimationFrame(railSearchFocusFrame);
     const startedAt = performance.now();
     const recover = () => {
       railSearchFocusFrame = void 0;
       const input = document.querySelector(
-        `${SIDEBAR_COLUMN_SELECTOR} input[class*='searchInput']`
+        `${SIDEBAR_COLUMN_SELECTOR} input[type='text']`
       );
-      const searchRoot = input?.closest("[class*='search']");
+      const searchRoot = input?.closest('div');
       if (input !== null && input !== void 0 && searchRoot !== null && searchRoot !== void 0) {
         searchRoot.click();
         input.focus({ preventScroll: true });
@@ -1678,7 +1693,7 @@ function apply(ctx) {
   ensureChatAreaChrome(topTrim, bottomTrim);
   ensureComposerBrand(ownedNodes);
   ensureResizeObserved();
-  const initialSidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR);
+  const initialSidebar = findSidebarColumn();
   if (initialSidebar) applySidebarWidth(initialSidebar.getBoundingClientRect().width);
   syncComposerMotion();
   syncSettingsBackdropFrame();
@@ -1692,13 +1707,13 @@ function apply(ctx) {
     ensureChatAreaChrome(topTrim, bottomTrim);
     ensureComposerBrand(ownedNodes);
     ensureResizeObserved();
-    const sidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR);
+    const sidebar = findSidebarColumn();
     if (sidebar === null) clearSidebarWidth();
     else if (resizeObserver === void 0) applySidebarWidth(sidebar.getBoundingClientRect().width);
     syncListOverflow();
   };
   const syncListOverflow = () => {
-    const sidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR);
+    const sidebar = findSidebarColumn();
     const mascot = document.querySelector("[data-skin-chrome='sidebar-mascot']");
     if (sidebar === null || mascot === null || !mascot.isConnected) return;
     const mascotRect = mascot.getBoundingClientRect();
@@ -1717,7 +1732,7 @@ function apply(ctx) {
   };
   const isSkinChrome = (node) => node instanceof Element && node.getAttribute("data-skin-owner") === SKIN_OWNER2;
   const nodeTouches = (node, selector) => node instanceof Element && (node.matches(selector) || node.querySelector(selector) !== null);
-  const sidebarChromeSelector = `${SIDEBAR_COLUMN_SELECTOR}, [class*='titlebar']`;
+  const sidebarChromeSelector = `${SIDEBAR_COLUMN_SELECTOR}, [data-window-drag]`;
   const composerSelector = "[data-phase='hero'], [data-phase='active']";
   observer = new MutationObserver((records) => {
     let sidebarStructureChanged = false;

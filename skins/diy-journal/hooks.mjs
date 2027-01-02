@@ -15,10 +15,10 @@ export default function defineSkinHooks() {
         const root = document.documentElement;
         const isOurs = () => root.getAttribute('data-dsh-skin') === SKIN;
 
-        const ROW_SEL = '[role="treeitem"], [class*="projectRow"], [class*="sessionRow"], [class*="chatRow"], [class*="threadRow"]';
+        const ROW_SEL = '[role="treeitem"], [data-row-key], [data-ssh-remote-session], [data-ssh-remote-workspace-header]';
         const SEL_RE = /(^|[_\- ])(active|selected|current|focus|chosen)([_\- ]|$)/i;
         const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
-        const EXCLUDE = 'header, [class*="titlebar"], [class*="brand"], [class*="menu"], [class*="logo"]';
+        const EXCLUDE = 'header, [data-window-drag], [data-slot="sidebar.brand.mark"], [data-slot="sidebar.brand.name"], [data-slot="sidebar.toggle.badge"], [data-sidebar-toggle], [role="menu"], [data-menu-popup]';
         const SVG_NS = 'http://www.w3.org/2000/svg';
 
         let activeRow = null;
@@ -29,7 +29,9 @@ export default function defineSkinHooks() {
         /* ---------- 基础查询 ---------- */
         const allRows = () => [...document.querySelectorAll(ROW_SEL)].filter((r) => r.offsetParent !== null);
         const isWorkspaceRow = (r) =>
-          /projectRow|workspaceRow/i.test(r.className || '') || !!r.querySelector('[class*="folder"], [class*="Folder"]');
+          (r.getAttribute('data-row-key') || '').startsWith('workspace:')
+          || r.hasAttribute('data-ssh-remote-workspace-header')
+          || r.hasAttribute('aria-expanded');
         const convRows = () => allRows().filter((r) => !isWorkspaceRow(r));
         const keyOf = (r) => r.getAttribute('data-row-key') || r.getAttribute('data-session-id') || (r.textContent || '').trim().slice(0, 40);
         const hasConversationContent = () =>

@@ -35,7 +35,9 @@ const SKIN_TITLE = '深海女仆工坊 · DeepSeek Harness'
 const SKIN_OWNER = 'maid-atelier'
 const SKIN_SYSTEM_CHROME_COLOR = '#0b193f'
 const VIEWPORT_RESIZE_SETTLE_MS = 120
-const SIDEBAR_COLUMN_SELECTOR = ":is([data-pane='sidebar'], [class*='sidebarCol'])"
+const SIDEBAR_COLUMN_SELECTOR = "[data-pane='sidebar'], [data-slot='sidebar']"
+const findSidebarColumn = () => document.querySelector("[data-pane='sidebar']") ?? document.querySelector('[data-slot="sidebar"]')?.parentElement ?? null
+const findAppFrame = () => document.querySelector('[data-dsh-frame]') ?? findSidebarColumn()?.parentElement ?? null
 /* AppFrame publishes the sidebar's own open/closed state on the frame element
    as data-sidebar-collapsed. On the macOS desktop host a collapsed sidebar is a
    ZERO-width grid track (the host keeps no icon rail there), so collapsing it
@@ -43,7 +45,7 @@ const SIDEBAR_COLUMN_SELECTOR = ":is([data-pane='sidebar'], [class*='sidebarCol'
    attribute is stable and un-hashed, unlike the frame's CSS-module class. */
 const SIDEBAR_COLLAPSED_ATTRIBUTE = 'data-sidebar-collapsed'
 const SETTINGS_DIALOG_SELECTOR = "[data-slot='sidebar.settings'] [role='dialog'][aria-modal='true']"
-const SETTINGS_MASK_SELECTOR = "[role='presentation'] > [class*='mask']"
+const SETTINGS_MASK_SELECTOR = "[data-slot='sidebar.settings'] [role='presentation'] > [aria-hidden='true']"
 const ACTIVE_CONVERSATION_SELECTOR = "[data-phase='active']"
 const ACTIVE_CHAT_SELECTOR = `${ACTIVE_CONVERSATION_SELECTOR} [data-chat-flow]`
 const WORKSPACE_SELECTOR = "header [role='tablist']"
@@ -177,9 +179,11 @@ function decorateTitlebarBrand(ownedNodes) {
   // class is hashed (e.g. ZTP-Xa_frame), so a literal '.frame' returns null;
   // match by the '_frame' suffix with document.body fallback (issue #1763).
   const desktopTitlebar = document.documentElement.hasAttribute('data-windows-titlebar')
-    ? (document.querySelector("[class*='_frame']") ?? document.body)
+    ? (findAppFrame() ?? document.body)
     : null
-  const titlebar = desktopTitlebar ?? document.querySelector("[class*='titlebar']")
+  const titlebar = desktopTitlebar ?? (document.documentElement.getAttribute('data-platform') === 'darwin'
+    ? (findSidebarColumn()?.querySelector(':scope > [data-window-drag]') ?? null)
+    : null)
   if (!titlebar) return
   if (titlebar.querySelector("[data-skin-chrome='titlebar-brand']")) return
   const brand = document.createElement('span')
@@ -394,9 +398,9 @@ export default function defineSkinHooks() {
       const scope = `html[data-dsh-skin="${ctx.scopeAttr}"]`
       widthSheet.textContent = `
         ${scope} body { --maid-sidebar-width: 280px; --maid-sidebar-swag-height: 72.1px; --maid-sidebar-mascot-width: 229.6px; --maid-titlebar-height: 0px; }
-        ${scope} [class*="frame"][data-wco] { grid-template-rows: env(titlebar-area-height, 40px) 1fr; }
-        ${scope} [class*="frame"][data-desktop] { grid-template-rows: 32px 1fr; }
-        ${scope} [class*="frame"] [class*="handle"] { top: var(--maid-titlebar-height, 0px); }
+        ${scope} [data-dsh-frame][data-wco] { grid-template-rows: env(titlebar-area-height, 40px) 1fr; }
+        ${scope} [data-dsh-frame][data-desktop] { grid-template-rows: 32px 1fr; }
+        ${scope} [data-dsh-frame] [data-side] { top: var(--maid-titlebar-height, 0px); }
       `
       document.head.append(widthSheet)
 
@@ -407,11 +411,11 @@ export default function defineSkinHooks() {
 
       syncTitlebarHeight = () => {
         let topPx = '0px'
-        const columns = document.querySelector(SIDEBAR_COLUMN_SELECTOR)
+        const columns = findSidebarColumn()
         if (columns !== null) {
           const top = columns.getBoundingClientRect().top
           if (top > 0) topPx = `${top}px`
-        } else if (document.querySelector("[class*='frame'][data-desktop]") !== null) {
+        } else if (document.querySelector('[data-dsh-frame][data-desktop]') !== null) {
           topPx = '32px'
         }
         try {
@@ -479,7 +483,7 @@ export default function defineSkinHooks() {
         )
         const isBetterSidebarOpen = () => {
           // 1. Check for dedicated right side drawer or panel
-          const rightPanel = document.querySelector('[data-sidebar-right-panel], [data-dsh-better-sidebar] [class*="right"], [data-dsh-better-sidebar] [class*="drawer"]')
+          const rightPanel = document.querySelector('[data-sidebar-right-panel], [data-dsh-better-sidebar] [data-dsh-panel]')
           if (rightPanel) {
             if (rightPanel.getAttribute('aria-hidden') === 'true') return false
             const s = getComputedStyle(rightPanel)
@@ -506,11 +510,11 @@ export default function defineSkinHooks() {
           const ariaExpanded = el.getAttribute('aria-expanded')
           if (ariaExpanded === 'true') return true
           if (ariaExpanded === 'false') return false
-          if (el.hasAttribute('data-collapsed') || el.classList.contains('collapsed')) return false
+          if (el.hasAttribute('data-collapsed')) return false
 
           // Must be an active visible vertical panel on the right side of the screen
-          const panels = Array.from(el.querySelectorAll('[data-dsh-panel], [class*="drawer"], [class*="panel"]')).filter(p => {
-            if (p.hasAttribute('data-dsh-bottom-panel') || p.classList.contains('bottomPanel') || p.closest('[data-dsh-bottom-panel], [class*="bottomPanel"]')) {
+          const panels = Array.from(el.querySelectorAll('[data-dsh-panel]')).filter(p => {
+            if (p.hasAttribute('data-dsh-bottom-panel') || p.closest('[data-dsh-bottom-panel]') !== null) {
               return false
             }
             if (p.getAttribute('aria-hidden') === 'true' || p.closest('[aria-hidden="true"]')) return false
@@ -537,7 +541,7 @@ export default function defineSkinHooks() {
       }
 
       const ensureSidebarObserved = () => {
-        const sidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR)
+        const sidebar = findSidebarColumn()
         if (!resizeObserver || sidebar === observedSidebar) return
         if (!sidebar) {
           if (observedSidebar) resizeObserver.unobserve(observedSidebar)
@@ -564,20 +568,20 @@ export default function defineSkinHooks() {
          rail-only origin check makes this compatibility path inert there. */
       recoverRailSearchFocus = (event) => {
         const target = event.target instanceof Element
-          ? event.target.closest("button[class*='searchButton']")
+          ? event.target.closest("button:has(svg[data-icon*='search'])")
           : null
-        const railSearch = target?.closest("[class*='search']")
+        const railSearch = target?.closest('div')
         if (target === null || railSearch == null
-          || railSearch.querySelector("input[class*='searchInput']") !== null) return
+          || railSearch.querySelector("input[type='text']") !== null) return
 
         if (railSearchFocusFrame !== undefined) cancelAnimationFrame(railSearchFocusFrame)
         const startedAt = performance.now()
         const recover = () => {
           railSearchFocusFrame = undefined
           const input = document.querySelector(
-            `${SIDEBAR_COLUMN_SELECTOR} input[class*='searchInput']`,
+            `${SIDEBAR_COLUMN_SELECTOR} input[type='text']`,
           )
-          const searchRoot = input?.closest("[class*='search']")
+          const searchRoot = input?.closest('div')
           if (input !== null && input !== undefined && searchRoot !== null && searchRoot !== undefined) {
             searchRoot.click()
             input.focus({ preventScroll: true })
@@ -642,7 +646,7 @@ export default function defineSkinHooks() {
       }
 
       const decorateSidebar = (owned, decorated) => {
-        const sidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR)
+        const sidebar = findSidebarColumn()
         const sidebarRoot = sidebar?.querySelector(':scope > div')
         if (!sidebar || !sidebarRoot) return
 
@@ -681,7 +685,7 @@ export default function defineSkinHooks() {
       }
 
       const decorateWorkspaceTree = (decorated) => {
-        const sidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR)
+        const sidebar = findSidebarColumn()
         if (!sidebar) return
 
         sidebar.querySelectorAll(
@@ -698,7 +702,7 @@ export default function defineSkinHooks() {
 
         sidebar.querySelectorAll("[role='tree']").forEach((tree) => {
           const rows = [...tree.querySelectorAll("[role='treeitem']")]
-          if (tree.matches("[class*='flatList']") && !rows.some((row) => row.hasAttribute('aria-expanded'))) {
+          if (!rows.some((row) => row.hasAttribute('aria-expanded'))) {
             rows.filter((row) => row.hasAttribute('aria-selected')).forEach((sessionRow) => {
               sessionRow.dataset.maidSessionRow = ''
               sessionRow.dataset.maidSessionFlat = ''
@@ -747,7 +751,7 @@ export default function defineSkinHooks() {
       decorateSidebar(ownedNodes, decoratedElements)
       decorateWorkspaceTree(decoratedElements)
       ensureSidebarObserved()
-      const initialSidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR)
+      const initialSidebar = findSidebarColumn()
       if (initialSidebar) applySidebarWidth(initialSidebar.getBoundingClientRect().width)
       syncComposerMotion()
       syncSettingsBackdropFrame()
@@ -768,7 +772,7 @@ export default function defineSkinHooks() {
         decorateSidebar(ownedNodes, decoratedElements)
         decorateWorkspaceTree(decoratedElements)
         ensureSidebarObserved()
-        const sidebar = document.querySelector(SIDEBAR_COLUMN_SELECTOR)
+        const sidebar = findSidebarColumn()
         if (sidebar === null) clearSidebarWidth()
         else if (resizeObserver === undefined || !sidebarMeasured) {
           applySidebarWidth(sidebar.getBoundingClientRect().width)
@@ -782,7 +786,7 @@ export default function defineSkinHooks() {
       const nodeTouches = (node, selector) => (
         node instanceof Element && (node.matches(selector) || node.querySelector(selector) !== null)
       )
-      const sidebarChromeSelector = `${SIDEBAR_COLUMN_SELECTOR}, [class*='titlebar']`
+      const sidebarChromeSelector = `${SIDEBAR_COLUMN_SELECTOR}, [data-window-drag]`
       const composerSelector = "[data-phase='hero'], [data-phase='active']"
 
       // ResizeObserver writes the animated width through CSSOM, so it never enters

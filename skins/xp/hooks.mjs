@@ -67,7 +67,7 @@ const SIDEBAR_FOOT_SELECTOR = "[data-pane='sidebar'] > div > :last-child"
 
 /** Find the sidebar footer strip and the settings trigger button inside it. */
 function findSidebarFoot() {
-  const sidebar = document.querySelector(':is([data-pane="sidebar"], [data-slot="sidebar"], [data-dsh-surface="sidebar"], [class*="sidebarCol"])')
+  const sidebar = document.querySelector(':is([data-pane="sidebar"], [data-slot="sidebar"], [data-dsh-surface="sidebar"])')
   if (!sidebar) return null
 
   // 1. Locate the settings trigger by semantic dialog popup, aria label, text or icon
@@ -78,7 +78,7 @@ function findSidebarFoot() {
     btn.getAttribute('aria-label')?.toLowerCase().includes('setting') ||
     btn.textContent?.includes('设置') ||
     btn.textContent?.toLowerCase().includes('settings') ||
-    btn.querySelector('svg[class*="setting"], [class*="setting"]') !== null
+    btn.querySelector('svg[data-icon*="setting"]') !== null
   )
 
   if (settingsBtn && settingsBtn.parentElement) {
@@ -159,10 +159,11 @@ export default function defineSkinHooks() {
           const match = findSidebarFoot()
           if (!match || !match.foot) return
           const { foot, settingsBtn } = match
-          if (!foot.querySelector('[class*="xpStart"]')) {
+          if (!foot.querySelector('[data-dsh-xp-start]')) {
             const start = document.createElement('button')
             start.type = 'button'
             start.className = CLS.xpStart
+            start.setAttribute('data-dsh-xp-start', '')
             const startIcon = document.createElement('span')
             startIcon.className = CLS.xpStartIcon
             startIcon.innerHTML = FLAG_SVG
@@ -180,7 +181,7 @@ export default function defineSkinHooks() {
         install()
         return () => {
           observer.disconnect()
-          const starts = document.querySelectorAll('[class*="xpStart"]')
+          const starts = document.querySelectorAll('[data-dsh-xp-start]')
           for (const start of starts) {
             start.parentElement?.classList.remove(CLS.xpTaskbar)
             start.remove()

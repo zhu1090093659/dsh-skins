@@ -6,6 +6,7 @@ import { SEMANTIC_RULES_V1 } from '../src/client/runtime/semantic-adapter.ts'
 import { shellRenderingCss } from '../src/client/runtime/shell-rendering.ts'
 
 const CLIENT_DIR = fileURLToPath(new URL('../src/client', import.meta.url))
+const SKINS_DIR = fileURLToPath(new URL('../skins', import.meta.url))
 
 function clientSources(dir: string): string[] {
   const found: string[] = []
@@ -25,6 +26,11 @@ describe('stable host hooks in the skin runtime', () => {
     // Then no runtime lookup depends on a hashed class-name fragment
     expect(offenders).toEqual([])
     expect(shellRenderingCss()).not.toContain('class*=')
+    const hookOffenders = readdirSync(SKINS_DIR, { withFileTypes: true })
+      .filter(entry => entry.isDirectory())
+      .map(entry => join(SKINS_DIR, entry.name, 'hooks.mjs'))
+      .filter(file => { try { return readFileSync(file, 'utf8').includes('[class*=') } catch { return false } })
+    expect(hookOffenders).toEqual([])
   })
 
   it('operator keeps the semantic adapter anchored on stable slot and data hooks', () => {
