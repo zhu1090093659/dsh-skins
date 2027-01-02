@@ -26,12 +26,12 @@ describe('blue-fantasy Windows frame transparency (#1803)', () => {
     // Given the Windows shell paints --dsw-specific-sidebar-fill, fully opaque
     // When the skin's patch stylesheet is read
     // Then the frame is forced transparent, so the -2 illustration shows
-    const declarations = block(PATCHES, '[class*="_frame"]')
+    const declarations = block(PATCHES, '[data-dsh-frame]')
     expect(declarations).toContain('background: transparent !important')
   })
 
-  it('anchors on the hashed class suffix the host actually emits', () => {
-    expect(PATCHES).toContain('[class*="_frame"]')
+  it('anchors on the stable data-dsh-frame hook', () => {
+    expect(PATCHES).toContain('[data-dsh-frame]')
   })
 
   it('keeps the scrim-tracking sidebar fill the frame rule must not neutralize', () => {
@@ -41,14 +41,14 @@ describe('blue-fantasy Windows frame transparency (#1803)', () => {
     const skin = readFileSync(resolve(DIR, 'skin.css'), 'utf8')
     expect(skin).toContain('--dsw-specific-sidebar-fill: rgba(242, 245, 250, calc(1 - var(--dsw-skin-scrim, 0) * .5))')
     expect(skin).toContain('--dsw-specific-sidebar-fill: rgba(29, 37, 57, calc(1 - var(--dsw-skin-scrim, 0) * .45))')
-    expect(block(PATCHES, '[class*="_frame"]')).not.toContain('--dsw-specific-sidebar-fill')
+    expect(block(PATCHES, '[data-dsh-frame]')).not.toContain('--dsw-specific-sidebar-fill')
   })
 })
 
 describe('blue-fantasy frame fix as the skin-center serves it', () => {
   it('scopes the frame rule into a selector that can match the shell frame', () => {
-    // Then the attribute selector survives the prefixing intact, unquoted-value
-    expect(TRANSFORMED.code).toContain(`${SCOPE} [class*="_frame"]`)
+    // Then the frame attribute selector survives the prefixing intact
+    expect(TRANSFORMED.code).toContain(`${SCOPE} [data-dsh-frame]`)
   })
 
   it('reports no scoping or whitelist diagnostics for the added rule', () => {
@@ -56,7 +56,7 @@ describe('blue-fantasy frame fix as the skin-center serves it', () => {
   })
 })
 
-const WINDOWS_SHELL = '<div class="BynINW_frame">'
+const WINDOWS_SHELL = '<div class="BynINW_frame" data-dsh-frame>'
   + '<div class="sidebarCol"></div>'
   + '<div data-dsh-skin-layer="background" style="position:absolute;inset:0;z-index:-2"></div>'
   + '</div>'

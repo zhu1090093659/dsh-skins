@@ -395,13 +395,13 @@ body[data-ds-dark-theme] :focus-visible {
      该变量同时是整个窗口框架的底色
      （[data-windows-titlebar] .BynINW_frame { background: var(--dsw-specific-sidebar-fill) }），
      在断点内改它会把壁纸一起挡掉，整个窗口变成一片灰。 */
-  [class*="sidebarCol"] {
+  [data-pane="sidebar"] {
     background-color: rgba(242, 250, 255, .96);
     box-shadow:
       inset 4px 0 7px -4px #ffffff26,
       10px 0 28px #0B254026;
   }
-  body[data-ds-dark-theme] [class*="sidebarCol"] {
+  body[data-ds-dark-theme] [data-pane="sidebar"] {
     background-color: rgba(8, 24, 47, .96);
     box-shadow:
       inset 4px 0 7px -4px #ffffff12,

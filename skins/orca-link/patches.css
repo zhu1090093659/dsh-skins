@@ -6,7 +6,7 @@
   contain: layout paint style;
 }
 
-[data-dsh-better-sidebar] [class*="_bottomPanel"], [data-dsh-better-sidebar] [class*="_terminalWrap"], [data-dsh-better-sidebar] [class$="_terminal"] {
+[data-dsh-bottom-panel], [data-dsh-bottom-terminal], [data-dsh-bottom-terminal] .xterm {
   overflow: clip;
 }
 
@@ -181,13 +181,13 @@ body[data-orca-settings-open] :is([data-pane="sidebar"], [data-dsh-surface="side
   isolation: auto;
 }
 
-body[data-orca-settings-open] [class*="sidebarCol"] {
+body[data-orca-settings-open] [data-pane="sidebar"] {
   z-index: auto;
   position: relative;
   overflow: visible;
 }
 
-body[data-orca-settings-open] [class*="toggleCluster"], body[data-orca-settings-open] :is(.orca-ch-spine, .orca-ch-signalChip, .orca-ch-standby, .orca-ch-statusCharacter, .orca-ch-pricingLight) {
+body[data-orca-settings-open] [data-sidebar-toggle], body[data-orca-settings-open] :is(.orca-ch-spine, .orca-ch-signalChip, .orca-ch-standby, .orca-ch-statusCharacter, .orca-ch-pricingLight) {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -241,7 +241,7 @@ body[data-orca-settings-open] [data-dsh-surface="settings"] {
 /* The mask is a sibling of the panel inside the shell's overlay, so it is
    reached from that overlay rather than from the dialog. :has(> [role=dialog])
    keeps the rule tied to the settings surface instead of every overlay. */
-body[data-orca-settings-open] [class*="_overlay"]:has(> [data-dsh-surface="settings"]) > [class*="_mask"] {
+body[data-orca-settings-open] div[role="presentation"]:has(> [data-dsh-surface="settings"]) > [aria-hidden="true"] {
   z-index: 0;
   animation: .17s ease-out both orca-ch-orcaSettingsMaskIn;
 }
@@ -272,15 +272,15 @@ body[data-orca-cordis-panel-open] [data-cordis-panel] {
    the radius its own component module declares; the dialog around them
    stays square. A `revert` cannot express this -- it would discard the
    panel's own declaration along with the blanket reset. */
-body[data-dsh-skin-center] [class*="_card"] {
+body[data-dsh-skin-center] div:has(> div > span[title]) {
   border-radius: 8px;
 }
 
-body[data-dsh-skin-center] [class*="_badge"] {
+body[data-dsh-skin-center] div:has(> div > span[title]) > div:first-child > span {
   border-radius: 999px;
 }
 
-body[data-dsh-skin-center] [class*="_button"] {
+body[data-dsh-skin-center] button {
   border-radius: 6px;
 }
 
@@ -288,13 +288,13 @@ body[data-dsh-skin-center] [class*="_button"] {
    wide sidebar rail) belongs on the overlay that centers it, not on the panel.
    Sizing belongs on the panel. */
 @media (width >= 1100px) and (height >= 681px) {
-  body[data-orca-settings-open] [class*="_overlay"]:has(> [data-dsh-surface="settings"]) {
+  body[data-orca-settings-open] div[role="presentation"]:has(> [data-dsh-surface="settings"]) {
     justify-content: flex-start;
     align-items: flex-end;
     padding: 18px 18px 18px 72px;
   }
 
-  body[data-orca-sidebar-wide] [class*="_overlay"]:has(> [data-dsh-surface="settings"]) {
+  body[data-orca-sidebar-wide] div[role="presentation"]:has(> [data-dsh-surface="settings"]) {
     padding-left: calc(var(--orca-sidebar-width) + 16px);
   }
 
@@ -340,8 +340,8 @@ body[data-dsh-skin-center] [class*="_button"] {
    at 200% (1920x1080 CSS) both reach it, while a narrow desktop keeps the
    dock rather than having its dialog sit on the rail. */
 @media (width >= 1444px) and (height >= 681px) {
-  body[data-orca-settings-open] [class*="_overlay"]:has(> [data-dsh-surface="settings"]),
-  body[data-orca-sidebar-wide] [class*="_overlay"]:has(> [data-dsh-surface="settings"]) {
+  body[data-orca-settings-open] div[role="presentation"]:has(> [data-dsh-surface="settings"]),
+  body[data-orca-sidebar-wide] div[role="presentation"]:has(> [data-dsh-surface="settings"]) {
     justify-content: center;
     align-items: center;
     padding: 18px;
@@ -353,14 +353,14 @@ body[data-dsh-skin-center] [class*="_button"] {
    own, and the skin's square-chrome grammar wins over the shell's rounded
    .navCell.active fill: the cell carries a left accent rule so the active
    section is unmistakable against the skin's borderless rows. */
-[data-dsh-surface="settings"] > nav [class*="_navList"] > button[aria-current="true"] {
+[data-dsh-surface="settings"] > nav > div > button[aria-current="true"] {
   background: color-mix(in srgb, var(--orca-blue) 18%, transparent);
   color: var(--orca-ink);
   box-shadow: inset 2px 0 0 var(--orca-blue);
 }
 
 @media (width <= 1099px), (height <= 680px) {
-  body[data-orca-settings-open] [class*="_overlay"]:has(> [data-dsh-surface="settings"]) {
+  body[data-orca-settings-open] div[role="presentation"]:has(> [data-dsh-surface="settings"]) {
     padding: 0;
   }
 
@@ -387,25 +387,25 @@ body[data-dsh-skin-center] [class*="_button"] {
     padding: 10px 12px 8px;
   }
 
-  /* The nav is a title plus a button list (dsh 0.2.0 SettingsRoot). These
-     rules used to address nav's last and first child, which under that
-     structure is the BUTTON LIST and the TITLE -- so the three-column grid
-     meant for the foot cluster was laid over every navigation cell,
-     squeezing the nav into a mis-wrapped column and pushing the whole
-     dialog off its seat. Address the list and the title by their module
-     classes so the grid lands on the intended footer cluster and the nav
-     keeps its own single column. */
-  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav [class*="_navList"] {
+  /* The nav is a title plus a button list (SettingsRoot). These rules address
+     nav's child list div (> nav > div) and the panel's title seat (> [id])
+     directly rather than first/last-child on nav, so the three-column grid
+     meant for a compact control cluster cannot land on the button list or
+     wrap navigation cells into a mis-sized column and push the dialog off
+     its seat. Keeping the list and title hooks on direct child positions
+     keeps the nav layout on the intended list box and its single column
+     structure. */
+  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav > div {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     display: grid;
   }
 
-  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav [class*="_navTitle"] {
+  body[data-orca-settings-open] [data-dsh-surface="settings"] > [id] {
     padding: 0 4px;
   }
 
-  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav [class*="_navList"] > button {
+  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav > div > button {
     min-width: 0;
     height: 36px;
     padding: 7px 8px;
@@ -415,46 +415,46 @@ body[data-dsh-skin-center] [class*="_button"] {
     min-height: 0;
   }
 
-  /* The content column is a header and an options area (dsh 0.2.0). The
-     positional first/last-child pair happened to match under the older
-     tree; naming the two module classes keeps the intent (a compact
-     header band, a padded body) and stops a future child order change from
-     silently re-routing the padding onto the wrong box. */
-  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav + div > [class*="_header"] {
+  /* The settings panel places its header band at nav + div and its options
+     area at nav + div + div (SettingsRoot direct children). Targeting those
+     structural child positions keeps the intent (a compact header band and
+     a padded options body) without depending on module class names and
+     keeps the padding on the right panel child. */
+  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav + div {
     height: auto;
     min-height: 46px;
     padding: 8px 10px;
   }
 
-  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav + div > [class*="_options"] {
+  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav + div + div {
     padding: 0 14px 16px;
   }
 }
 
 @media (width <= 420px) {
-  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav [class*="_navList"] {
+  body[data-orca-settings-open] [data-dsh-surface="settings"] > nav > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (width <= 520px) {
-  [data-dsh-surface="settings"] > nav + div > [class*="_options"] [class$="_row"]:has( > [class$="_rowText"]) {
+  [data-dsh-surface="settings"] > nav + div + div div:has(> span > button[aria-haspopup="menu"]):has(> div:first-child) {
     flex-direction: column;
     align-items: stretch;
   }
 
-  [data-dsh-surface="settings"] > nav + div > [class*="_options"] [class$="_rowText"] {
+  [data-dsh-surface="settings"] > nav + div + div div:has(> span > button[aria-haspopup="menu"]) > div:first-child {
     width: 100%;
     padding-right: 0;
   }
 
-  [data-dsh-surface="settings"] > nav + div > [class*="_options"] [class$="_row"]:has( > [class$="_rowText"]) > :last-child, body[data-orca-settings-open] [data-dsh-surface="settings"] > nav + div > [class*="_options"] [class$="_row"]:has( > [class$="_rowText"]) [class$="_selector"] {
+  [data-dsh-surface="settings"] > nav + div + div div:has(> span > button[aria-haspopup="menu"]):has(> div:first-child) > :last-child, body[data-orca-settings-open] [data-dsh-surface="settings"] > nav + div + div div:has(> span > button[aria-haspopup="menu"]):has(> div:first-child) button[aria-haspopup="menu"] {
     box-sizing: border-box;
     width: 100%;
     max-width: none;
   }
 
-  [data-dsh-surface="settings"] > nav + div > [class*="_options"] [class$="_selector"] {
+  [data-dsh-surface="settings"] > nav + div + div button[aria-haspopup="menu"] {
     justify-content: space-between;
   }
 }
@@ -494,7 +494,7 @@ body[data-ds-dark-theme] [role="menu"] {
   background: color-mix(in srgb, currentColor 7%, transparent);
 }
 
-[data-dsh-surface="settings"] [class$="_cubeRow"] > button[class*="_themeCube"] {
+[data-dsh-surface="settings"] div:has(> button[aria-pressed]) > button[aria-pressed] {
   flex-direction: row;
   justify-content: center;
   align-items: center;
@@ -505,11 +505,11 @@ body[data-ds-dark-theme] [role="menu"] {
   position: relative;
 }
 
-[data-dsh-surface="settings"] [class$="_cubeRow"] > button[class*="_themeCube"] > svg {
+[data-dsh-surface="settings"] div:has(> button[aria-pressed]) > button[aria-pressed] > svg {
   flex: none;
 }
 
-[data-dsh-surface="settings"] [class$="_cubeRow"] > button[class*="_themeCube"][aria-pressed="true"]:after {
+[data-dsh-surface="settings"] div:has(> button[aria-pressed]) > button[aria-pressed="true"]:after {
   content: "";
   border: 1px solid var(--orca-blue);
   background: var(--orca-blue);
@@ -536,7 +536,7 @@ body[data-ds-dark-theme] [role="menu"] {
     overflow: hidden;
   }
 
-  [data-dsh-surface="settings"] select[class$="_selectInput"] {
+  [data-dsh-surface="settings"] select {
     box-sizing: border-box;
     text-align: left;
     align-items: center;
@@ -563,7 +563,7 @@ body[data-ds-dark-theme] [role="menu"] {
     transition: transform .14s;
   }
 
-  [data-dsh-surface="settings"] select[class$="_selectInput"]::picker-icon {
+  [data-dsh-surface="settings"] select::picker-icon {
     flex: none;
     margin-left: auto;
   }
@@ -622,7 +622,7 @@ body[data-ds-dark-theme] [role="menu"] {
   }
 }
 
-[role="menu"][class$="_menu"]:has([class$="_cell"], [class$="_groupTitle"], [role="menuitemradio"] [class$="_modelName"]) {
+[data-menu-material]:is([data-model-menu], [data-trigger-menu]) {
   border: 1px solid color-mix(in srgb, var(--orca-graphite) 34%, transparent);
   background: linear-gradient(90deg, color-mix(in srgb, var(--orca-blue) 7%, transparent), transparent 42%), #fbf7ef;
   border-radius: 0;
@@ -631,11 +631,11 @@ body[data-ds-dark-theme] [role="menu"] {
   box-shadow: 8px 10px #1b273a14, 0 18px 42px #1b273a29;
 }
 
-body[data-ds-dark-theme] [role="menu"][class$="_menu"]:has([class$="_cell"], [class$="_groupTitle"], [role="menuitemradio"] [class$="_modelName"]) {
+body[data-ds-dark-theme] [data-menu-material]:is([data-model-menu], [data-trigger-menu]) {
   background: linear-gradient(90deg, color-mix(in srgb, var(--orca-blue) 10%, transparent), transparent 42%), #0f151f;
 }
 
-[role="menu"][class$="_menu"]:has([class$="_groupTitle"]) [class$="_groupTitle"] {
+[data-menu-material] :is([data-menu-group-heading], [data-source][role="presentation"]) {
   border-bottom: 1px solid color-mix(in srgb, var(--orca-graphite) 16%, transparent);
   color: var(--orca-graphite-soft);
   letter-spacing: .08em;
@@ -647,18 +647,18 @@ body[data-ds-dark-theme] [role="menu"][class$="_menu"]:has([class$="_cell"], [cl
   display: flex;
 }
 
-body[data-ds-dark-theme] [role="menu"][class$="_menu"]:has([class$="_groupTitle"]) [class$="_groupTitle"] {
+body[data-ds-dark-theme] [data-menu-material] :is([data-menu-group-heading], [data-source][role="presentation"]) {
   background: #0f151f;
 }
 
-[role="menu"][class$="_menu"]:has([class$="_groupTitle"]) [class$="_groupTitle"]:before {
+[data-menu-material] :is([data-menu-group-heading], [data-source][role="presentation"]):before {
   content: "";
   border: 1px solid;
   width: 4px;
   height: 4px;
 }
 
-[role="menu"][class$="_menu"]:has([role="menuitemradio"] [class$="_modelName"]) [role="menuitemradio"] {
+[data-model-menu] [role="menuitemradio"] {
   background: none;
   border: 0;
   border-left: 2px solid #0000;
@@ -667,32 +667,32 @@ body[data-ds-dark-theme] [role="menu"][class$="_menu"]:has([class$="_groupTitle"
   padding: 6px 8px;
 }
 
-[role="menu"][class$="_menu"]:has([role="menuitemradio"] [class$="_modelName"]) [role="menuitemradio"]:is(:hover, :focus-visible) {
+[data-model-menu] [role="menuitemradio"]:is(:hover, :focus-visible) {
   border-left-color: color-mix(in srgb, var(--orca-blue) 48%, transparent);
   background: color-mix(in srgb, var(--orca-blue) 7%, transparent);
 }
 
-[role="menu"][class$="_menu"]:has([role="menuitemradio"] [class$="_modelName"]) [role="menuitemradio"][aria-checked="true"] {
+[data-model-menu] [role="menuitemradio"][aria-checked="true"] {
   border-left-color: var(--orca-blue);
   background: linear-gradient(90deg, color-mix(in srgb, var(--orca-blue) 16%, transparent), transparent 74%);
   color: var(--orca-blue);
 }
 
-[role="menu"][class$="_menu"]:has([role="menuitemradio"] [class$="_modelName"]) [role="menuitemradio"] [class$="_modelName"] {
+[data-model-menu] [role="menuitemradio"] > span:first-child {
   letter-spacing: .01em;
   font: 600 12px / 1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
-[role="menu"][class$="_menu"]:has([role="menuitemradio"] [class$="_modelName"]) [role="menuitemradio"] [class$="_description"] {
+[data-model-menu] [role="menuitemradio"] > span:first-child {
   margin-top: 2px;
   font-size: 11px;
 }
 
-[role="menu"][class$="_menu"]:has([role="menuitemradio"] [class$="_modelName"]) [role="menuitemradio"][aria-checked="true"] [class$="_check"] > svg {
+[data-model-menu] [role="menuitemradio"][aria-checked="true"] > span:last-child > svg {
   display: none;
 }
 
-[role="menu"][class$="_menu"]:has([role="menuitemradio"] [class$="_modelName"]) [role="menuitemradio"][aria-checked="true"] [class$="_check"]:before {
+[data-model-menu] [role="menuitemradio"][aria-checked="true"] > span:last-child:before {
   content: "";
   clip-path: polygon(0 0, 100% 0, 100% 100%, 58% 100%, 58% 42%, 0 42%);
   background: currentColor;
@@ -701,16 +701,16 @@ body[data-ds-dark-theme] [role="menu"][class$="_menu"]:has([class$="_groupTitle"
   height: 7px;
 }
 
-[role="menu"][class$="_menu"]:has([class$="_cell"]) [role="menuitem"] {
+[data-model-menu] [role="menuitem"] {
   border-radius: 0;
 }
 
-[role="menu"][class$="_menu"]:has([class$="_cell"]) [class$="_cell"] {
+[data-model-menu] [role="menuitem"] {
   border-left: 2px solid #0000;
   min-height: 40px;
 }
 
-[role="menu"][class$="_menu"]:has([class$="_cell"]) [class$="_cell"]:hover {
+[data-model-menu] [role="menuitem"]:hover {
   border-left-color: color-mix(in srgb, var(--orca-blue) 48%, transparent);
   background: color-mix(in srgb, var(--orca-blue) 7%, transparent);
 }
@@ -868,7 +868,7 @@ body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] > :first-child > nav {
    would drop the region by a second full stage and open a dead band under the
    list. Kept on the pane-level list, so it holds for a list whose rows carry
    no adapter-stamped part. */
-body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] > :first-child:has( > nav) [class*="regionArea"] {
+body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] > :first-child:has( > nav) div:has(> [data-slot="sidebar.workspaces"]) {
   margin-top: 0;
 }
 
@@ -1155,7 +1155,7 @@ body:not([data-orca-sidebar-wide]) [data-dsh-surface="sidebar"] > :first-child >
   transform: translate(-50%, -50%);
 }
 
-body:not([data-orca-sidebar-wide]) [data-dsh-surface="sidebar"] > :first-child, body:not([data-orca-sidebar-wide]) [data-dsh-surface="sidebar"] [class*="regionArea"], body:not([data-orca-sidebar-wide]) [data-dsh-surface="sidebar"] [class*="sectionHeader"], body:not([data-orca-sidebar-wide]) [data-dsh-surface="sidebar"] [class*="headerActions"] {
+body:not([data-orca-sidebar-wide]) [data-dsh-surface="sidebar"] > :first-child, body:not([data-orca-sidebar-wide]) [data-dsh-surface="sidebar"] div:has(> [data-slot="sidebar.workspaces"]), body:not([data-orca-sidebar-wide]) [data-dsh-surface="sidebar"] [data-sidebar-workspace-header], body:not([data-orca-sidebar-wide]) [data-dsh-surface="sidebar"] [data-sidebar-workspace-header] > div {
   overflow: visible;
 }
 
@@ -1182,7 +1182,7 @@ body[data-orca-sidebar-wide] :is([data-pane="sidebar"], [data-dsh-surface="sideb
   transform: translateY(-50%);
 }
 
-body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] [class*="regionArea"] {
+body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] div:has(> [data-slot="sidebar.workspaces"]) {
   isolation: isolate;
   margin-top: calc(var(--orca-stage, 300px) - 120px);
   border-top: 1px solid var(--orca-line);
@@ -1190,7 +1190,7 @@ body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] [class*="regionArea"] 
   background: none;
 }
 
-body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] [class*="regionArea"]:before {
+body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] div:has(> [data-slot="sidebar.workspaces"]):before {
   z-index: -1;
   content: "";
   pointer-events: none;
@@ -1217,7 +1217,7 @@ body[data-ds-dark-theme][data-orca-sidebar-wide] :is([data-pane="sidebar"], [dat
   text-shadow: 0 1px 1px #0009;
 }
 
-body[data-ds-dark-theme][data-orca-sidebar-wide] [data-dsh-surface="sidebar"] [class*="regionArea"]:before {
+body[data-ds-dark-theme][data-orca-sidebar-wide] [data-dsh-surface="sidebar"] div:has(> [data-slot="sidebar.workspaces"]):before {
   background: #0a0f17e0;
 }
 
@@ -1541,11 +1541,11 @@ button:hover:not(:disabled), [role="button"]:hover {
   caret-color: var(--orca-question-focus);
 }
 
-[data-question-key] [class*="_card"], [data-plan-review-key] [class*="_card"], [data-approval-key] [class*="_card"], [data-testid="todo-panel"], [data-question-key] [class*="_number"], [data-question-key] [class*="_customRow"], [data-question-key] [class*="_badge"], [data-plan-review-key] [class*="_dot"], [data-approval-key] [class*="_dot"], [data-dsh-part="queue-dock"] [class*="_panel"], [data-dsh-part="queue-dock"] [class*="_row"], [data-composer-card] [class*="_notice"], [data-composer-card] [class*="_chip"], [data-composer-card] [class*="_hlSegment"], [data-composer-card] [class*="_pending"], [data-composer-card] [class*="_panel"], [data-composer-card] [class*="_bar"], [data-composer-card] [class*="_segment"], [data-composer-card] [class*="_swatch"], [data-question-key] [class*="_checkbox"]:before {
+[data-question-key] > section, [data-plan-review-key] > section, [data-approval-key] > div:first-child, [data-testid="todo-panel"], [data-question-key] :is(button[role="radio"], button[role="checkbox"]) > span[aria-hidden="true"], [data-question-key] div:has(> div > textarea), [data-question-key] [data-option-line] > span + span, [data-plan-review-key] [data-state], [data-approval-key] [data-state], [data-dsh-part="queue-dock"] > div, [data-dsh-part="queue-dock"] li, [data-composer-card] :is([role="status"], [role="alert"]), [data-composer-card] :is([data-composer-chip], [data-decoration="chip"]), [data-composer-card] :is([data-composer-command], [data-composer-quote]), [data-composer-card] [aria-busy="true"], [data-composer-card] [data-composer-overlay], [data-composer-card] [role="dialog"] > div:nth-child(2), [data-composer-card] [data-composer-dock], [data-composer-card] [role="dialog"] > div:nth-child(2) > div, [data-composer-card] [role="dialog"] dt > span[aria-hidden="true"], [data-question-key] span[aria-hidden="true"]:before {
   border-radius: 0 !important;
 }
 
-body[data-ds-dark-theme] [data-question-key] [class*="_badge"] {
+body[data-ds-dark-theme] [data-question-key] [data-option-line] > span + span {
   background: var(--dsw-specific-sidebar-nav-item-active-accent);
   color: var(--dsw-alias-brand-primary-invert);
 }
@@ -1842,7 +1842,7 @@ body[data-orca-sidebar-wide] .orca-ch-pricingLight:hover .orca-ch-pricingTooltip
    so these rules were matching nothing -- the headline rendered in the shell's
    own 26px/500 face with no skin styling and no terminal caret. Address the
    text span itself; :not() keeps the caret off the preview badge. */
-[data-phase="hero"] :is([class*="headlineText"], [class*="titleGroup"] > span:first-child) {
+[data-phase="hero"] :is([data-slot="conversation.hero.headline"], [data-slot-children="conversation.hero.headline"]) {
   min-width: 8.2em;
   color: var(--orca-ink);
   letter-spacing: .04em;
@@ -1854,7 +1854,7 @@ body[data-orca-sidebar-wide] .orca-ch-pricingLight:hover .orca-ch-pricingTooltip
   display: inline-block;
 }
 
-[data-phase="hero"] :is([class*="headlineText"], [class*="titleGroup"] > span:first-child):after {
+[data-phase="hero"] :is([data-slot="conversation.hero.headline"], [data-slot-children="conversation.hero.headline"]):after {
   content: "";
   background: var(--orca-blue);
   width: 9px;
@@ -1865,7 +1865,7 @@ body[data-orca-sidebar-wide] .orca-ch-pricingLight:hover .orca-ch-pricingTooltip
   display: inline-block;
 }
 
-[data-phase="hero"] [class*="previewBadge"] {
+[data-phase="hero"] :is([data-slot="conversation.hero.headline"], [data-slot-children="conversation.hero.headline"]) ~ span {
   border: 1px solid var(--orca-line);
   color: var(--orca-muted);
   background: var(--orca-surface);
@@ -1876,7 +1876,7 @@ body[data-orca-sidebar-wide] .orca-ch-pricingLight:hover .orca-ch-pricingTooltip
   font-size: 9px;
 }
 
-[data-phase="hero"] [class*="heroGlow"] ellipse {
+[data-phase="hero"] :is([data-slot="conversation.hero.brand.mark"], [data-slot-children="conversation.hero.brand.mark"]) ellipse {
   fill: var(--orca-blue);
   fill-opacity: .06;
 }
@@ -1891,7 +1891,7 @@ body[data-orca-sidebar-wide] .orca-ch-pricingLight:hover .orca-ch-pricingTooltip
   container: orca-ch-orca-composer / inline-size;
 }
 
-[data-composer-card][class*="cardWorkspaceTrigger"]:after {
+[data-composer-card]:has([data-input-scroll] [aria-haspopup="menu"]):after {
   content: none;
   -webkit-mask: none;
   mask: none;
@@ -1906,7 +1906,7 @@ body[data-orca-sidebar-wide] .orca-ch-pricingLight:hover .orca-ch-pricingTooltip
   box-shadow: var(--orca-shadow), 0 0 0 3px color-mix(in srgb, var(--orca-blue) 10%, transparent);
 }
 
-[data-composer-card]:not([class*="cardWorkspaceTrigger"]):before, [data-composer-card]:not([class*="cardWorkspaceTrigger"]):after {
+[data-composer-card]:not(:has([data-input-scroll] [aria-haspopup="menu"])):before, [data-composer-card]:not(:has([data-input-scroll] [aria-haspopup="menu"])):after {
   z-index: 5;
   content: "";
   border: 1px solid color-mix(in srgb, var(--orca-graphite) 46%, transparent);
@@ -1917,12 +1917,12 @@ body[data-orca-sidebar-wide] .orca-ch-pricingLight:hover .orca-ch-pricingTooltip
   bottom: 22%;
 }
 
-[data-composer-card]:not([class*="cardWorkspaceTrigger"]):before {
+[data-composer-card]:not(:has([data-input-scroll] [aria-haspopup="menu"])):before {
   border-right: 0;
   left: -10px;
 }
 
-[data-composer-card]:not([class*="cardWorkspaceTrigger"]):after {
+[data-composer-card]:not(:has([data-input-scroll] [aria-haspopup="menu"])):after {
   border-left: 0;
   right: -10px;
 }
@@ -1952,7 +1952,7 @@ body[data-orca-sidebar-wide] .orca-ch-pricingLight:hover .orca-ch-pricingTooltip
   right: -16px;
 }
 
-body[data-ds-dark-theme] [data-composer-card]:not([class*="cardWorkspaceTrigger"]):before, body[data-ds-dark-theme] [data-composer-card]:not([class*="cardWorkspaceTrigger"]):after {
+body[data-ds-dark-theme] [data-composer-card]:not(:has([data-input-scroll] [aria-haspopup="menu"])):before, body[data-ds-dark-theme] [data-composer-card]:not(:has([data-input-scroll] [aria-haspopup="menu"])):after {
   border-color: color-mix(in srgb, var(--orca-graphite) 34%, transparent);
 }
 
@@ -2015,22 +2015,22 @@ body[data-orca-composer-handle-dragging] {
   animation: .3s cubic-bezier(.16, 1, .3, 1) both orca-ch-orcaComposerManualRestore;
 }
 
-[data-composer-card] :is([class*="triggerLabel"], [class*="triggerEffort"]) {
+[data-composer-card] :is(button[aria-haspopup="menu"] > span:nth-child(2)) {
   display: block !important;
 }
 
 @container orca-ch-orca-composer (width <= 260px) {
-  [data-composer-card] :is([class*="triggerLabel"], [class*="triggerEffort"]) {
+  [data-composer-card] :is(button[aria-haspopup="menu"] > span:nth-child(2)) {
     display: none !important;
   }
 
-  [data-composer-card] :is([class*="_row"], [class*="_tools"], [class*="_modes"], [class*="_trailing"]) {
+  :is([data-composer-card] > div:last-of-type, [data-composer-card] > div:last-of-type > div:first-of-type, [data-composer-card] > div:last-of-type > div:first-of-type > div:first-of-type, [data-composer-card] > div:last-of-type > div:last-of-type) {
     gap: 2px;
   }
 }
 
 @container orca-ch-orca-composer (width <= 200px) {
-  [data-composer-card] [class*="_row"] {
+  [data-composer-card] > div:last-of-type {
     justify-content: center;
     padding-inline: 4px;
   }
@@ -2256,7 +2256,7 @@ body[data-orca-scene="hero"] .orca-ch-standby {
     display: none;
   }
 
-  body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] [class*="regionArea"] {
+  body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] div:has(> [data-slot="sidebar.workspaces"]) {
     backdrop-filter: none;
     background: none;
     border-top: none;
@@ -2280,7 +2280,7 @@ body[data-orca-scene="hero"] .orca-ch-standby {
     pointer-events: none;
   }
 
-  body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] [class*="regionArea"]:before, .orca-ch-spine, .orca-ch-signalChip, .orca-ch-statusCharacter, .orca-ch-pricingLight, body[data-orca-scene="hero"] .orca-ch-standby {
+  body[data-orca-sidebar-wide] [data-dsh-surface="sidebar"] div:has(> [data-slot="sidebar.workspaces"]):before, .orca-ch-spine, .orca-ch-signalChip, .orca-ch-statusCharacter, .orca-ch-pricingLight, body[data-orca-scene="hero"] .orca-ch-standby {
     display: none;
   }
 }
@@ -2290,7 +2290,7 @@ body[data-orca-scene="hero"] .orca-ch-standby {
     transition: none;
   }
 
-  [data-orca-logo-row]:after, .orca-ch-signalDot, [data-orca-link-icon="spinner"] [data-orca-link-spinner-seq], [data-orca-link-icon="todo-progress"] [data-orca-link-todo-progress-cell], body[data-orca-settings-open] [data-dsh-surface="settings"]:before, body[data-orca-settings-open] [data-dsh-surface="settings"], body[data-orca-settings-open] [data-dsh-surface="settings"]:before, body[data-orca-settings-open] [data-dsh-surface="settings"]:after, [data-phase="hero"] :is([class*="headlineText"], [class*="titleGroup"] > span:first-child):after, [data-composer-seat][data-orca-composer-entering], [data-orca-composer-ghost], [data-composer-seat][data-orca-composer-restoring], [data-orca-composer-restore] {
+  [data-orca-logo-row]:after, .orca-ch-signalDot, [data-orca-link-icon="spinner"] [data-orca-link-spinner-seq], [data-orca-link-icon="todo-progress"] [data-orca-link-todo-progress-cell], body[data-orca-settings-open] [data-dsh-surface="settings"]:before, body[data-orca-settings-open] [data-dsh-surface="settings"], body[data-orca-settings-open] [data-dsh-surface="settings"]:before, body[data-orca-settings-open] [data-dsh-surface="settings"]:after, [data-phase="hero"] :is([data-slot="conversation.hero.headline"], [data-slot-children="conversation.hero.headline"]):after, [data-composer-seat][data-orca-composer-entering], [data-orca-composer-ghost], [data-composer-seat][data-orca-composer-restoring], [data-orca-composer-restore] {
     animation: none;
   }
 
@@ -2336,11 +2336,11 @@ body[data-ds-dark-theme][data-orca-lamp="flicker"] [data-dsh-surface="sidebar"] 
   animation: 1s cubic-bezier(.4, 0, .2, 1) both orca-ch-orcaLampFlicker;
 }
 
-[data-dsh-surface="settings"] [class$="_cardId"] {
+[data-dsh-surface="settings"] code[title] {
   color: var(--orca-graphite);
 }
 
-body[data-ds-dark-theme] [data-dsh-surface="settings"] [class$="_cardId"] {
+body[data-ds-dark-theme] [data-dsh-surface="settings"] code[title] {
   color: var(--orca-muted);
 }
 

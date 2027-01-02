@@ -214,13 +214,13 @@ body[data-verdandi-modal-open] [data-pane="sidebar"]:has([data-slot="sidebar.set
    Without this, a white block appears in the sidebar's top-left area on darwin.
    Also force the new-session button and brand area to use our skin background
    regardless of whether hooks managed to stamp data-verdandi-new-session. */
-[data-platform="darwin"] [data-pane="sidebar"] [class*="newSession"],
+[data-platform="darwin"] [data-pane="sidebar"] [data-dsh-part="new-session"],
 [data-platform="darwin"] [data-pane="sidebar"] [data-verdandi-new-session] {
   background: var(--vd-art-invitation-lace) center / 100% 100% no-repeat, linear-gradient(180deg, #fffdf9, #f5eae2) !important;
   color: var(--vd-crimson-deep) !important;
 }
 
-[data-platform="darwin"] [data-pane="sidebar"] [class*="newSession"]:hover,
+[data-platform="darwin"] [data-pane="sidebar"] [data-dsh-part="new-session"]:hover,
 [data-platform="darwin"] [data-pane="sidebar"] [data-verdandi-new-session]:hover {
   filter: brightness(1.03);
 }
@@ -228,8 +228,8 @@ body[data-verdandi-modal-open] [data-pane="sidebar"]:has([data-slot="sidebar.set
 /* [darwin fix] The brand element is a <span> on macOS (no aria-label, no <button>),
    so our button[aria-label="新建会话"] rules never match it. Give it skin-appropriate
    styling via the class-name hook instead. */
-[data-pane="sidebar"] [class*="_brand"],
-[data-pane="sidebar"] [class*="_brandIdentity"] {
+[data-pane="sidebar"] [data-window-drag] > :has(> span > [data-slot="sidebar.brand.mark"]),
+[data-pane="sidebar"] span:has(> span > [data-slot="sidebar.brand.name"]) {
   color: var(--vd-gold);
 }
 
@@ -364,7 +364,8 @@ body[data-verdandi-modal-open] [data-pane="sidebar"]:has([data-slot="sidebar.set
   position: relative;
 }
 
-[data-pane="sidebar"] [class~="cm-bal-err"], [data-pane="sidebar"] [class~="cm-bal-err"] * {
+[data-pane="sidebar"] [role="alert"],
+[data-pane="sidebar"] [role="alert"] * {
   text-shadow: 0 1px 2px #340713b3;
   color: #fff1d6 !important;
 }
@@ -827,11 +828,10 @@ body[data-ds-dark-theme] .vd-characterFigure {
    0-3-0 and beats a 0-2-0 title-row rule. Same-specificity-later is not something a
    skin may rely on across host versions, so the lift is spelled out at 0-3-0 or
    above, and matched structurally (`:has([aria-haspopup])`) as well as by class. */
-[data-verdandi-header] > [class*="_titleRow"],
+[data-verdandi-header] > div:not([data-slot]):not([data-conversation-header-leading]),
 [data-verdandi-header] > :has([aria-haspopup]),
-[data-verdandi-header] [data-slot="conversation.session.header"] > [class*="_titleRow"],
-[data-verdandi-header] [data-slot="conversation.session.header"] > :has([aria-haspopup]),
-[data-verdandi-header] [class*="_titleRow"]:has([aria-haspopup]) {
+[data-verdandi-header] [data-slot="conversation.session.header"] > div:first-child,
+[data-verdandi-header] [data-slot="conversation.session.header"] > :has([aria-haspopup]) {
   z-index: 5;
   letter-spacing: .012em;
   font-family: Georgia, Noto Serif SC, Songti SC, serif;
@@ -957,7 +957,7 @@ body[data-ds-dark-theme] [data-verdandi-header] :is(div, span):has(> button + bu
   position: relative;
 }
 
-[data-pane="conversation"] [class*="_openError"] {
+[data-pane="conversation"] [data-chat-flow] > div[role="alert"] {
   overflow-wrap: anywhere;
   border: 1px solid #8e243847;
   border-left: 4px solid var(--vd-crimson);
@@ -970,13 +970,13 @@ body[data-ds-dark-theme] [data-verdandi-header] :is(div, span):has(> button + bu
   color: var(--vd-crimson-deep) !important;
 }
 
-body[data-ds-dark-theme] [data-pane="conversation"] [class*="_openError"] {
+body[data-ds-dark-theme] [data-pane="conversation"] [data-chat-flow] > div[role="alert"] {
   background: #2b191ff2;
   border-color: #e19aa959 #e19aa959 #e19aa959 #d5788b;
   color: #ffd9df !important;
 }
 
-[data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg) {
+[data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg) {
   color: var(--vd-ink);
   background: color-mix(in srgb, var(--vd-paper-solid) 91%, transparent);
   border: 1px solid color-mix(in srgb, var(--vd-gold) 44%, transparent);
@@ -989,7 +989,7 @@ body[data-ds-dark-theme] [data-pane="conversation"] [class*="_openError"] {
   box-shadow: 0 8px 24px #3e111d14;
 }
 
-[data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg):before {
+[data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg):before {
   content: "";
   border: 1px solid color-mix(in srgb, var(--vd-gold) 32%, transparent);
   pointer-events: none;
@@ -998,7 +998,7 @@ body[data-ds-dark-theme] [data-pane="conversation"] [class*="_openError"] {
   inset: 5px;
 }
 
-[data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg):after {
+[data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg):after {
   content: "";
   background: var(--vd-crimson);
   width: 78px;
@@ -1012,13 +1012,13 @@ body[data-ds-dark-theme] [data-pane="conversation"] [class*="_openError"] {
   right: 7px;
 }
 
-[data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg):has( > [data-verdandi-decoration="assistant-avatar"]) {
+[data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg):has( > [data-verdandi-decoration="assistant-avatar"]) {
   margin-left: 0;
   position: relative;
   overflow: visible;
 }
 
-[data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg) > [data-verdandi-decoration="assistant-avatar"] {
+[data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg) > [data-verdandi-decoration="assistant-avatar"] {
   z-index: 2;
   background: var(--vd-art-vow-avatar-frame) center / contain no-repeat, var(--vd-art-wedding-avatar) center 29% / 78% auto no-repeat, radial-gradient(circle, #fffdfb 0 55%, #fffdfb2e 57%, transparent 59%);
   filter: drop-shadow(0 3px 5px #42121f33);
@@ -1031,7 +1031,7 @@ body[data-ds-dark-theme] [data-pane="conversation"] [class*="_openError"] {
   left: -60px;
 }
 
-[data-slot="conversation.chat.node"] > [class*="_userRow"] {
+[data-slot="conversation.chat.node"] > div:has([data-message-bubble]) {
   color: var(--vd-ink);
   box-shadow: none;
   backdrop-filter: none;
@@ -1040,7 +1040,7 @@ body[data-ds-dark-theme] [data-pane="conversation"] [class*="_openError"] {
   border: 0 !important;
 }
 
-[data-slot="conversation.chat.node"] > [class*="_userRow"] [class*="_bubble"] {
+[data-slot="conversation.chat.node"] > div:has([data-message-bubble]) [data-message-bubble] {
   color: var(--vd-ink);
   border: 1px solid color-mix(in srgb, var(--vd-crimson) 26%, var(--vd-gold) 22%);
   border-right: 3px solid var(--vd-crimson);
@@ -1051,13 +1051,14 @@ body[data-ds-dark-theme] [data-pane="conversation"] [class*="_openError"] {
   background: linear-gradient(90deg, #fffdfbf5, #faedf0f0) !important;
 }
 
-body[data-ds-dark-theme] [data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg), body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRow"] [class*="_bubble"] {
+body[data-ds-dark-theme] [data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg),
+body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > div:has([data-message-bubble]) [data-message-bubble] {
   color: var(--vd-ink);
   background: color-mix(in srgb, var(--vd-paper-solid) 88%, transparent);
   border-color: color-mix(in srgb, var(--vd-gold) 35%, transparent);
 }
 
-body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRow"] [class*="_bubble"] {
+body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > div:has([data-message-bubble]) [data-message-bubble] {
   color: #f7ecef;
   border-color: color-mix(in srgb, var(--vd-gold) 46%, transparent);
   border-right-color: #d5788b;
@@ -1070,7 +1071,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
    a borderless message; here the message is a paper card, and the bleed reads as
    content escaping the card. Keep the wrapper inside the card and let the cells
    wrap the way a narrower table does, so the gold border always contains it. */
-[data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg) [class*="md-table-wide"] {
+[data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg) .md-table-wide {
   width: 100%;
   max-width: 100%;
   margin-left: 0;
@@ -1079,7 +1080,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
   overflow-x: auto;
 }
 
-[data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg) [class*="md-table-wide"] > table {
+[data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg) .md-table-wide > table {
   width: 100%;
   max-width: 100%;
 }
@@ -1099,7 +1100,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
   padding-block: 0;
 }
 
-[data-slot="conversation.chat.node"] :is([class*="_callRow"], [class*="_retryRow"]) {
+[data-slot="conversation.chat.node"] :is([data-chat-call-id], [data-retry-row] [data-disclosure-row]) {
   border: 1px solid #e6d5a96b;
   border-left: 3px solid var(--vd-gold);
   box-sizing: border-box;
@@ -1139,7 +1140,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
    square so the control sits flush on the lane edge, the trailing side takes the
    same 6px as the other row chips, and the top/bottom rules are dropped so the
    fill meets the panel's border lines instead of doubling them one pixel inside. */
-[data-pane="conversation"] :is([aria-label="轨迹时间线"], [aria-label="Trajectory timeline"]) :is([aria-label="加载更早的历史"], [aria-label="Load earlier history"], [class*="earlierHistory"]) {
+[data-pane="conversation"] :is([aria-label="轨迹时间线"], [aria-label="Trajectory timeline"]) :is([aria-label="加载更早的历史"], [aria-label="Load earlier history"], [data-earlier-history]) {
   border-top: 0;
   border-bottom: 0;
   border-radius: 0 6px 6px 0;
@@ -1172,7 +1173,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
    instead, and the context notice is marked at runtime because its row root is
    bare (`XrJvXW_root`) with only the disclosure's two semantic attributes as a
    stable hook. */
-[data-pane="conversation"] :is([data-verdandi-slip], [class*="_turnErrorRow"], [class*="_compactionRow"]) {
+[data-pane="conversation"] :is([data-verdandi-slip], div[role="status"], div:has(> button[data-compaction-seq])) {
   box-sizing: border-box;
   background: var(--vd-slip);
   border: 1px solid var(--vd-slip-line);
@@ -1188,24 +1189,24 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
   color: var(--vd-ink) !important;
 }
 
-[data-pane="conversation"] [class*="_turnErrorRow"] {
+[data-pane="conversation"] div[role="status"] {
   border-left: 3px solid var(--vd-danger);
   padding-left: 10px;
 }
 
-[data-pane="conversation"] [class*="_turnErrorRow"]:has([class*="_maxTokensTitle"]) {
+[data-pane="conversation"] div[role="status"]:has(> [data-state="warning"]) {
   border-left-color: var(--vd-warn);
 }
 
-[data-pane="conversation"] [class*="_turnErrorRow"] [class*="_turnErrorTitle"] {
+[data-pane="conversation"] div[role="status"]:has(> [data-state="error"]) > div > span:first-child {
   color: var(--vd-danger) !important;
 }
 
-[data-pane="conversation"] [class*="_turnErrorRow"] [class*="_maxTokensTitle"] {
+[data-pane="conversation"] div[role="status"]:has(> [data-state="warning"]) > div > span:first-child {
   color: var(--vd-warn) !important;
 }
 
-[data-pane="conversation"] [class*="_turnErrorRow"] [class*="_turnErrorCode"] {
+[data-pane="conversation"] div[role="status"] button[aria-controls] + div > div:first-child {
   color: var(--vd-danger);
   letter-spacing: .06em;
   background: color-mix(in srgb, var(--vd-danger) 12%, transparent);
@@ -1236,7 +1237,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
    the live status into a node of its own (`[data-chat-running]`), so the rule and
    the marker it rode are gone — see the running-status note below. */
 
-[data-pane="conversation"] [data-turn-process] [class*="_label"] {
+[data-pane="conversation"] [data-turn-process] > span:first-child {
   position: relative;
   padding: 1px 18px 1px 10px;
   /* The turn-process row is the chapter that may fold many step groups inside
@@ -1266,7 +1267,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
    could not tell folded from expanded. The arrow reads in full ink on a soft
    gold badge with a slightly heavier stroke and a paint-level scale; the box
    stays 14px, so nothing around it moves. */
-[data-pane="conversation"] [data-turn-process] [class*="_chevron"] {
+[data-pane="conversation"] [data-turn-process] > svg {
   /* A paper disc inside a gold ring, matching the chapter pill's own ring
      grammar. The arrow stays ink-dark in both themes — dark-on-paper reads
      at ~12:1, and colouring it per-theme put near-white ink on gold in dark
@@ -1285,11 +1286,11 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
 /* Hover feedback is the ring brightening to full strength — no colour
    inversion anywhere, so nothing can blend into anything. Scoped to the
    whole chapter pill, which is the click target. */
-[data-pane="conversation"] [data-turn-process]:hover [class*="_chevron"] {
+[data-pane="conversation"] [data-turn-process]:hover > svg {
   box-shadow: 0 0 0 2px var(--vd-gold);
 }
 
-[data-pane="conversation"] [data-turn-process] [class*="_chevron"] path {
+[data-pane="conversation"] [data-turn-process] > svg path {
   stroke-width: 1.4px;
 }
 
@@ -1298,7 +1299,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
   border-bottom-color: var(--vd-gold);
 }
 
-[data-pane="conversation"] [data-turn-process]:hover [class*="_label"] {
+[data-pane="conversation"] [data-turn-process]:hover > span:first-child {
   color: var(--vd-ink);
 }
 
@@ -1349,7 +1350,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
   margin-top: 4px;
 }
 
-[data-pane="conversation"] [data-step-process-body] > [class*="_content"] > * + * {
+[data-pane="conversation"] [data-step-process-body] > [data-step-process-content] > * + * {
   margin-top: 7px;
 }
 
@@ -1361,7 +1362,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
    `data-turn-tail` and `data-actions-reveal` on the same element and nests the
    row below it, so the anchor is a descendant and `:has([class*="_time"])` picks
    the clock-bearing row out of the other action rows. Paint only, throughout. */
-[data-pane="conversation"] [data-turn-tail] [class*="_actions"]:has([class*="_time"]) {
+[data-pane="conversation"] [data-turn-tail] [data-clock]:has(> span) {
   position: relative;
   /* Constant, hover-independent padding: the host's own is 0 and the clock
      hugged the pill's round edge. Padding moves the content within the
@@ -1378,11 +1379,11 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
   --dsw-alias-label-caption: var(--vd-ink-meta);
 }
 
-[data-pane="conversation"] [data-turn-tail] [class*="_actions"] button {
+[data-pane="conversation"] [data-turn-tail] [data-clock] button {
   color: var(--vd-ink-meta);
 }
 
-[data-pane="conversation"] [data-turn-tail] [class*="_actions"] button:hover {
+[data-pane="conversation"] [data-turn-tail] [data-clock] button:hover {
   color: var(--vd-ink);
   background: color-mix(in srgb, var(--vd-gold) 24%, transparent);
 }
@@ -1425,8 +1426,8 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
    over the transcript covered live conversation. The copy icon with its gold
    hover tint is self-explanatory, so the bubble is simply not rendered: the
    jitter mechanism and the overlay die with it. */
-[data-pane="conversation"] [data-clock="start"] [class*="_bubble"],
-[data-pane="conversation"] [data-turn-tail] [class*="_actions"] [class*="_bubble"] {
+[data-pane="conversation"] [data-clock="start"] [role="tooltip"],
+[data-pane="conversation"] [data-turn-tail] [data-clock] [role="tooltip"] {
   display: none;
 }
 
@@ -1458,25 +1459,25 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
    the unloaded ones stay fainter, and the current turn takes the brand colour
    (crimson in light, gold in dark). Paint only: the marks keep the host's 10px
    hit boxes and the scroller's behaviour. */
-[data-slot="conversation.view"] nav:has([class*="_marks"]) {
+[data-slot="conversation.view"] nav:has(button[data-index]) {
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--vd-slip) 62%, transparent) 42%);
   border-radius: 10px 0 0 10px;
 }
 
-[data-slot="conversation.view"] nav [class*="_mark"]::before {
+[data-slot="conversation.view"] nav button[data-index]::before {
   background: color-mix(in srgb, var(--vd-ink) 58%, transparent);
 }
 
-[data-slot="conversation.view"] nav [class*="_markUnloaded"]::before {
+[data-slot="conversation.view"] nav button[data-index]:is([aria-label*="加载并"], [aria-label*="Load and"], [aria-label*="読み込んで"], [aria-label*="Cargar e ir"], [aria-label*="Charger et aller"], [aria-label*=" laden und"], [aria-label^="Загрузить"], [aria-label*="Carregar e ir"])::before {
   background: color-mix(in srgb, var(--vd-ink) 26%, transparent);
 }
 
-[data-slot="conversation.view"] nav [class*="_markActive"]::before,
-[data-slot="conversation.view"] nav [class*="_markPreview"]::before {
+[data-slot="conversation.view"] nav button[data-index][aria-current="true"]::before,
+[data-slot="conversation.view"] nav button[data-index][aria-describedby]:not([aria-current="true"])::before {
   background: var(--dsw-alias-brand-primary);
 }
 
-[data-pane="conversation"] :is([class*="_heroWorkspaceRow"], [class*="_workspaceRow"]) :is(button, [role="button"]) {
+[data-pane="conversation"] div:has(> button[aria-haspopup="menu"]) :is(button, [role="button"]) {
   background: var(--vd-slip);
   border: 1px solid var(--vd-slip-line);
   min-height: 28px;
@@ -1490,7 +1491,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
   color: var(--vd-ink) !important;
 }
 
-[data-pane="conversation"] :is([class*="_heroWorkspaceRow"], [class*="_workspaceRow"]) :is(button, [role="button"]):hover {
+[data-pane="conversation"] div:has(> button[aria-haspopup="menu"]) :is(button, [role="button"]):hover {
   border-color: var(--vd-gold);
 }
 
@@ -1500,13 +1501,14 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
    docs/design/verdandi-white-vow.md §15.7. */
 
 @supports not (backdrop-filter: blur(4px)) {
-  [data-pane="conversation"] :is([data-verdandi-slip], [data-turn-process], [data-turn-tail] [class*="_actions"]:has([class*="_time"]), [data-clock="start"], [data-turn-trigger], [class*="_turnErrorRow"], [class*="_compactionRow"]), [data-pane="conversation"] :is([class*="_heroWorkspaceRow"], [class*="_workspaceRow"]) :is(button, [role="button"]) {
+  [data-pane="conversation"] :is([data-verdandi-slip], [data-turn-process], [data-turn-tail] [data-clock]:has(> span), [data-clock="start"], [data-turn-trigger], div[role="status"], div:has(> button[data-compaction-seq])),
+[data-pane="conversation"] div:has(> button[aria-haspopup="menu"]) :is(button, [role="button"]) {
     background: var(--vd-slip-solid);
   }
 }
 
 @media (prefers-contrast: more) {
-  [data-pane="conversation"] :is([data-verdandi-slip], [data-turn-process], [data-turn-tail] [class*="_actions"]:has([class*="_time"]), [data-clock="start"], [data-turn-trigger], [class*="_turnErrorRow"], [class*="_compactionRow"]) {
+  [data-pane="conversation"] :is([data-verdandi-slip], [data-turn-process], [data-turn-tail] [data-clock]:has(> span), [data-clock="start"], [data-turn-trigger], div[role="status"], div:has(> button[data-compaction-seq])) {
     background: var(--vd-slip-solid);
     border-color: var(--vd-line-strong);
     backdrop-filter: none;
@@ -1524,7 +1526,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
     --vd-stage-veil-hero: #120b0f4d;
   }
 
-  [data-pane="conversation"] :is([class*="_heroWorkspaceRow"], [class*="_workspaceRow"]) :is(button, [role="button"]) {
+  [data-pane="conversation"] div:has(> button[aria-haspopup="menu"]) :is(button, [role="button"]) {
     background: var(--vd-slip-solid);
     border-color: var(--vd-line-strong);
     backdrop-filter: none;
@@ -1532,7 +1534,8 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
 }
 
 @media (forced-colors: active) {
-  [data-pane="conversation"] :is([data-verdandi-slip], [data-turn-process], [data-turn-tail] [class*="_actions"]:has([class*="_time"]), [class*="_turnErrorRow"], [class*="_compactionRow"]), [data-pane="conversation"] :is([class*="_heroWorkspaceRow"], [class*="_workspaceRow"]) :is(button, [role="button"]) {
+  [data-pane="conversation"] :is([data-verdandi-slip], [data-turn-process], [data-turn-tail] [data-clock]:has(> span), div[role="status"], div:has(> button[data-compaction-seq])),
+[data-pane="conversation"] div:has(> button[aria-haspopup="menu"]) :is(button, [role="button"]) {
     color: canvastext;
     box-shadow: none;
     background: canvas;
@@ -1558,7 +1561,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
 
 /* The turn-process label is the chapter rule's business; it only wants the
    host's halo off here. */
-[data-pane="conversation"] [data-turn-process] [class*="_label"] {
+[data-pane="conversation"] [data-turn-process] > span:first-child {
   text-shadow: none;
 }
 
@@ -1670,7 +1673,7 @@ body[data-ds-dark-theme] [data-slot="conversation.chat.node"] > [class*="_userRo
   }
 }
 
-[data-slot="conversation.chat.node"] :is([class*="_callRow"], [class*="_retryRow"]) [class*="_bodyWrap"] {
+[data-slot="conversation.chat.node"] :is([data-chat-call-id], [data-retry-row] [data-disclosure-row]) [data-disclosure-header] + div {
   color: var(--vd-ink);
   --dsw-alias-label-primary: var(--vd-ink);
   --dsw-alias-label-secondary: var(--vd-ink-meta);
@@ -2207,7 +2210,14 @@ body[data-ds-dark-theme] [data-slot="sidebar.settings"] [role="dialog"][aria-mod
 }
 
 @media (width <= 840px) {
-  [data-pane="sidebar"]:after, [data-verdandi-header] > [data-verdandi-decoration="header-vow-crest"], [data-verdandi-header] > [data-verdandi-decoration="header-bridal-corners"], [data-verdandi-header] > [data-verdandi-decoration="header-veil-corners"], [data-composer-card] > [data-verdandi-decoration="composer-bridal-corners"], [data-composer-card] > [data-verdandi-decoration="composer-veil-inner"], [data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg) > [data-verdandi-decoration="assistant-avatar"], [data-composer-card] > [data-verdandi-decoration^="hero-chibi-"] {
+  [data-pane="sidebar"]:after,
+[data-verdandi-header] > [data-verdandi-decoration="header-vow-crest"],
+[data-verdandi-header] > [data-verdandi-decoration="header-bridal-corners"],
+[data-verdandi-header] > [data-verdandi-decoration="header-veil-corners"],
+[data-composer-card] > [data-verdandi-decoration="composer-bridal-corners"],
+[data-composer-card] > [data-verdandi-decoration="composer-veil-inner"],
+[data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg) > [data-verdandi-decoration="assistant-avatar"],
+[data-composer-card] > [data-verdandi-decoration^="hero-chibi-"] {
     display: none;
   }
 
@@ -2215,7 +2225,7 @@ body[data-ds-dark-theme] [data-slot="sidebar.settings"] [role="dialog"][aria-mod
     display: none !important;
   }
 
-  [data-slot="conversation.chat.node"] [class*="_markdown"]:not(svg):has( > [data-verdandi-decoration="assistant-avatar"]) {
+  [data-slot="conversation.chat.node"] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):not(svg):has( > [data-verdandi-decoration="assistant-avatar"]) {
     margin-left: 0;
   }
 

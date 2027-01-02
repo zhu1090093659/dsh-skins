@@ -1,23 +1,23 @@
 /* Ink & Celadon · component styles · MIT
    The skin center scopes every selector to the selected skin.
    :where keeps inline code below the inverted user bubble in dark mode. */
-[class*='_markdown'] { font-family:'HarmonyOS Sans SC','Noto Sans SC','Source Han Sans SC','Microsoft YaHei',sans-serif; }
-[class*='_markdown'] p,
-[class*='_markdown'] li,
-[class*='_markdown'] h1,
-[class*='_markdown'] h2,
-[class*='_markdown'] h3,
-[class*='_markdown'] h4,
-[class*='_markdown'] h5,
-[class*='_markdown'] h6,
-[class*='_markdown'] td,
-[class*='_markdown'] th,
-[class*='_markdown'] blockquote { font-family:'HarmonyOS Sans SC','Noto Sans SC','Source Han Sans SC','Microsoft YaHei',sans-serif!important; }
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) { font-family:'HarmonyOS Sans SC','Noto Sans SC','Source Han Sans SC','Microsoft YaHei',sans-serif; }
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) p,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) li,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h1,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h2,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h3,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h4,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h5,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h6,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) td,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) th,
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) blockquote { font-family:'HarmonyOS Sans SC','Noto Sans SC','Source Han Sans SC','Microsoft YaHei',sans-serif!important; }
 
-[class*='_markdown'] { --dsw-alias-markdown-inline-code:#e9f5f3; }
-:where([class*='_markdown']) :not(pre)>code { color:#147a6e!important; }
-body[data-ds-dark-theme] [class*='_markdown'] { --dsw-alias-markdown-inline-code:rgba(95,190,175,0.12); }
-body[data-ds-dark-theme] :where([class*='_markdown']) :not(pre)>code { color:#7fd6c5!important; }
+:is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) { --dsw-alias-markdown-inline-code:#e9f5f3; }
+:where([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) :not(pre)>code { color:#147a6e!important; }
+body[data-ds-dark-theme] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) { --dsw-alias-markdown-inline-code:rgba(95,190,175,0.12); }
+body[data-ds-dark-theme] :where([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) :not(pre)>code { color:#7fd6c5!important; }
 
 a {
   color: #0e6e63;
@@ -35,8 +35,8 @@ body[data-ds-dark-theme] a:visited {
   color: #8cc5b8;
 }
 
-a[class*="_linkButton"][class*="_primary"],
-a[class*="_linkButton"][class*="_primary"]:visited {
+section:has([data-avatar-status]) a:last-of-type,
+section:has([data-avatar-status]) a:last-of-type:visited {
   color: var(--dsw-alias-label-primary-foreground);
 }
 
@@ -50,7 +50,7 @@ a[class*="_linkButton"][class*="_primary"]:visited {
 }
 
 /* Reversed user bubble. Override colors where Markdown consumes them. */
-[data-chat-flow-kind="user"] [class*="_bubble"] {
+[data-chat-flow-kind="user"] [data-message-bubble] {
   background: var(--ic-bubble-bg);
   color: var(--ic-bubble-fg);
 
@@ -64,24 +64,24 @@ a[class*="_linkButton"][class*="_primary"]:visited {
   --dsw-alias-link: var(--ic-bubble-link);
 }
 
-[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"],
-[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] p,
-[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] li,
-[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] h1,
-[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] h2,
-[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] h3,
-[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] h4,
-[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] blockquote,
-[data-chat-flow-kind="user"] [class*="_bubble"] [class*="_markdown"] strong {
+[data-chat-flow-kind="user"] [data-message-bubble] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]),
+[data-chat-flow-kind="user"] [data-message-bubble] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) p,
+[data-chat-flow-kind="user"] [data-message-bubble] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) li,
+[data-chat-flow-kind="user"] [data-message-bubble] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h1,
+[data-chat-flow-kind="user"] [data-message-bubble] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h2,
+[data-chat-flow-kind="user"] [data-message-bubble] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h3,
+[data-chat-flow-kind="user"] [data-message-bubble] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) h4,
+[data-chat-flow-kind="user"] [data-message-bubble] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) blockquote,
+[data-chat-flow-kind="user"] [data-message-bubble] :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) strong {
   color: var(--ic-bubble-fg);
 }
 
-[data-chat-flow-kind="user"] [class*="_bubble"] a,
-[data-chat-flow-kind="user"] [class*="_bubble"] a:visited {
+[data-chat-flow-kind="user"] [data-message-bubble] a,
+[data-chat-flow-kind="user"] [data-message-bubble] a:visited {
   color: var(--ic-bubble-link);
 }
 
-[data-chat-flow-kind="user"] [class*="_bubble"] :not(pre) > code {
+[data-chat-flow-kind="user"] [data-message-bubble] :not(pre) > code {
   background: var(--ic-bubble-code-bg);
   border-color: transparent;
   color: var(--ic-bubble-code-fg) !important;
@@ -222,13 +222,12 @@ body[data-ds-dark-theme] {
   margin-left: var(--ic-inset) !important;
   margin-right: 0 !important;
 }
-[data-queue-dock] [class*='_panel'] {
+[data-queue-dock] > div:first-child {
   margin-left: 0 !important;
   margin-right: auto !important;
 }
 
-[class*='lXshSW_root'],
-[class*='rK8Ova_root'] {
+[data-testid="todo-panel"] {
   margin-left: var(--ic-inset) !important;
   margin-right: 0 !important;
 }

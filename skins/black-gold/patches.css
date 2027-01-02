@@ -106,13 +106,11 @@ body::before {
 /* ── 菜单栏描金 (sidebar gilding) ──────────────────────────────────────── */
 
 /* 纵向缠枝藤纹沿右缘下行（一个 140px 正弦周期，repeat-y 无缝） */
-[data-dsh-surface='sidebar'],
-[class*='_sidebarCol'] {
+[data-dsh-surface='sidebar'], [data-pane="sidebar"] {
   background-image: none;
 }
 
-[data-dsh-surface='sidebar']::before,
-[class*='_sidebarCol']::before {
+[data-dsh-surface='sidebar']::before, [data-pane="sidebar"]::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -125,8 +123,7 @@ body::before {
   background-size: 1px 100%, 1px 100%;
 }
 
-[data-dsh-surface='sidebar']::before,
-[class*='_sidebarCol']::before {
+[data-dsh-surface='sidebar']::before, [data-pane="sidebar"]::before {
   background-image:
     linear-gradient(#c9ab6e73, #c9ab6e73),
     linear-gradient(#c9ab6e2e, #c9ab6e2e);
@@ -134,13 +131,11 @@ body::before {
 
 /* 如意云纹收尾：压在侧栏底部的空白区（Settings 之上），避开品牌行与
    主按钮 —— 顶部 60px 内是 logo 行和 New Session，任何固定偏移都会撞上。 */
-[data-dsh-surface='sidebar'],
-[class*='_sidebarCol'] {
+[data-dsh-surface='sidebar'], [data-pane="sidebar"] {
   position: relative;
 }
 
-[data-dsh-surface='sidebar']::after,
-[class*='_sidebarCol']::after {
+[data-dsh-surface='sidebar']::after, [data-pane="sidebar"]::after {
   content: '';
   position: absolute;
   bottom: 46px;
@@ -159,8 +154,7 @@ body::before {
   opacity: 0.6;
 }
 
-[data-dsh-surface='sidebar']::after,
-[class*='_sidebarCol']::after {
+[data-dsh-surface='sidebar']::after, [data-pane="sidebar"]::after {
   opacity: 0.78;
 }
 
@@ -211,7 +205,7 @@ h3 {
    四角开光角线 + 漆面渐变 + 顶部受光边。会话行保持素面，层级自然拉开。
    行高只有 34px，所以角线与字号同量级（12px），不抢图标和文字。 */
 
-[class*='_projectRow'] {
+[role="treeitem"][data-row-key^="workspace:"] {
   border-radius: 4px;
   background-image:
     url(assets/gilded-tick-tl.svg),
@@ -228,14 +222,14 @@ h3 {
     inset 0 1px 0 rgba(201, 171, 110, 0.14);
 }
 
-[class*='_projectRow']:hover {
+[role="treeitem"][data-row-key^="workspace:"]:hover {
   box-shadow:
     inset 0 0 0 1px rgba(201, 171, 110, 0.46),
     inset 0 0 0 4px rgba(201, 171, 110, 0.08),
     inset 0 1px 0 rgba(201, 171, 110, 0.22);
 }
 
-[class*='_projectRow'] {
+[role="treeitem"][data-row-key^="workspace:"] {
   background-image:
     url(assets/gilded-tick-tl.svg),
     url(assets/gilded-tick-tr.svg),
@@ -248,14 +242,14 @@ h3 {
     inset 0 1px 0 rgba(168, 144, 88, 0.18);
 }
 
-[class*='_projectRow']:hover {
+[role="treeitem"][data-row-key^="workspace:"]:hover {
   box-shadow:
     inset 0 0 0 1px rgba(168, 144, 88, 0.54),
     inset 0 0 0 4px rgba(168, 144, 88, 0.10),
     inset 0 1px 0 rgba(168, 144, 88, 0.26);
 }
 
-[class*='_projectRow'] {
+[role="treeitem"][data-row-key^="workspace:"] {
   background-image:
     url(assets/gilded-tick-tl.svg),
     url(assets/gilded-tick-tr.svg),
@@ -264,18 +258,18 @@ h3 {
     linear-gradient(180deg, rgba(201, 171, 110, 0.11), rgba(201, 171, 110, 0.03));
 }
 
-[class*='_projectRow']:hover {
+[role="treeitem"][data-row-key^="workspace:"]:hover {
   box-shadow:
     inset 0 0 0 1px rgba(201, 171, 110, 0.52),
     inset 0 0 0 4px rgba(201, 171, 110, 0.09),
     inset 0 1px 0 rgba(201, 171, 110, 0.24);
 }
 
-[class*='_bubble'] {
+[data-message-bubble] {
   border-radius: 3px;
 }
 
-[class*='_card']:has([data-composer-input]) {
+[data-composer-card] {
   border-radius: 4px;
   outline: 1px solid #c9ab6e33;
   outline-offset: -1px;
@@ -284,7 +278,7 @@ h3 {
 }
 
 /* 四角开光角线：卡片自身已是 position: relative，无需改动布局 */
-[class*='_card']:has([data-composer-input])::before {
+[data-composer-card]::before {
   content: '';
   position: absolute;
   inset: 2px;
@@ -301,32 +295,32 @@ h3 {
 }
 
 /* 聚焦：描金线提亮并亮起一圈金光 */
-[class*='_card']:has([data-composer-input]):focus-within {
+[data-composer-card]:focus-within {
   outline-color: #c9ab6e99;
   box-shadow: inset 0 1px 0 #c9ab6e40, 0 8px 30px #00000073, 0 0 26px #c9ab6e38;
 }
 
-[class*='_card']:has([data-composer-input]):focus-within {
+[data-composer-card]:focus-within {
   outline-color: #e4d2a6b3;
   box-shadow: inset 0 1px 0 #e4d2a659, 0 8px 30px #000000a6, 0 0 30px #c9ab6e47;
 }
 
 /* 发送键：由圆球改成与主按钮同一套金属渐变 + 内高光 */
-[class*='_trailing'] [class*='_primary'] {
+[data-composer-card] > div:last-child > div:last-child > button:last-child {
   background-image: linear-gradient(160deg, #f5e9cf, #e0cfa4 45%, #ab9158);
   color: #3a3322;
   border-radius: 4px;
   box-shadow: inset 0 1px 0 #ffffff8c, 0 1px 3px #3a332247;
 }
 
-[class*='_trailing'] [class*='_primary'] {
+[data-composer-card] > div:last-child > div:last-child > button:last-child {
   background-image: linear-gradient(160deg, #f5e9cf, #c9ab6e 38%, #9c8045 62%, #e4d2a6);
   color: #1a1509;
   border-radius: 4px;
   box-shadow: inset 0 1px 0 #ffffff66, 0 0 16px #c9ab6e47;
 }
 
-[class*='_trailing'] [class*='_primary']:disabled {
+[data-composer-card] > div:last-child > div:last-child > button:last-child:disabled {
   background-image: none;
   background-color: #c9ab6e2b;
   color: #c9ab6e66;
@@ -336,7 +330,7 @@ h3 {
 /* 工具行控件统一方角：+ 与回形针原是圆形底，改成小方角与发送键同语言。
    模型 / 权限 chip 在本版里不带 _select 类（由各自的插件 slot 渲染），
    它们本来就没有圆底，不需要补丁。 */
-[class*='_card']:has([data-composer-input]) [class*='_add'] {
+[data-composer-card] button[aria-haspopup="listbox"] {
   border-radius: 3px;
 }
 
@@ -347,15 +341,11 @@ h3 {
    而两者同色、pre 又盖在外框上，所以底部圆角实际由 pre 决定 —— 外框那条
    2px 在两代选择器下渲染结果都是 0 个像素差异（实测 maxdelta 7/255）。
    内层一起收，方角才是真的。 */
-[class*='md-code-block'],
-[class*='_markdown-code-block'],
-[class*='_codeBlock'] {
+.md-code-block {
   border-radius: 2px;
 }
 
-[class*='md-code-block'] pre,
-[class*='_markdown-code-block'] pre,
-[class*='_codeBlock'] pre {
+.md-code-block pre {
   border-radius: 2px;
 }
 
@@ -368,7 +358,7 @@ h3 {
    它，只能用 font-size:0 收起原字、再由伪元素注入新字。brandIdentity 带
    aria-hidden="true"，是纯装饰位，所以这条注入不涉及可访问性。 */
 
-[class*='_brandMark'] {
+[data-slot="sidebar"] [data-window-drag] > :first-child > span > span:first-child {
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -381,19 +371,19 @@ h3 {
 }
 
 /* 鲸鱼换成金属金，并给一层极淡的外发光 */
-[class*='_brandMark'] svg {
+[data-slot="sidebar"] [data-window-drag] > :first-child > span > span:first-child svg {
   color: #e4d2a6;
   filter: drop-shadow(0 0 5px rgba(201, 171, 110, 0.45));
 }
 
-[class*='_brandMark'] {
+[data-slot="sidebar"] [data-window-drag] > :first-child > span > span:first-child {
   background-image: radial-gradient(circle at 50% 38%, rgba(168, 144, 88, 0.22), rgba(168, 144, 88, 0.06) 68%, rgba(168, 144, 88, 0));
   box-shadow:
     inset 0 0 0 1px rgba(168, 144, 88, 0.42),
     inset 0 1px 0 rgba(168, 144, 88, 0.22);
 }
 
-[class*='_brandMark'] svg {
+[data-slot="sidebar"] [data-window-drag] > :first-child > span > span:first-child svg {
   color: #a89058;
   filter: none;
 }
@@ -403,13 +393,13 @@ h3 {
    .logoRow 都是 overflow:hidden。标题那一行在这里被换成 16px 的字标（原字归零），
    两行加起来约 30px —— 装不进 24px，被 .brand 裁掉上缘。
    所以链路上一路放开：列 → 品牌行 → 身份行 → 按钮，任何一层留着 24px 都会重新裁。 */
-[class*='_brandIdentity'] {
+[data-slot="sidebar"] [data-window-drag] > :first-child > span {
   height: auto !important;
   min-height: 24px;
   overflow: visible !important;
 }
 
-[class*='_localBuildBrand'] {
+[data-slot="sidebar.brand.name"] span[data-copy-version] {
   height: auto !important;
   min-height: 24px;
   overflow: visible !important;
@@ -423,7 +413,7 @@ button:has([data-slot='sidebar.brand.name']) {
 
 /* 字标坐落在一条描金细线上——主题里"托"的做法（输入卡、工作区匾额同源）。
    高度放开，让底线贴着文字；alignment 交给父级的 align-items: center。 */
-[class*='_brandName'] {
+[data-slot="sidebar"] [data-window-drag] > :first-child > span > span:nth-child(2) {
   height: auto !important;
   min-height: 24px;
   overflow: visible !important;
@@ -431,20 +421,18 @@ button:has([data-slot='sidebar.brand.name']) {
   border-bottom: 1px solid rgba(201, 171, 110, 0.42);
 }
 
-[class*='_brandName'] {
+[data-slot="sidebar"] [data-window-drag] > :first-child > span > span:nth-child(2) {
   border-bottom-color: rgba(168, 144, 88, 0.52);
 }
 
 /* 收起原字，但保留元素（宽度塌成 0，伪元素接着排版） */
-[class*='_fallbackBrandName'],
-[class*='_localBuildTitle'] {
+[data-slot="sidebar.brand.name"] > span:not([data-copy-version]), [data-slot="sidebar.brand.name"] span[data-copy-version] > span:first-child {
   font-size: 0;
   letter-spacing: 0;
 }
 
 /* 第一段：代号，小号、宽字距、退到次级墨色 */
-[class*='_fallbackBrandName']::before,
-[class*='_localBuildTitle']::before {
+[data-slot="sidebar.brand.name"] > span:not([data-copy-version])::before, [data-slot="sidebar.brand.name"] span[data-copy-version] > span:first-child::before {
   content: 'DSH';
   margin-right: 10px;
   font-size: 16px;
@@ -454,8 +442,7 @@ button:has([data-slot='sidebar.brand.name']) {
 }
 
 /* 第二段：名号，衬线、描金 */
-[class*='_fallbackBrandName']::after,
-[class*='_localBuildTitle']::after {
+[data-slot="sidebar.brand.name"] > span:not([data-copy-version])::after, [data-slot="sidebar.brand.name"] span[data-copy-version] > span:first-child::after {
   content: '◆\2002暗夜鎏金';
   font-family: 'Songti SC', 'SimSun', Georgia, serif;
   font-size: 16px;
@@ -469,8 +456,7 @@ button:has([data-slot='sidebar.brand.name']) {
 }
 
 /* 象牙底上渐变描金会发白，浅色模式改用实色深金 */
-[class*='_fallbackBrandName']::after,
-[class*='_localBuildTitle']::after {
+[data-slot="sidebar.brand.name"] > span:not([data-copy-version])::after, [data-slot="sidebar.brand.name"] span[data-copy-version] > span:first-child::after {
   color: #ae9550;
   background-image: none;
   -webkit-text-fill-color: currentColor;
@@ -499,7 +485,7 @@ button:has([data-slot='sidebar.brand.name']) {
    是全界面最该被一眼看到的瞬间，所以给它一个朱红的钤印。
    data-approval-key 是官方稳定属性，不必够哈希类名。 */
 
-[data-approval-key] [class*='_card'] {
+[data-approval-key] > div:first-child {
   border-radius: 4px;
   outline: 1px solid rgba(201, 64, 47, 0.42);
   outline-offset: -1px;
@@ -514,39 +500,36 @@ button:has([data-slot='sidebar.brand.name']) {
     inset 0 1px 0 rgba(201, 64, 47, 0.12);
 }
 
-[data-approval-key] [class*='_strip'] {
+[data-approval-key] > div:first-child > div:first-child {
   color: #d9604f;
   letter-spacing: 0.06em;
 }
 
-[data-approval-key] [class*='_dot'] {
+[data-approval-key] [data-state] {
   background-color: #c9402f;
   box-shadow: 0 0 8px rgba(201, 64, 47, 0.85);
 }
 
-[data-approval-key] [class*='_headline'] {
+[data-approval-key] [data-approval-scroll] > div > div:first-child {
   color: #e0806b;
 }
 
-[data-approval-key] [class*='_command'] {
+[data-approval-key] [data-approval-scroll] > p + div {
   border-left: 2px solid rgba(201, 64, 47, 0.5);
   padding-left: 10px;
 }
 
-[data-approval-key] [class*='_reject'] {
+[data-approval-key] > div:first-child > div:last-child > div:last-child > button:first-child {
   border-color: rgba(201, 64, 47, 0.55);
   color: #d9604f;
 }
 
-[data-approval-key] [class*='_strip'],
-[data-approval-key] [class*='_headline'],
-[data-approval-key] [class*='_reject'] {
+[data-approval-key] > div:first-child > div:first-child, [data-approval-key] [data-approval-scroll] > div > div:first-child, [data-approval-key] > div:first-child > div:last-child > div:last-child > button:first-child {
   color: #a8302a;
 }
 
 /* 浅色底上把鎏金印压深一档，否则在象牙底上几乎看不见 */
-[class*='_sidebarCol']::after,
-[data-dsh-surface='sidebar']::after {
+[data-pane="sidebar"]::after, [data-dsh-surface='sidebar']::after {
   filter: brightness(0.72) saturate(1.15);
 }
 
@@ -609,7 +592,6 @@ html {
    顶部标题栏那条 ::before 横带保留（它是窗口拖拽区的底，也压着原生菜单栏）。
    pixel-anime / whale-fantasy 早有同一条；maid-atelier 用的是
    [class*="_frame"] 的哈希兜底写法（issue #1763）。 */
-body [data-phase],
-body [data-dsh-frame] {
+body [data-phase], body [data-dsh-frame] {
   background-color: transparent !important;
 }

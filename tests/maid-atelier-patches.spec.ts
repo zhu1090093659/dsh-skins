@@ -46,9 +46,9 @@ describe('maid-atelier character stage', () => {
 describe('maid-atelier statistics strip', () => {
   it('colors the strip the composer dock selectors never reached', () => {
     expect(block('body:not([data-ds-dark-theme]) [data-composer-stats]')).toContain('color: #33415f')
-    expect(block('body:not([data-ds-dark-theme]) [data-composer-stats] [class*="sep"]')).toContain('color: #7d8aa6')
+    expect(block('body:not([data-ds-dark-theme]) [data-composer-stats] span[aria-hidden="true"]')).toContain('color: #7d8aa6')
     expect(block('body[data-ds-dark-theme] [data-composer-stats]')).toContain('color: #aebdde')
-    expect(block('body[data-ds-dark-theme] [data-composer-stats] [class*="sep"]')).toContain('color: #aebdde80')
+    expect(block('body[data-ds-dark-theme] [data-composer-stats] span[aria-hidden="true"]')).toContain('color: #aebdde80')
   })
 
   it('leaves the strip background to the layers beneath it', () => {
@@ -168,7 +168,7 @@ describe('maid-atelier top-trim page overflow', () => {
 
 describe('maid-atelier desktop whole-window frame transparency (#1763)', () => {
   it('sets transparent background on the whole-window frame element', () => {
-    const declarations = block('[class*="_frame"]')
+    const declarations = block('[data-dsh-frame]')
     expect(declarations).toContain('background: transparent !important')
   })
 })
@@ -182,8 +182,8 @@ describe('maid-atelier desktop titlebar brand svg sizing (#1763)', () => {
 })
 
 describe('maid-atelier plugin manager reading surface (#113)', () => {
-  const panelSheet = 'body:has([data-slot="main"] [data-plugin-panel]) [class*="centerCol"]::before,'
-    + '\nbody:has([data-slot="main"] [data-plugin-detail]) [class*="centerCol"]::before'
+  const panelSheet = 'body:has([data-slot="main"] [data-plugin-panel]) [data-pane="conversation"]::before,'
+    + '\nbody:has([data-slot="main"] [data-plugin-detail]) [data-pane="conversation"]::before'
   const panelRoot = 'body:has([data-slot="main"] [data-plugin-panel]) [data-slot="main"] > *,'
     + '\nbody:has([data-slot="main"] [data-plugin-detail]) [data-slot="main"] > *'
   const darkPanelRoot = 'body[data-ds-dark-theme]:has([data-slot="main"] [data-plugin-panel]) [data-slot="main"] > *,'
@@ -223,9 +223,9 @@ describe('maid-atelier plugin manager reading surface (#113)', () => {
 
   it('keeps conversation tab colors out of the manager page tabs', () => {
     // Given the rules that repaint conversation view tabs
-    // When every tab-class selector is inspected
+    // When every conversation-tab selector is inspected
     const tabSelectors = CSS.split('\n')
-      .filter(line => /\[class\*="tab/.test(line) && line.includes('{'))
+      .filter(line => line.includes('header:has([data-conversation-tabs])') && line.includes('{'))
     // Then each is anchored to the conversation tablist in the header
     expect(tabSelectors).toHaveLength(4)
     for (const selector of tabSelectors) {

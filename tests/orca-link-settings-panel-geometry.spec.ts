@@ -56,9 +56,9 @@ const patchesRules = (): CssRule[] =>
   parseRules(readFileSync(resolve(__dirname, '../skins/orca-link/patches.css'), 'utf-8'))
 
 const PANEL_GEOMETRY: Array<[string, string]> = [
-  ['the card', '_card'],
-  ['the status badge', '_badge'],
-  ['the action button', '_button'],
+  ['the card', 'div:has(> div > span[title])'],
+  ['the status badge', '> div:first-child > span'],
+  ['the action button', 'body[data-dsh-skin-center] button'],
 ]
 
 describe('orca-link settings dialog keeps hosted panel geometry', () => {

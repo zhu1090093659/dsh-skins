@@ -195,7 +195,7 @@ describe('orca-link sidebar stage geometry', () => {
 
     const regionReset = onlyRule(rules, 'region stage-offset retirement', (rule) => (
       rule.context === ''
-      && rule.selector === pane + ' > :first-child:has( > nav) [class*="regionArea"]'
+      && rule.selector === pane + ' > :first-child:has( > nav) div:has(> [data-slot="sidebar.workspaces"])'
     ))
     expect(regionReset.declarations['margin-top']).toBe('0')
 

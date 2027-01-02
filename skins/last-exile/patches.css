@@ -87,7 +87,7 @@ body[data-ds-dark-theme] [data-phase="active"] [data-composer-seat]:before {
 }
 
 /* Cohesive frosted glass card for Assistant conversation markdown blocks (Main chat & Subagent sidebar chat) */
-:is([data-slot="main.conversation"], [data-sidebar-chat]) div[class$="_markdown"] {
+:is([data-slot="main.conversation"], [data-sidebar-chat]) :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) {
   color: #1b2220 !important;
   /* 下限 0.62：防止外部透明度滑杆把正文对比度压到 AA 以下（WS-04） */
   background: rgba(238, 240, 234, max(0.62, var(--dsh-skin-bubble-alpha, 0.82))) !important;
@@ -100,7 +100,7 @@ body[data-ds-dark-theme] [data-phase="active"] [data-composer-seat]:before {
   line-height: 1.65;
 }
 
-body[data-ds-dark-theme] :is([data-slot="main.conversation"], [data-sidebar-chat]) div[class$="_markdown"] {
+body[data-ds-dark-theme] :is([data-slot="main.conversation"], [data-sidebar-chat]) :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) {
   color: #e8f0f7 !important;
   background: rgba(18, 35, 60, max(0.62, var(--dsh-skin-bubble-alpha, 0.84))) !important;
   border: 1px solid rgba(34, 211, 238, 0.14);
@@ -108,13 +108,13 @@ body[data-ds-dark-theme] :is([data-slot="main.conversation"], [data-sidebar-chat
 }
 
 /* Hide empty markdown containers and empty paragraphs so no ghost white bar appears */
-:is([data-slot="main.conversation"], [data-sidebar-chat]) div[class$="_markdown"]:empty,
-:is([data-slot="main.conversation"], [data-sidebar-chat]) div[class$="_markdown"] > p:empty {
+:is([data-slot="main.conversation"], [data-sidebar-chat]) :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]):empty,
+:is([data-slot="main.conversation"], [data-sidebar-chat]) :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) > p:empty {
   display: none !important;
 }
 
 /* Reset children inside the markdown card so they flow naturally */
-:is([data-slot="main.conversation"], [data-sidebar-chat]) div[class$="_markdown"] > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote) {
+:is([data-slot="main.conversation"], [data-sidebar-chat]) :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote) {
   background: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -123,12 +123,12 @@ body[data-ds-dark-theme] :is([data-slot="main.conversation"], [data-sidebar-chat
   padding-right: 0;
 }
 
-:is([data-slot="main.conversation"], [data-sidebar-chat]) div[class$="_markdown"] > :where(ul, ol) {
+:is([data-slot="main.conversation"], [data-sidebar-chat]) :is([data-chat-group-part="response"] [data-slot="conversation.chat.node"] > div > div > div, [data-markdown-variant="compact"]) > :where(ul, ol) {
   padding-left: 22px;
 }
 
 /* User message bubbles with frosted glass backdrop and high-contrast text */
-:is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"]) [class$="_bubble"] {
+:is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"]) [data-message-bubble] {
   color: #1b2220 !important;
   font-weight: 450;
   background: rgba(232, 236, 227, max(0.62, calc(var(--dsh-skin-bubble-alpha, 0.78) * 1.15))) !important;
@@ -138,7 +138,7 @@ body[data-ds-dark-theme] :is([data-slot="main.conversation"], [data-sidebar-chat
   box-shadow: 0 1px 3px rgba(22, 30, 24, 0.05);
 }
 
-body[data-ds-dark-theme] :is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"]) [class$="_bubble"] {
+body[data-ds-dark-theme] :is([data-chat-flow-kind="user"],[data-chat-flow-kind="steering"]) [data-message-bubble] {
   color: #e8f0f7 !important;
   background: rgba(18, 35, 60, max(0.62, calc(var(--dsh-skin-bubble-alpha, 0.80) * 1.15))) !important;
   border: 1px solid rgba(34, 211, 238, 0.18);
@@ -196,8 +196,8 @@ body[data-ds-dark-theme] [data-variant="think"] {
 }
 
 /* Thinking title (思考) and icon */
-[data-variant="think"] [class*="title"],
-[data-variant="think"] [class*="leading"],
+[data-variant="think"] [data-disclosure-row] > :nth-child(2) > span:first-child > span:first-child,
+[data-variant="think"] [data-disclosure-row] > :first-child,
 [data-variant="think"] svg {
   color: #8f6410 !important;
   fill: currentColor !important;
@@ -205,16 +205,16 @@ body[data-ds-dark-theme] [data-variant="think"] {
   font-size: 13px !important;
 }
 
-body[data-ds-dark-theme] [data-variant="think"] [class*="title"],
-body[data-ds-dark-theme] [data-variant="think"] [class*="leading"],
+body[data-ds-dark-theme] [data-variant="think"] [data-disclosure-row] > :nth-child(2) > span:first-child > span:first-child,
+body[data-ds-dark-theme] [data-variant="think"] [data-disclosure-row] > :first-child,
 body[data-ds-dark-theme] [data-variant="think"] svg {
   color: #22d3ee !important;
   fill: currentColor !important;
 }
 
 /* Thinking summary line (collapsed status) — rich contrast */
-[data-variant="think"] [class*="summary"],
-[data-variant="think"] [class*="summaryText"] {
+[data-variant="think"] [data-shimmer-decoration] + span,
+[data-variant="think"] [data-shimmer-decoration] + span > span:first-child {
   color: #1b2220 !important;
   -webkit-text-fill-color: #1b2220 !important;
   font-weight: 500 !important;
@@ -222,8 +222,8 @@ body[data-ds-dark-theme] [data-variant="think"] svg {
   opacity: 1 !important;
 }
 
-body[data-ds-dark-theme] [data-variant="think"] [class*="summary"],
-body[data-ds-dark-theme] [data-variant="think"] [class*="summaryText"] {
+body[data-ds-dark-theme] [data-variant="think"] [data-shimmer-decoration] + span,
+body[data-ds-dark-theme] [data-variant="think"] [data-shimmer-decoration] + span > span:first-child {
   color: #e8f0f7 !important;
   -webkit-text-fill-color: #e8f0f7 !important;
 }
@@ -236,7 +236,7 @@ body[data-ds-dark-theme] [data-variant="think"] [class*="summaryText"] {
   opacity: 1 !important;
 }
 
-[data-variant="think"] [data-disclosure-row] + div :where(p, li, blockquote, span:not([class*="shiki"] span)) {
+[data-variant="think"] [data-disclosure-row] + div :where(p, li, blockquote, span:not([data-code-block-content] span)) {
   color: #17201d !important;
   -webkit-text-fill-color: #17201d !important;
 }
@@ -245,7 +245,7 @@ body[data-ds-dark-theme] [data-variant="think"] [data-disclosure-row] + div {
   color: #e8f0f7 !important;
 }
 
-body[data-ds-dark-theme] [data-variant="think"] [data-disclosure-row] + div :where(p, li, blockquote, span:not([class*="shiki"] span)) {
+body[data-ds-dark-theme] [data-variant="think"] [data-disclosure-row] + div :where(p, li, blockquote, span:not([data-code-block-content] span)) {
   color: #e8f0f7 !important;
   -webkit-text-fill-color: #e8f0f7 !important;
 }
@@ -478,14 +478,14 @@ body[data-ds-dark-theme] [data-variant="think"][data-expanded] [data-open] [data
   overflow: hidden;
 }
 
-[data-sidebar-terminal] [class*="screen"] {
+[data-sidebar-terminal] div:has(.xterm) {
   background: rgba(232, 236, 227, 0.94) !important;
   border: 1px solid rgba(143, 100, 16, 0.20) !important;
   border-radius: 8px !important;
   box-shadow: inset 0 1px 3px rgba(22, 30, 24, 0.08) !important;
 }
 
-body[data-ds-dark-theme] [data-sidebar-terminal] [class*="screen"] {
+body[data-ds-dark-theme] [data-sidebar-terminal] div:has(.xterm) {
   background: rgba(10, 20, 35, 0.95) !important;
   border: 1px solid rgba(34, 211, 238, 0.20) !important;
   box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6) !important;
@@ -501,32 +501,32 @@ body[data-ds-dark-theme] [data-sidebar-terminal] .xterm-cursor-block {
   color: #0b1523 !important;
 }
 
-[data-sidebar-terminal] [class*="status"] {
+[data-sidebar-terminal] [role="status"] {
   background: rgba(226, 231, 220, 0.88) !important;
   border-bottom: 1px solid rgba(143, 100, 16, 0.15) !important;
   border-radius: 6px 6px 0 0 !important;
 }
 
-body[data-ds-dark-theme] [data-sidebar-terminal] [class*="status"] {
+body[data-ds-dark-theme] [data-sidebar-terminal] [role="status"] {
   background: rgba(12, 25, 43, 0.90) !important;
   border-bottom: 1px solid rgba(34, 211, 238, 0.18) !important;
 }
 
-[data-sidebar-terminal] [class*="status"] button {
+[data-sidebar-terminal] [role="status"] button {
   border: 1px solid rgba(143, 100, 16, 0.3) !important;
   border-radius: 6px !important;
   color: #3b301c !important;
   font-weight: 550 !important;
 }
 
-body[data-ds-dark-theme] [data-sidebar-terminal] [class*="status"] button {
+body[data-ds-dark-theme] [data-sidebar-terminal] [role="status"] button {
   border: 1px solid rgba(34, 211, 238, 0.35) !important;
   color: #e8f0f7 !important;
 }
 
 /* ── UI 0.1.6 适配：输入框底部权限预设药丸按钮 ── */
-[data-slot="conversation.input.permission"] button[class*="trigger"],
-[class*="PermissionSelect_trigger"] {
+[data-slot="conversation.input.permission"] button[type="button"],
+:is([data-slot="conversation.input.permission"], [data-plugin*="permission-presets"]) button[type="button"] {
   border: 1px solid rgba(143, 100, 16, 0.18) !important;
   border-radius: 20px !important;
   font-weight: 550 !important;
@@ -534,43 +534,43 @@ body[data-ds-dark-theme] [data-sidebar-terminal] [class*="status"] button {
   transition: all 180ms ease !important;
 }
 
-[data-slot="conversation.input.permission"] button[class*="trigger"]:hover,
-[class*="PermissionSelect_trigger"]:hover {
+[data-slot="conversation.input.permission"] button[type="button"]:hover,
+:is([data-slot="conversation.input.permission"], [data-plugin*="permission-presets"]) button[type="button"]:hover {
   background: rgba(143, 100, 16, 0.08) !important;
   border-color: rgba(143, 100, 16, 0.35) !important;
   color: #8f6410 !important;
 }
 
-body[data-ds-dark-theme] [data-slot="conversation.input.permission"] button[class*="trigger"],
-body[data-ds-dark-theme] [class*="PermissionSelect_trigger"] {
+body[data-ds-dark-theme] [data-slot="conversation.input.permission"] button[type="button"],
+body[data-ds-dark-theme] :is([data-slot="conversation.input.permission"], [data-plugin*="permission-presets"]) button[type="button"] {
   border: 1px solid rgba(34, 211, 238, 0.20) !important;
   color: #c9d7e5 !important;
 }
 
-body[data-ds-dark-theme] [data-slot="conversation.input.permission"] button[class*="trigger"]:hover,
-body[data-ds-dark-theme] [class*="PermissionSelect_trigger"]:hover {
+body[data-ds-dark-theme] [data-slot="conversation.input.permission"] button[type="button"]:hover,
+body[data-ds-dark-theme] :is([data-slot="conversation.input.permission"], [data-plugin*="permission-presets"]) button[type="button"]:hover {
   background: rgba(34, 211, 238, 0.12) !important;
   border-color: rgba(34, 211, 238, 0.40) !important;
   color: #22d3ee !important;
 }
 
 /* ── UI 0.1.6 适配：会话归档管理视图 ── */
-[class*="ArchivedSessionsSection_search"] input:focus-visible {
+[data-dsh-surface="sidebar"] input[type="text"]:focus-visible {
   border-color: #8f6410 !important;
   box-shadow: 0 0 0 2px rgba(143, 100, 16, 0.15) !important;
   outline: none !important;
 }
 
-body[data-ds-dark-theme] [class*="ArchivedSessionsSection_search"] input:focus-visible {
+body[data-ds-dark-theme] [data-dsh-surface="sidebar"] input[type="text"]:focus-visible {
   border-color: #22d3ee !important;
   box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25) !important;
 }
 
-[class*="ArchivedSessionsSection_row"]:hover {
+[data-row-key^="session:"][aria-description]:hover {
   background: rgba(143, 100, 16, 0.05) !important;
 }
 
-body[data-ds-dark-theme] [class*="ArchivedSessionsSection_row"]:hover {
+body[data-ds-dark-theme] [data-row-key^="session:"][aria-description]:hover {
   background: rgba(34, 211, 238, 0.08) !important;
 }
 
@@ -601,7 +601,7 @@ body[data-ds-dark-theme] [data-plan-artifacts] [data-plan-card]:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
 }
 
-[data-plan-artifacts] [data-plan-card] [class*="cardOpen"] {
+[data-plan-artifacts] [data-plan-card] > span:last-child {
   background: rgba(143, 100, 16, 0.10) !important;
   border: 1px solid rgba(143, 100, 16, 0.25) !important;
   color: #8f6410 !important;
@@ -609,7 +609,7 @@ body[data-ds-dark-theme] [data-plan-artifacts] [data-plan-card]:hover {
   border-radius: 8px !important;
 }
 
-body[data-ds-dark-theme] [data-plan-artifacts] [data-plan-card] [class*="cardOpen"] {
+body[data-ds-dark-theme] [data-plan-artifacts] [data-plan-card] > span:last-child {
   background: rgba(6, 182, 212, 0.15) !important;
   border-color: rgba(6, 182, 212, 0.35) !important;
   color: #22d3ee !important;

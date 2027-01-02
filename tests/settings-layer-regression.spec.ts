@@ -8,7 +8,7 @@ describe('Skin settings layer and composer demotion regression (Issue #1368)', (
   it('maid-atelier demotes composer seat and card when settings open', () => {
     const css = readFileSync(resolve(skinsDir, 'maid-atelier/patches.css'), 'utf-8')
 
-    expect(css).toMatch(/body\[data-maid-settings-open\]\s+:is\(\[data-pane="sidebar"\],\s*\[class\*="sidebarCol"\]\)\s*>\s*div\s*>\s*:has\(\[data-slot="sidebar\.settings"\]\s+:is\(button,\s*\[role="button"\]\)\[aria-expanded="true"\]\)/)
+    expect(css).toMatch(/body\[data-maid-settings-open\]\s+\[data-pane="sidebar"\]\s*>\s*div\s*>\s*:has\(\[data-slot="sidebar\.settings"\]\s+:is\(button,\s*\[role="button"\]\)\[aria-expanded="true"\]\)/)
 
     expect(css).toMatch(/body\[data-maid-settings-open\]\s+:is\(\[data-composer-seat\],\s*\[data-slot="conversation\.composer"\],\s*\[data-composer-card\]\)\s*\{\s*z-index:\s*0\s*!important;/)
   })
